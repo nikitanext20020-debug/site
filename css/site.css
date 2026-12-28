@@ -111,7 +111,10 @@ th,td {padding:12px 0;border-top:1px solid #364251;font-weight:450}
 .gallery,.clips {gap:20px;grid-template-columns:repeat(3,minmax(0,1fr))}
 #banners .gallery {grid-template-columns:repeat(2,1fr)}
 #marketplaces .gallery {grid-template-columns:repeat(4,1fr)}
-#marketplaces img {aspect-ratio:3/4}
+#marketplaces img {aspect-ratio:3/4;object-fit:contain}
+#marketplaces .gallery button:has(img[src*="card-1."]),#marketplaces .gallery button:has(img[src*="card-2."]) {grid-column:span 2}
+#marketplaces .gallery img:is([src*="card-1."],[src*="card-2."]) {aspect-ratio:3/2}
+#banners .gallery img {aspect-ratio:3/2;object-fit:contain}
 #logos .gallery {grid-template-columns:repeat(5,1fr)}
 #logos img {aspect-ratio:1/1;object-fit:contain}
 .price {color:var(--ink);font-size:1.12rem;font-weight:510}

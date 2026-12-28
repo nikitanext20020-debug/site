@@ -54,7 +54,7 @@ document.addEventListener('click',e=>{
   } else if(button.classList.contains('state')){
     const states=['Новая','В работе','Готово'];
     button.textContent=states[(states.indexOf(button.textContent)+1)%states.length];
-    button.setAttribute('aria-label',button.closest('tr').querySelector('th').textContent+': '+button.textContent+'. Изменить статус');
+    button.setAttribute('aria-label',button.textContent+'. Изменить статус: '+button.closest('tr').querySelector('th').textContent);
   } else if(button.hasAttribute('data-chat')) openChat();
 });
 
@@ -133,8 +133,8 @@ function render(data){
     $('#projects').hidden=!verified.length;
     $('#more').innerHTML=verified.map(p=>'<article><h3>'+esc(p.title)+'</h3><p>'+esc(p.description)+'</p>'+(p.images||[]).filter(url).map(src=>photo(src,p.title)).join('')+(url(p.link)?'<a href="'+esc(url(p.link))+'">Открыть проект ↗</a>':'')+'</article>').join('');
   }
-  function photo(src,title){
-    return '<button data-photo="'+esc(url(src))+'" data-title="'+esc(title)+'"><img loading="lazy" width="640" height="360" alt="'+esc(title)+'" src="'+esc(url(src))+'"></button>';
+  function photo(src,title,thumb){
+    return '<button data-photo="'+esc(url(src))+'" data-title="'+esc(title)+'"><img loading="lazy" width="640" height="360" alt="'+esc(title)+'" src="'+esc(url(thumb)||url(src))+'"></button>';
   }
   if(page==='design'){
     const groups={previews:'previews',marketplaces:'cards',banners:'banners',logos:'logos'};
@@ -143,7 +143,7 @@ function render(data){
       const works=data.design_gallery.filter(item=>item.category===category&&url(item.image));
       if(!works.length)return '';
       const name=s?.title||category;
-      return '<section class="block" id="'+id+'"><div class="section-title"><h2>'+esc(name)+'</h2><span class="price">'+esc(s?.price)+'</span>'+discuss(name)+'</div><p>'+esc(s?.description)+'</p><div class="gallery">'+works.map((w,i)=>photo(w.image,(w.caption||name)+' · '+(i+1))).join('')+'</div></section>';
+      return '<section class="block" id="'+id+'"><div class="section-title"><h2>'+esc(name)+'</h2><span class="price">'+esc(s?.price)+'</span>'+discuss(name)+'</div><p>'+esc(s?.description)+'</p><div class="gallery">'+works.map((w,i)=>photo(w.image,(w.caption||name)+' · '+(i+1),w.thumb)).join('')+'</div></section>';
     }).join('');
     $('#reviews').hidden=!data.testimonials?.length;
     $('#reviews>div').innerHTML=(data.testimonials||[]).map(t=>'<blockquote><p>'+esc(t.text)+'</p><cite>'+esc(t.author)+' · '+esc(t.role)+'</cite></blockquote>').join('');

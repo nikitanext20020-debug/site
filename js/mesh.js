@@ -75,6 +75,7 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
     ctx.globalAlpha=1;
   }
   function tick(now){
+    if (reduced.matches || document.hidden || !visible) return;
     const dt=Math.min(65,now-last);
     if(dt>=32){last=now;angle+=dt*.00016;draw(dt)}
     frameId=requestAnimationFrame(tick);
