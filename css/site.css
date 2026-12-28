@@ -54,7 +54,7 @@ header {border-bottom-width:1px}
 .switch button[aria-pressed=true] {color:var(--accent);background:var(--panel);border-color:var(--line)}
 .block,.intro {padding:var(--space) 0}
 .block,footer {border-top-width:1px}
-.split,.crm {display:grid;grid-template-columns:32% 1fr;gap:6%}
+.split {display:grid;grid-template-columns:32% 1fr;gap:6%}
 .split>div:has(h2) p {margin-top:14px}
 .section-title,.dialog-bar {justify-content:space-between;gap:18px}
 details {border-bottom:1px solid var(--line)}
@@ -96,16 +96,11 @@ footer {background:var(--panel);padding:var(--space) 0 28px}
 .bottom a:not(.brand),aside p,blockquote footer {color:#a6b1bf}
 .intro h1 {max-width:19ch}
 .intro:not(.movie,.dev-intro) p {max-width:58ch}
-.intro aside,.crm,blockquote,#more article {border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:clamp(24px,3vw,44px)}
+.intro aside,blockquote,#more article {border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:clamp(24px,3vw,44px)}
 .intro aside {margin-left:10%}
 aside h2 {font-size:1.7rem;margin-top:20px}
 .intro aside p {font-size:1rem;margin:12px 0 24px}
-.crm {margin-top:52px;align-items:center;grid-template-columns:36% 1fr}
-.crm p,blockquote p {color:#b4bfcc}
-table {width:100%;border-collapse:collapse;font-size:.95rem;text-align:left}
-caption {text-align:left;margin-bottom:12px}
-th,td {padding:12px 0;border-top:1px solid #364251;font-weight:450}
-.state {color:var(--accent);min-height:38px}
+blockquote p {color:#b4bfcc}
 #more article p {margin-bottom:14px}
 .filters a {min-height:44px;padding:10px 16px;font-size:.94rem}
 .gallery,.clips {gap:20px;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -145,7 +140,6 @@ dialog.chat {width:min(94vw,520px)}
   .btn {padding:12px 15px;gap:8px;font-size:.94rem}
   .switch button {padding:0 8px}
   .steps,.gallery,.clips {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .crm {grid-template-columns:1fr;gap:24px}
   .intro aside {margin:0}
   .intro:is(.movie,.dev-intro) {gap:5%}
   .split {grid-template-columns:30% 1fr}
@@ -178,9 +172,6 @@ dialog.chat {width:min(94vw,520px)}
   .work-grid,.gallery,.steps,.clips {margin-top:26px}
   #marketplaces .gallery,#logos .gallery {grid-template-columns:repeat(2,1fr)}
   .gallery,.clips {gap:14px}
-  .crm {padding:16px}
-  table {font-size:.84rem}
-  .crm td:last-child {width:30%}
   details>div {padding-left:0}
   .steps h3 {font-size:1.12rem;margin-top:12px}
   .steps p {font-size:.92rem}

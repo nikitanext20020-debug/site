@@ -393,3 +393,8 @@ header{border:0;position:relative;z-index:5}
  .paths span{grid-row:2;font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.drift,.sky .space:before{animation:none}}
+
+@media(max-width:740px){
+ .panorama:after,.space{background-image:url(../images/console/air-sm.webp)}
+ .bots,.channel-mark,.preview-web{background-image:url(../images/console/ridge-sm.webp)}
+}

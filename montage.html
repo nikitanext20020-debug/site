@@ -18,15 +18,27 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/type.css">
-  <link rel="stylesheet" href="css/site.css?v=signal3">
-  <script defer src="js/site.js?v=signal3"></script>
-  <link rel="preload" href="images/flight/wisp1.png" as="image">
-  <link rel="stylesheet" href="css/flight.css?v=signal3">
-  <script type="module" src="js/flight.js?v=signal3"></script>
-  <link rel="stylesheet" href="css/montage.css?v=signal3">
-  <script type="module" src="js/montage.js?v=signal3"></script>
+  <link rel="stylesheet" href="css/site.css?v=orbit5">
+  <script defer src="js/site.js?v=orbit5"></script>
+  <link rel="preload" href="images/flight/wisp2.png" as="image">
+  <link rel="preload" href="fonts/autograph.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      const flight = JSON.parse(sessionStorage.getItem('nik-flight'));
+      sessionStorage.removeItem('nik-flight');
+      if (flight && flight.path === location.pathname && Date.now() - flight.time < 6000) {
+        document.documentElement.classList.add('arriving');
+        setTimeout(() => document.documentElement.classList.remove('arriving'), 1400);
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="css/flight.css?v=orbit5">
+  <script type="module" src="js/flight.js?v=orbit5"></script>
+  <link rel="stylesheet" href="css/montage.css?v=orbit5">
+  <script type="module" src="js/montage.js?v=orbit5"></script>
 </head>
 <body data-page="montage">
+<div class="flight" aria-hidden="true"><i></i><i></i><i></i><span>Монтаж</span></div>
 <a class="skip" href="#main">К содержанию</a>
 <header><div class="wrap bar"><a class="brand" href="./" aria-label="Nik — главная"><svg viewBox="0 0 42 36" aria-hidden="true"><path fill="currentColor" d="M1 32 9 4h7l12 16L33 4h8l-8 28h-7L14 16 9 32z"/></svg>Nik</a><nav id="nav" aria-label="Основное меню"><a href="./">Главная</a><a href="dev.html">Разработка</a><a href="design.html">Дизайн</a><a href="montage.html" aria-current="page">Монтаж</a></nav><a class="contact-link" href="#contact">Обсудить проект</a><button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span><span></span></button></div></header>
 <main id="main" class="wrap"><section id="works" class="suite">

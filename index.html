@@ -18,17 +18,28 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="images/flight/sunset.webp" as="image">
-  <link rel="preload" href="fonts/autograph.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/type.css">
-  <link rel="stylesheet" href="css/site.css?v=signal3">
-  <script defer src="js/site.js?v=signal3"></script>
-  <link rel="stylesheet" href="css/console.css?v=signal3">
-  <script defer type="module" src="js/console.js?v=signal3"></script>
-  <link rel="preload" href="images/flight/wisp1.png" as="image">
-  <link rel="stylesheet" href="css/flight.css?v=signal3">
-  <script type="module" src="js/flight.js?v=signal3"></script>
+  <link rel="stylesheet" href="css/site.css?v=orbit5">
+  <script defer src="js/site.js?v=orbit5"></script>
+  <link rel="stylesheet" href="css/console.css?v=orbit5">
+  <script defer type="module" src="js/console.js?v=orbit5"></script>
+  <link rel="preload" href="images/flight/wisp2.png" as="image">
+  <link rel="preload" href="fonts/autograph.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      const flight = JSON.parse(sessionStorage.getItem('nik-flight'));
+      sessionStorage.removeItem('nik-flight');
+      if (flight && flight.path === location.pathname && Date.now() - flight.time < 6000) {
+        document.documentElement.classList.add('arriving');
+        setTimeout(() => document.documentElement.classList.remove('arriving'), 1400);
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="css/flight.css?v=orbit5">
+  <script type="module" src="js/flight.js?v=orbit5"></script>
 </head>
 <body data-page="index">
+<div class="flight" aria-hidden="true"><i></i><i></i><i></i><span>Главная</span></div>
 <a class="skip" href="#main">К содержанию</a>
 <header><div class="wrap bar"><a class="brand" href="./" aria-label="Nik — главная"><svg viewBox="0 0 42 36" aria-hidden="true"><path fill="currentColor" d="M1 32 9 4h7l12 16L33 4h8l-8 28h-7L14 16 9 32z"/></svg>Nik</a><nav id="nav" aria-label="Основное меню"><a href="./" aria-current="page">Главная</a><a href="dev.html">Разработка</a><a href="design.html">Дизайн</a><a href="montage.html">Монтаж</a></nav><button class="audio" aria-label="Звуки пульта" aria-pressed="false" title="Включить звуки пульта"><i></i><i></i><i></i><i></i><i></i></button><a class="contact-link" href="#contact">Обсудить проект</a><button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span><span></span></button></div></header>
 <main id="main" class="wrap">
@@ -99,7 +110,7 @@
             <div><img src="images/design/thumb/yt-preview-2.webp" alt="Превью Самообман"><img src="images/design/thumb/yt-preview-2.webp" alt=""></div>
           </div>
           <div class="scene extra splice" hidden>
-            <video muted playsinline preload="none" poster="videos/Nikita.webp" data-src="videos/Nikita.mp4"></video>
+            <video muted playsinline preload="auto" poster="videos/Nikita.webp" data-src="videos/Nikita.mp4"></video>
             <div><img src="videos/Nikita.webp" alt=""><img src="videos/VFX.webp" alt=""><img src="videos/Color.webp" alt=""></div>
           </div>
 
@@ -145,7 +156,7 @@
 <article class="work"><button data-video="videos/projects/kadr.mp4" data-title="Кадр"><img loading="lazy" width="920" height="518" src="videos/projects/kadr-art.webp" alt=""><span>Смотреть ролик</span></button><h3>Кадр</h3><p>Скриншоты, разметка и быстрый экспорт в Windows.</p></article>
 <article class="work"><button data-video="videos/projects/tg.mp4" data-title="TG Publisher"><img loading="lazy" width="920" height="518" src="videos/projects/tg-art.webp" alt=""><span>Смотреть ролик</span></button><h3>TG Publisher</h3><p>Подготовка публикаций и отправка постов в Telegram.</p></article>
 <article class="work"><button data-video="videos/projects/leto.mp4" data-title="Лето"><img loading="lazy" width="920" height="518" src="videos/projects/leto-art.webp" alt=""><span>Смотреть ролик</span></button><h3>Лето</h3><p>VPN-клиент для Windows.</p></article>
-<article class="work"><button data-video="videos/projects/max.mp4" data-title="Desiree"><img loading="lazy" width="920" height="518" src="videos/projects/max-art.webp" alt=""><span>Смотреть ролик</span></button><h3>Desiree</h3><p>Отбор и публикация постов для MAX.</p></article>
+<article class="work"><button data-video="videos/projects/max.mp4" data-title="CROSSPOST MAX"><img loading="lazy" width="920" height="518" src="videos/projects/max-art.webp" alt=""><span>Смотреть ролик</span></button><h3>CROSSPOST MAX</h3><p>Отбор и публикация постов для MAX.</p></article>
 </div></section>
 <nav class="paths" aria-label="Услуги">
   <a href="dev.html"><b>Разработка</b><span>Боты для Telegram и MAX, нейросети, сайты и автоматизация.</span><i>↗</i><img loading="lazy" src="videos/projects/leto-art.webp" alt=""></a>

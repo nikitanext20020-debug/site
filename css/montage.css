@@ -2,7 +2,7 @@
 @font-face{font-family:Display;src:url(../fonts/oswald-cyrillic.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+0400-052F}
 :root{--accent:#ff8461;--bg:#100e1a;--panel:#211c2e;--ink:#fff5e7;--muted:#c9bdc8;--line:#3a3347}
 .suite{position:relative;padding:28px 0 70px}
-.suite:before{content:'';position:absolute;inset:-80px calc(50% - 50vw) 0;z-index:-1;background:linear-gradient(180deg,#100b21a8,#3610265c 46%,#17102c28 70%,var(--bg)),url(../images/console/air.webp) center bottom /cover;filter:saturate(1.3)}
+.suite:before{content:'';position:absolute;inset:-80px calc(50% - 50vw) 0;z-index:-1;background:linear-gradient(180deg,#100b21a8,#3610265c 46%,#17102c28 70%,var(--bg)),var(--montage-sky,url(../images/console/air.webp)) center bottom /cover;filter:saturate(1.3)}
 .marquee{display:flex;align-items:end;justify-content:space-between;margin:0 0 26px}
 .marquee a{color:var(--ink);border-bottom:1px solid var(--accent);margin-bottom:5px}
 h1,h2{font-family:Display,Onest,sans-serif;font-weight:600;letter-spacing:-.03em;text-transform:uppercase}
@@ -73,3 +73,4 @@ h1 em{font-style:normal;color:var(--accent)}
  #fs-progress{order:-1;flex-basis:100%}#editing{grid-template-columns:1fr}.edit{padding:17px}
  .suite{padding-bottom:40px}
 }
+@media(max-width:740px){.suite{--montage-sky:url(../images/console/air-sm.webp)}}

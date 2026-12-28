@@ -51,10 +51,6 @@ document.addEventListener('click',e=>{
     show(title,player);player.play().catch(()=>{});
   } else if(photo){
     const img=new Image();img.src=url(photo);img.alt=title;show(title,img);
-  } else if(button.classList.contains('state')){
-    const states=['Новая','В работе','Готово'];
-    button.textContent=states[(states.indexOf(button.textContent)+1)%states.length];
-    button.setAttribute('aria-label',button.textContent+'. Изменить статус: '+button.closest('tr').querySelector('th').textContent);
   } else if(button.hasAttribute('data-chat')) openChat();
 });
 
@@ -114,7 +110,6 @@ function render(data){
   const {site,services,stats}=data;
   const tg=/^@?[a-zA-Z0-9_]+$/.test(site.telegram)?'https://t.me/'+site.telegram.replace(/^@/,''):'https://t.me/pythonvoin';
   const esc=escapeText;
-  const discuss=(label='')=>'<a href="'+tg+'?text='+encodeURIComponent('Здравствуйте! Интересует: '+label)+'">Обсудить ↗</a>';
   document.querySelectorAll('[data-tg]').forEach(a=>a.href=tg);
   document.querySelectorAll('[data-social]').forEach(a=>{a.href=url(site.social[a.dataset.social])||a.href});
   if(site.email){$('[data-email]').textContent=site.email;$('[data-email]').href='mailto:'+site.email}
@@ -125,10 +120,7 @@ function render(data){
     $('#channel').innerHTML=data.videos.filter(v=>url(v.url)).map(v=>'<a href="'+esc(url(v.url))+'">'+esc(v.title)+' ↗</a>').join('');
     $('.channel').hidden=!$('#channel').children.length;
   }
-  const details=(s,i)=>'<details '+(!i?'open':'')+'><summary data-shape="'+esc(s.id)+'">'+icon(s.id)+esc(s.title)+'</summary><div><p>'+esc(s.description)+'</p><small>'+esc(s.tag)+'</small>'+discuss(s.title)+'</div></details>';
-  if($('#directions'))$('#directions').innerHTML=services.filter(s=>s.category==='dev').map(details).join('');
   if(page==='dev'){
-    $('#prices').innerHTML=data.dev_pricing.map(s=>'<details><summary>'+esc(s.title)+'</summary><div><p>'+esc(s.desc)+'</p><small>'+esc(s.price)+'</small>'+discuss(s.title)+'</div></details>').join('');
     const verified=data.dev_projects.filter(p=>p.images?.some(url)||(/^https:\/\//.test(p.link)&&!p.link.includes('nikitanext20020-debug/site')));
     $('#projects').hidden=!verified.length;
     $('#more').innerHTML=verified.map(p=>'<article><h3>'+esc(p.title)+'</h3><p>'+esc(p.description)+'</p>'+(p.images||[]).filter(url).map(src=>photo(src,p.title)).join('')+(url(p.link)?'<a href="'+esc(url(p.link))+'">Открыть проект ↗</a>':'')+'</article>').join('');

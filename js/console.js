@@ -104,7 +104,7 @@ function drawExample(index,t){
   if(index===5)scene.style.setProperty('--mark',clamp((t-.65)/5)*100+'%');
   if(index===6){
     const montage=el('.splice video');
-    if(!montage.hasAttribute('src')&&inView)montage.src=montage.dataset.src;
+    if(!montage.hasAttribute('src')&&inView)montage.src=mobile.matches?'videos/loops/home-sm.mp4':montage.dataset.src;
     const time=Math.max(0,t-2.2);
     if(Math.abs(montage.currentTime-time)>.18)montage.currentTime=time;
     scene.style.setProperty('--gap',(1-clamp(t/2))*6+'%');

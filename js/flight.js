@@ -1,39 +1,31 @@
-// Clouds.tsx from the supplied prototype, using six pre-rendered pixel sprites.
+// Carry a covered frame between documents. The incoming cover exists before paint.
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const clouds=document.createElement('div');
-clouds.className='flight';
-clouds.setAttribute('aria-hidden','true');
-const title=document.createElement('span');
+const clouds=document.querySelector('.flight');
+const label=clouds.querySelector('span');
+const key='nik-flight';
+let leaving=false;
 const sprite=i=>{
   const img=new Image();
   img.className='pix';img.alt='';
   img.src='images/flight/wisp'+(i%6+1)+'.png';
   return img;
 };
-if(!reduced.matches){
-  const narrow=innerWidth<740,cols=narrow?4:6;
-  for(let i=0;i<cols*7;i++){
-    const col=i%cols,row=Math.floor(i/cols),left=col<cols/2;
-    const c=sprite(i);
-    c.style.cssText='left:'+(col*(narrow?30:19)-12+row%2*6)+'vw;top:'+(row*16.5-12+i*5%6)+'vh;'+
-    '--offset:'+(left?-125:125)+'vw;--delay:'+(i*37%11*12)+'ms;width:max('+(36+i*13%4*4)+'vw,40vh);scale:'+(left?1:-1)+' 1';
-    clouds.append(c);
-  }
-  clouds.append(title);document.body.append(clouds);
+function clearFlight(){
+  leaving=false;
+  document.documentElement.classList.remove('arriving');
+  clouds.className='flight';
 }
-const key='nik-flight';
-try{
-  const landed=Number(sessionStorage.getItem(key));
-  sessionStorage.removeItem(key);
-  if(!reduced.matches && Date.now()-landed<5000){
-    title.textContent=document.querySelector('#nav [aria-current]').textContent;
+if(document.documentElement.classList.contains('arriving')){
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
     clouds.classList.add('landing');
-  }
-}catch{}
-let leaving=false;
-addEventListener('pageshow',e=>{if(e.persisted)clouds.className='flight'});
-addEventListener('pagehide',()=>{leaving=false;clouds.className='flight'});
-document.addEventListener('click',e=>{
+    document.documentElement.classList.remove('arriving');
+  }));
+}
+clouds.addEventListener('animationend',e=>{
+  if(e.target===clouds&&e.animationName==='land')clearFlight();
+});
+addEventListener('pageshow',e=>{if(e.persisted)clearFlight()});
+document.addEventListener('click',async e=>{
   const a=e.target.closest('a[href]');
   if(!a||reduced.matches||a.target||a.hasAttribute('download')||e.defaultPrevented||e.button||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
   const u=new URL(a.href);
@@ -43,14 +35,17 @@ document.addEventListener('click',e=>{
   e.preventDefault();
   if(leaving)return;
   leaving=true;
-  title.textContent=link.textContent;
+  label.textContent=link.textContent;
   clouds.className='flight departing';
-  setTimeout(()=>{
-    try{sessionStorage.setItem(key,Date.now())}catch{}
-    location.assign(u.href);
-    setTimeout(()=>{leaving=false;clouds.className='flight'},1600);
-  },590);
+  const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  const anim=clouds.getAnimations({subtree:true});
+  await Promise.race([Promise.allSettled(anim.map(a=>a.finished)),delay(590)]);
+  try{sessionStorage.setItem(key,JSON.stringify({time:Date.now(),path:u.pathname}))}catch{}
+  location.assign(u.href);
+  setTimeout(clearFlight,2200);
 });
+
+
 const bank=document.querySelector('.bank');
 if(bank){
   for(let i=0;i<12;i++){

@@ -11,21 +11,35 @@ header{position:relative;z-index:5;border:0}
 .contact-link:hover{background:#ffffff19}
 .primary:hover{background:var(--accent);filter:brightness(1.13)}
 .pix{position:absolute;image-rendering:pixelated;pointer-events:none;user-select:none}
-.flight{position:fixed;inset:0;pointer-events:none;z-index:1000;overflow:hidden;visibility:hidden}
+.flight{position:fixed;inset:0;pointer-events:none;z-index:1000;overflow:hidden;display:none;isolation:isolate}
 .flight:before{content:'';position:absolute;inset:0;background:linear-gradient(#2a1d55,#8a3f8f 60%,#de5e86)}
-.flight span{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(54px,11vw,154px)/1 Signature,cursive;color:#fff4dd;text-shadow:0 5px #5c307a,0 0 42px #241048;rotate:-5deg}
-.flight.departing{visibility:visible;pointer-events:auto}
-.flight.landing{animation:hideFlight .75s both}
-.departing .pix{animation:sail .46s cubic-bezier(.5,.02,.2,1) var(--delay) both}
-.landing .pix{animation:sail .55s cubic-bezier(.67,0,.35,1) var(--delay) both reverse}
-.departing:before{animation:veil .26s .27s both}
-.landing:before{animation:veil .34s both reverse}
-.departing span{animation:write .26s .31s both}
-.landing span{animation:write .26s both reverse}
-@keyframes sail{from{translate:var(--offset) 0}to{translate:0 0}}
+.flight span{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(46px,11vw,150px)/1 Signature,cursive;color:#fff4dd;text-shadow:0 4px #5c307a,0 0 42px #241048;transform:rotate(-5deg)}
+.flight i{position:absolute;inset:-1%;background-image:url(../images/flight/wisp2.png),url(../images/flight/wisp4.png),url(../images/flight/wisp6.png);background-size:39vw 33vh,42vw 37vh,51vw 48vh;background-repeat:repeat-y;background-position:-5vw 0,17vw 12vh,33vw 23vh;image-rendering:pixelated;--edge:-100%;mask-image:linear-gradient(to right,#000 45%,transparent 80%);will-change:transform}
+.flight i+i{scale:-1 1;background-position:-8vw 6vh,15vw 20vh,32vw 30vh;}
+.flight i:last-of-type{scale:1;--edge:0%;--drop:90%;background-size:40vw auto,48vw auto,56vw auto;background-repeat:repeat-x;background-position:0 112%,10vw 134%,45vw 174%;mask-image:none}
+.arriving .flight,.flight.departing,.flight.landing{display:block}
+.flight.departing{pointer-events:auto}
+.departing i{animation:sail .46s cubic-bezier(.5,.02,.2,1) both}
+.departing i+i{animation-delay:40ms}
+.landing i{animation:sail .48s cubic-bezier(.56,0,.4,1) both reverse}
+.landing i:first-child{animation-delay:40ms}
+.departing:before{animation:veil .26s .2s both}
+.landing:before{animation:veil .32s .04s both reverse}
+.departing span{animation:write .21s .26s both}
+.landing span{animation:write .2s .025s both reverse}
+.landing{animation:land .53s both}
+@keyframes sail{from{transform:translate3d(var(--edge),var(--drop,0),0)}to{transform:translate3d(0,0,0)}}
 @keyframes veil{from{opacity:0}to{opacity:1}}
-@keyframes write{from{opacity:0;scale:.76}to{opacity:1;scale:1}}
-@keyframes hideFlight{0%,99%{visibility:visible}100%{visibility:hidden}}
+@keyframes write{from{opacity:0;transform:rotate(-5deg) scale(.85)}to{opacity:1;transform:rotate(-5deg) scale(1)}}
+@keyframes land{0%,99%{visibility:visible}100%{visibility:hidden}}
+@media(max-width:740px){
+ .flight i{background-size:60vw 18vh,56vw 16vh,65vw 20vh}
+ .flight i:last-of-type{background-size:70vw auto,81vw auto,95vw auto}
+ .flight span{font-size:14vw}
+ .bank .pix:nth-child(even){display:none}
+}
+@media(prefers-reduced-motion:reduce){.flight:is(.departing,.landing),.arriving .flight{display:none}}
+
 .bank{pointer-events:none;position:relative;height:clamp(115px,13vw,230px);width:100vw;margin:4px calc(50% - 50vw) -8px;overflow:clip;mask-image:linear-gradient(black 50%,transparent)}
 .bank .pix{width:max(22%,190px);translate:calc(var(--dir)*var(--shift,0)*var(--k)*18vw) calc((1 - var(--shift,0))*23px*var(--k));mask-image:linear-gradient(black 48%,transparent 87%)}
 
