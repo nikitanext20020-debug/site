@@ -11,13 +11,40 @@ const reply = 'В пятницу, до 16:00. К макету нужно при�
 const clamp = x => Math.max(0, Math.min(1,x));
 let position = reduced.matches ? 7 : 0;
 let playing = !reduced.matches, inView = false, previous = -1, last = 0, raf;
-let app, head, mounted = false, turnStart = -5000, turnTime = 0, turning = false;
-function faceDisplay(){
-  if(!head || mobile.matches || reduced.matches || !inView || document.hidden)return;
-  turnStart=performance.now();turnTime=0;
-  if(!turning)app.play();
-  turning=true;
+// The Blender turntable is decoded only on desktop, after first paint.
+const pilot=el('.robot img');
+const sky=el('.sky');
+const dial=el('.jog');
+const frames=[pilot.src];
+let gaze=0, lookAt=0, turnStart=-Infinity;
+function loadPilot(){
+  if(mobile.matches || reduced.matches || frames.length>1)return;
+  for(let i=1;i<=10;i++){
+    const image=new Image();
+    image.src='images/console/face'+String(i).padStart(2,'0')+'.webp';
+    frames.push(image);
+  }
 }
+function faceDisplay(){
+  if(!mobile.matches && !reduced.matches)turnStart=performance.now();
+}
+function pose(time){
+  const angle=time-turnStart;
+  const target=angle<1600 ? 10*Math.sin(Math.PI*clamp(angle/1600))**2 : lookAt;
+  gaze+=.24*(target-gaze);
+  const index=Math.max(0,Math.min(10,Math.round(gaze)));
+  const frame=frames[index];
+  if(index===0)pilot.src!==frames[0] && (pilot.src=frames[0]);
+  else if(frame?.naturalWidth && pilot.src!==frame.src)pilot.src=frame.src;
+  return angle<1600 || Math.abs(target-gaze)>.05;
+}
+function resetMotion(){
+  if(mobile.matches||reduced.matches){
+    gaze=lookAt=0;turnStart=-Infinity;pilot.src=frames[0];
+    sky.style.removeProperty('--dx');sky.style.removeProperty('--dy');
+  }else loadPilot();
+}
+for(const media of [mobile,reduced])media.addEventListener('change',resetMotion);
 
 // Timebase and 24 fps counter adapted from the original editing desk, 634d304.
 function formatClock(value) {
@@ -51,10 +78,12 @@ function reveal(node, amount, dy=12) {
 function render(value) {
   position = Math.max(0,Math.min(duration,value));
   range.value = position;
+  dial.style.setProperty('--turn',position*45+'deg');
   const index = Number(position >= cut), t = position - cut*index;
   if (index !== previous) {
     if (previous !== -1) faceDisplay();
     previous=index;
+    document.body.classList.toggle('night',!!index);
     clips.forEach((c,i)=>c.setAttribute('aria-pressed',String(i===index)));
     el('.bots').hidden=!!index; el('.local').hidden=!index;
     el('.benefit span').textContent=descriptions[index];
@@ -92,16 +121,7 @@ function tick(now){
     if(last)render(position+Math.max(0,now-last)/1000);
     if(position>=duration){playing=false;controls()}
   }
-  // Avoid running the full Spline scene while the operator holds a pose.
-  // Limit the angular step so slower GPUs still show the turn rather than skipping it.
-  if(turning && now>=turnStart){
-    turnTime+=Math.min(120,Math.max(0,now-(last||turnStart)));
-    const k=clamp(turnTime/1450);
-    head.rotation.y=-.12-.65*Math.sin(Math.PI*Math.pow(k,.72))**2;
-    head.rotation.z=.06*Math.sin(k*Math.PI);
-    app.requestRender();
-    if(turnTime>1600){turning=false;app.stop()}
-  }
+  const turning=pose(now);
   last=now;
   if(playing || turning) raf=requestAnimationFrame(tick);
 }
@@ -115,7 +135,7 @@ function select(index){
   resume();
 }
 clips.forEach((button,i)=>button.onclick=()=>select(i));
-el('#back').onclick=()=>select(1-previous);
+
 el('#next').onclick=()=>select(1-previous);
 toggle.onclick=()=>{
   if(position===duration)render(0);
@@ -170,48 +190,80 @@ function drawTracks(){
   circuit.innerHTML='<g transform="translate(250 215) scale(1 .66) rotate(45)">'+traces.join('')+'</g>';
 }
 
-const rig=el('.rig'), robot=el('.robot');
-function sizeRig(){
-  const scale=Math.min(robot.clientWidth/490,robot.clientHeight/475);
-  rig.style.setProperty('--zoom',scale);
+
+let drag=null;
+dial.addEventListener('pointerdown',e=>{
+  if(e.button!==0)return;
+  dial.setPointerCapture(e.pointerId);
+  drag={x:e.clientX,y:e.clientY,time:position,moved:false};
+});
+dial.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  const delta=e.clientX-drag.x+drag.y-e.clientY;
+  if(!drag.moved && Math.abs(delta)<4)return;
+  drag.moved=true;
+  playing=false;render(drag.time+delta/10);resume();
+});
+dial.onpointercancel=()=>{drag=null};
+dial.onclick=e=>{
+  if(!drag?.moved || e.detail===0)select(1-previous);
+  drag=null;
+};
+dial.onkeydown=e=>{
+  if(!['ArrowRight','ArrowLeft'].includes(e.key))return;
+  e.preventDefault();playing=false;render(position+(e.key==='ArrowRight' ? .5 : -.5));resume();
+};
+function follow(e){
+  if(mobile.matches||reduced.matches||!inView)return;
+  const x=e.clientX/innerWidth-.5, y=e.clientY/innerHeight-.5;
+  sky.style.setProperty('--dx',(-x*16)+'px');
+  sky.style.setProperty('--dy',(-y*10)+'px');
+  lookAt=e.target.closest('.operator')?0:clamp(.24-x)*8;
+  if(!playing){cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
 }
-new ResizeObserver(sizeRig).observe(robot);
-async function mount(){
-  if(mobile.matches || reduced.matches || mounted || !inView) return;
-  mounted=true;
-  try {
-    const {Application}=await import('https://unpkg.com/@splinetool/runtime@1.12.98/build/runtime.js');
-    if(mobile.matches || reduced.matches){mounted=false;return}
-    app=new Application(el('.rig canvas'),{renderOnDemand:true});
-    await app.load('https://prod.spline.design/M50NBbEv2q-foOLT/scene.splinecode');
-    // Original dev scene: the CTA is a separate 3D object. The HTML button now owns all input.
-    for(const name of ['Rectangle','Group 2']) {
-      const o=app.findObjectByName(name);if(o)o.visible=false;
-    }
-    app.setBackgroundColor('rgba(0,0,0,0)');
-    head=app.findObjectByName('Robot');
-    head.rotation.y=-.12;
-    app.requestRender();
-    sizeRig();
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{
-      if(head && !turning)app.stop();
-      syncRobot();
-    }));
-  } catch {
-    robot.classList.remove('ready');
-    head=null;app?.dispose();app=null;
-  }
-}
-function syncRobot(){
-  if(!app)return;
-  const active=!document.hidden && inView && !mobile.matches && !reduced.matches;
-  robot.classList.toggle('ready',active && !!head);
-  if(!active){turning=false;app.stop()}
-}
-for(const media of [mobile,reduced])media.addEventListener('change',()=>{syncRobot();mount()});
-document.addEventListener('visibilitychange',syncRobot);
+el('#console').addEventListener('pointermove',follow);
+el('#console').addEventListener('pointerleave',()=>{lookAt=0;if(!playing)resume()});
 drawTracks();render(position);controls();
 new IntersectionObserver(([entry])=>{
-  inView=entry.isIntersecting;resume();syncRobot();
-  if(inView)requestAnimationFrame(mount);
+  inView=entry.isIntersecting;resume();
+  if(inView)requestAnimationFrame(loadPilot);
 }).observe(el('.deck'));
+
+// Short mechanical clicks are synthesized only after explicit opt-in.
+let audio;
+const sound=el('.audio');
+function tap(strength=1){
+  if(!audio||sound.getAttribute('aria-pressed')!=='true')return;
+  const length=Math.floor(audio.sampleRate*.055);
+  const buffer=audio.createBuffer(1,length,audio.sampleRate), data=buffer.getChannelData(0);
+  for(let i=0;i<length;i++){
+    const t=i/audio.sampleRate;
+    data[i]=strength*(.15*Math.sin(t*1980)+.07*(Math.random()*2-1))*Math.exp(-t*112);
+  }
+  const effect=audio.createBufferSource();
+  effect.buffer=buffer;effect.connect(audio.destination);effect.start();
+}
+sound.onclick=()=>{
+  const enabled=sound.getAttribute('aria-pressed')!=='true';
+  if(enabled){audio??=new AudioContext();audio.resume()}
+  sound.setAttribute('aria-pressed',String(enabled));
+  sound.title=enabled?'Выключить звуки пульта':'Включить звуки пульта';
+  tap();
+};
+el('.deck').addEventListener('click',e=>{if(e.target.closest('button'))tap()});
+const track=el('.work-grid');
+const [prevWork,nextWork]=document.querySelectorAll('.railcontrols button');
+function updateRail(){
+  prevWork.disabled=track.scrollLeft<2;
+  nextWork.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-2;
+}
+function roll(direction){
+  const step=track.children[1].offsetLeft-track.children[0].offsetLeft;
+  track.scrollBy({left:step*direction,behavior:reduced.matches?'auto':'smooth'});
+  tap();
+}
+prevWork.onclick=()=>roll(-1);
+nextWork.onclick=()=>roll(1);
+track.addEventListener('scroll',updateRail,{passive:true});
+new ResizeObserver(updateRail).observe(track);
+updateRail();

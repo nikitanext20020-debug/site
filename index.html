@@ -13,10 +13,12 @@
   <meta property="og:description" content="Внедряю ИИ в рабочие процессы, связываю сервисы и автоматизирую рутину.">
   <meta property="og:image" content="https://nikitos404.ru/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#121314">
+  <meta name="theme-color" content="#141838">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="images/console/air.webp" as="image">
+  <link rel="preload" href="fonts/autograph.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/type.css">
   <link rel="stylesheet" href="css/site.css">
   <script defer src="js/site.js"></script>
@@ -25,10 +27,16 @@
 </head>
 <body data-page="index">
 <a class="skip" href="#main">К содержанию</a>
-<header><div class="wrap bar"><a class="brand" href="./" aria-label="Nik — главная"><svg viewBox="0 0 42 36" aria-hidden="true"><path fill="currentColor" d="M1 32 9 4h7l12 16L33 4h8l-8 28h-7L14 16 9 32z"/></svg>Nik</a><nav id="nav" aria-label="Основное меню"><a href="./" aria-current="page">Главная</a><a href="dev.html">Разработка</a><a href="design.html">Дизайн</a><a href="montage.html">Монтаж</a></nav><a class="contact-link" href="#contact">Связаться ↗</a><button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span><span></span></button></div></header>
+<header><div class="wrap bar"><a class="brand" href="./" aria-label="Nik — главная"><svg viewBox="0 0 42 36" aria-hidden="true"><path fill="currentColor" d="M1 32 9 4h7l12 16L33 4h8l-8 28h-7L14 16 9 32z"/></svg>Nik</a><nav id="nav" aria-label="Основное меню"><a href="./" aria-current="page">Главная</a><a href="dev.html">Разработка</a><a href="design.html">Дизайн</a><a href="montage.html">Монтаж</a></nav><button class="audio" aria-label="Звуки пульта" aria-pressed="false" title="Включить звуки пульта"><i></i><i></i><i></i><i></i><i></i></button><a class="contact-link" href="#contact">Обсудить проект</a><button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span><span></span></button></div></header>
 <main id="main" class="wrap">
 <section id="console" aria-labelledby="deck-title">
-  <div class="deck-heading"><h1 id="deck-title">Боты и нейросети в работе</h1><a href="#works">Смотреть проекты <svg><use href="#down"/></svg></a></div>
+  <div class="sky" aria-hidden="true"><div class="panorama"></div>
+    <div class="space"><i></i><i></i><i></i></div><div class="luna"></div>
+  </div>
+  <div class="deck-heading">
+    <h1 id="deck-title">Привет, я <span>Ник<svg viewBox="0 0 170 30" aria-hidden="true"><path d="M5 22Q64 2 163 11Q100 12 55 27"/></svg></span></h1>
+    <p>Делаю ботов и внедряю нейросети. <br>Всё началось с видеомонтажа.</p>
+  </div>
   <svg class="glyphs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
    <symbol id="go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
@@ -47,6 +55,7 @@
    <linearGradient id="max-blue" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#08bdf9"/><stop offset="1" stop-color="#702cf3"/></linearGradient>
   </svg>
   <div class="deck">
+    <div class="chassis" aria-hidden="true"><div class="badge">Nik <i>Studio</i></div><span>✦</span></div>
     <div class="console-body">
       <div class="monitor">
         <div class="display">
@@ -73,22 +82,21 @@
           </div>
           <div class="osd"><span>Демонстрация</span><time id="monitor-timecode">00:00:00:00</time></div>
         </div>
-        <div class="benefit"><span aria-live="polite">Один пост выходит по расписанию в Telegram и MAX</span><a id="discuss" href="https://t.me/pythonvoin">Обсудить <svg><use href="#go"/></svg></a></div>
+        <div class="benefit"><span aria-live="polite">Один пост выходит по расписанию в Telegram и MAX</span><a id="discuss" href="https://t.me/pythonvoin">Обсудить</a></div>
       </div>
       <aside class="operator">
-        <div class="engraving"><b><i></i><i></i><i></i><i></i></b>Пульт&nbsp;Nik<span></span></div>
         <button class="robot" data-chat aria-label="Открыть чат с ИИ-оператором">
-          <img width="430" height="410" src="images/console/operator.webp" alt="">
-          <span class="rig"><canvas width="580" height="540"></canvas></span>
+          <img width="430" height="470" src="images/console/face00.webp" alt="">
         </button>
         <button class="ask" data-chat><svg><use href="#talk"/></svg>Спросить ИИ</button>
       </aside>
     </div>
     <div class="editor">
       <div class="transport">
-        <button id="back" aria-label="Предыдущий клип"><svg><use href="#prev"/></svg></button>
+
         <button id="toggle" aria-label="Пауза"><svg><use href="#pause"/></svg></button>
         <button id="next" aria-label="Следующий клип"><svg><use href="#prev"/></svg></button>
+        <button class="jog" aria-label="Колесо перемотки. Нажмите для перехода к следующему клипу или потяните для перемотки"><i></i></button>
         <span id="elapsed">00:00 / 00:16</span>
       </div>
       <div class="timeline" id="timeline-track">
@@ -102,13 +110,13 @@
       </div>
     </div>
   </div>
+  <a class="explore" href="#works">Смотреть проекты <svg><use href="#down"/></svg></a>
 </section>
-<section id="works" class="block"><div class="section-title"><h2>Избранные работы</h2><a href="dev.html#cases">Все демо ↗</a></div><div class="work-grid"><article class="work"><button data-demo="neurocore" aria-label="Открыть демо: NeuroCore"><img width="720" height="405" loading="lazy" src="labs/neurocore-preview.webp" alt=""><span>Открыть демо ↗</span></button><h3>NeuroCore</h3><p>Панель для работы с Telegram: лента событий, управление каналами и статистика.</p></article><article class="work"><button data-demo="vpn" aria-label="Открыть демо: Облачко VPN"><img width="720" height="405" loading="lazy" src="labs/vpn-preview.webp" alt=""><span>Открыть демо ↗</span></button><h3>Облачко VPN</h3><p>Сайт сервиса с выбором тарифа, списком серверов и переходом в Telegram.</p></article></div></section>
-<section class="creative block">
- <article><a href="design.html"><img loading="lazy" width="640" height="360" src="images/design/thumb/yt-preview-2.webp" alt=""><h2>Дизайн ↗</h2></a><p>Оформлю канал или витрину магазина. Превью, карточки товаров, логотипы и шапки.</p><a data-tg href="https://t.me/pythonvoin">Обсудить дизайн ↗</a></article>
- <article><a href="montage.html"><img loading="lazy" width="640" height="360" src="videos/Nikita.webp" alt=""><h2>Монтаж ↗</h2></a><p>Соберу из исходников готовое видео. Ролики для YouTube, вертикальные клипы и промо.</p><a data-tg href="https://t.me/pythonvoin">Обсудить монтаж ↗</a></article>
-</section>
-<section class="block split" id="about"><h2>Обо мне</h2><div><p class="bio">Я Никита, разработчик и автор YouTube-канала о дизайне.</p><a data-social="youtube" href="https://youtube.com/@yotubeThebadBoy">YouTube · <span id="subs">272K</span> подписчиков ↗</a><details class="channel"><summary>Видео на канале</summary><div id="channel"></div></details></div></section>
+<section id="works" class="block"><div class="section-title"><h2>Мои проекты</h2><a href="dev.html#cases">Все демо</a><div class="railcontrols"><button aria-label="Предыдущий проект">‹</button><button aria-label="Следующий проект">›</button></div></div><div class="work-grid"><article class="work"><button data-demo="neurocore" aria-label="Открыть демо: NeuroCore"><img width="720" height="405" loading="lazy" src="labs/neurocore-preview.webp" alt=""><span>Открыть демо</span></button><h3>NeuroCore</h3><p>Панель для работы с Telegram: лента событий, управление каналами и статистика.</p></article><article class="work"><button data-demo="vpn" aria-label="Открыть демо: Облачко VPN"><img width="720" height="405" loading="lazy" src="labs/vpn-preview.webp" alt=""><span>Открыть демо</span></button><h3>Облачко VPN</h3><p>Сайт сервиса с выбором тарифа, списком серверов и переходом в Telegram.</p></article>
+ <article class="work"><a class="cover" href="design.html"><img loading="lazy" width="640" height="360" src="images/design/thumb/yt-preview-2.webp" alt=""><span>Открыть галерею</span></a><h3>Дизайн</h3><p>Оформлю канал или витрину магазина. Превью, карточки товаров, логотипы и шапки.</p><a data-tg href="https://t.me/pythonvoin">Обсудить дизайн</a></article>
+ <article class="work"><a class="cover" href="montage.html"><img loading="lazy" width="640" height="360" src="videos/Nikita.webp" alt=""><span>Смотреть работы</span></a><h3>Монтаж</h3><p>Соберу из исходников готовое видео. Ролики для YouTube, вертикальные клипы и промо.</p><a data-tg href="https://t.me/pythonvoin">Обсудить монтаж</a></article>
+</div></section>
+<section class="block split" id="about"><h2>За пультом</h2><div><p class="bio">Я Никита, разработчик и автор YouTube-канала о дизайне.</p><a data-social="youtube" href="https://youtube.com/@yotubeThebadBoy">YouTube · <span id="subs">272K</span> подписчиков ↗</a><details class="channel"><summary>Видео на канале</summary><div id="channel"></div></details></div></section>
 </main>
 <footer id="contact"><div class="wrap">
  <div class="section-title"><div><h2>Обсудим задачу?</h2><p>Расскажите, что хотите получить. Можно своими словами.</p></div><a class="btn primary" data-tg href="https://t.me/pythonvoin">Написать в Telegram <span aria-hidden="true">↗</span></a></div>
