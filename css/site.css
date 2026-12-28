@@ -28,8 +28,8 @@ header,.block,footer {border-color:var(--line);border-style:solid;border-width:0
 header {border-bottom-width:1px}
 .bar,.bottom,.brand,.bar nav,.actions,.btn,.section-title,.filters,.dialog-bar,.switch,.contact-link {display:flex;align-items:center}
 .bar {height:88px;justify-content:space-between;position:relative}
-.brand {color:var(--ink);font-weight:700;font-size:26px;letter-spacing:-.055em;gap:8px}
-.brand svg {width:35px}
+.brand {color:var(--ink);min-height:44px;flex-shrink:0}
+.brand svg {display:block;width:70px;height:auto}
 .bar nav {gap:clamp(18px,3vw,44px)}
 .bar nav a,.bottom a:not(.brand) {color:var(--muted);font-size:.96rem;font-weight:480}
 .bar nav a[aria-current],.bar nav a:hover,.bottom a:hover,a:hover:not(.btn,.brand,.creative a) {color:var(--ink)}
@@ -153,8 +153,7 @@ dialog.chat {width:min(94vw,520px)}
   .menu {display:grid;place-content:center;gap:6px;width:44px;height:44px;margin-right:-8px}
   .menu span {width:22px;height:2px;background:var(--ink)}
   .contact-link {margin-left:auto;margin-right:18px;font-size:.94rem}
-  .brand {font-size:23px}
-  .brand svg {width:29px}
+  .brand svg {width:58px}
   .hero,.split,.intro:is(.movie,.dev-intro),.creative,.work-grid,#more {grid-template-columns:1fr;gap:32px}
   .hero {padding:46px 0 38px;gap:14px}
   .lead {padding:0}

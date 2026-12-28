@@ -61,6 +61,5 @@ header{position:relative;z-index:5;border:0}
  .bar nav{gap:clamp(12px,1.8vw,20px)}
  .bar nav a,.bar nav a[aria-current]{font-size:14px}
  .bar .contact-link{font-size:13px;padding:0 12px}
- .bar .brand{font-size:22px;gap:4px}
- .bar .brand svg{width:28px}
+ .bar .brand svg{width:58px}
 }
