@@ -28,7 +28,8 @@ for(const [i,name] of works.entries()){
   b.onclick=e=>{
     if(swiped&&e.detail)return;
     if(index!==i){shift(i);return}
-    const source=[...document.querySelectorAll('#previews [data-photo]')].find(x=>x.dataset.photo.endsWith('/'+name+'.webp'));
+    const source=all.find(x=>x.dataset.photo.endsWith('/'+name+'.webp'));
+    if(source&&!source.isConnected)drawWall('previews');
     if(source)source.click();
   };
   cards.push(b);rail.append(b);
@@ -53,12 +54,134 @@ rail.onpointerup=e=>{
 };
 rail.onpointercancel=()=>{drag=null;rail.classList.remove('moving');rail.style.cssText=''};
 rail.onpointerleave=()=>{if(!swiped)drag=null};
+// Use the original artwork for both the wall and the lightbox.
+const wall=document.querySelector('.wall');
+const filters=[...document.querySelectorAll('[data-filter]')];
+const names={
+ 'yt-preview-1':'Хайп или долгосрок?', 'yt-preview-2':'Самообман','yt-preview-3':'Осколки','yt-preview-4':'История в Roblox',
+ 'social-1':'Фил Спенсер','social-2':'Анимация товаров',
+ 'banner-1':'Ледяной мир','banner-2':'Crypto ONS','banner-3':'Красный и синий','banner-4':'Игровой канал',
+ 'logo-1':'ВланМил','logo-2':'Шаг','logo-3':'Сахар','logo-4':'Бионика Принт','logo-5':'Атлант',
+ 'card-1':'Держатель','card-2':'Эспандер','card-3':'Набор для съёмки','card-4':'Наушники',
+ 'work-1':'Микрофон','work-2':'Чистый звук','work-3':'Кольцевой свет'
+};
+const order=['yt-preview-3','work-1','logo-4','yt-preview-2','yt-preview-4','social-2','card-2','banner-2','work-3','yt-preview-1','logo-2','social-1','banner-4','card-3','logo-5','card-1','banner-1','work-2','logo-1','card-4','banner-3','logo-3'];
+const categories={previews:'previews',cards:'marketplaces',logos:'logos',banners:'banners'};
+const short={previews:'Превью',cards:'Карточка товара',logos:'Логотип',banners:'Шапка канала'};
+const motion=matchMedia('(prefers-reduced-motion:reduce)');
+const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){
+    entry.target.classList.add('present');observer.unobserve(entry.target);
+  }
+},{rootMargin:'70px 0px'});
+const all=[];
+let filter='all';
+function drawWall(next){
+  filter=next;
+  filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
+  const cards=all.filter(n=>filter==='all'||n.dataset.kind===filter);
+  const columns=innerWidth<620?1:innerWidth<960?2:3;
+  const slots=Array.from({length:columns},()=>document.createElement('div'));
+  const heights=slots.map(()=>0);
+  observer.disconnect();
+  wall.classList.toggle('mixed',next==='all');
+  cards.forEach((card,i)=>{
+    const col=heights.indexOf(Math.min(...heights));
+    heights[col]+=Number(card.dataset.h)+.22;
+    slots[col].append(card);
+    card.style.setProperty('--delay',col*55+'ms');
+    card.classList.remove('present');observer.observe(card);
+  });
+  wall.replaceChildren(...slots);
+}
+function choose(next){
+  drawWall(next);
+  document.getElementById('galleries').scrollIntoView({block:'start'});
+}
+filters.forEach(b=>b.onclick=()=>{
+  const value=b.dataset.filter;
+  history.replaceState(null,'',value==='all'?'#galleries':'#'+value);
+  choose(value);
+});
+const categoryHash=()=>filters.find(b=>b.dataset.filter===location.hash.slice(1));
+addEventListener('hashchange',()=>{if(categoryHash())choose(categoryHash().dataset.filter)});
+for(const query of ['(max-width:619px)','(max-width:959px)'])matchMedia(query).onchange=()=>drawWall(filter);
+const key=w=>w.image.split('/').pop().split('.')[0];
+window.nikCatalog.then(data=>{
+ const list=data.design_gallery.filter(w=>categories[w.category]&&url(w.image)).sort((a,b)=>(order.indexOf(key(a))+1||99)-(order.indexOf(key(b))+1||99));
+ for(const item of list){
+   const id=key(item),kind=categories[item.category];
+   const service=data.services.find(s=>s.category==='design'&&s.link==='#'+kind);
+   const name=names[id]||item.caption||short[item.category];
+   const card=document.createElement('button');
+   card.type='button';card.dataset.photo=url(item.image);card.dataset.title=name;card.dataset.kind=kind;
+   const tall=['work-1','work-2','work-3','card-3','card-4'].includes(id);
+   const logoRatio={'logo-1':427/782,'logo-2':427/782,'logo-3':567/749,'logo-4':502/634,'logo-5':713/1099};
+   const ratio=tall ? 1.32 : logoRatio[id] || (kind==='marketplaces' ? .67 : .5625);
+   card.dataset.h=ratio;card.style.setProperty('--ratio',1/ratio);
+   const img=new Image();img.loading='lazy';img.src=url(item.thumb)||url(item.image);img.alt='';
+   const surface=document.createElement('div');surface.className='foil';
+   const corner=document.createElement('i');corner.textContent='↗';corner.setAttribute('aria-hidden','true');
+   surface.append(img,corner);
+   const caption=document.createElement('div');caption.className='legend';
+   for(const [tag,value] of [['b',name],['span',service?.price||''],['small',short[item.category]]]){
+     const t=document.createElement(tag);t.textContent=value;caption.append(t);
+   }
+   card.append(surface,caption);
+   card.onpointermove=e=>{
+     if(e.pointerType!=='mouse'||motion.matches)return;
+     const r=surface.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=Math.min(1,(e.clientY-r.top)/r.height);
+     surface.style.setProperty('--cx',x*100+'%');surface.style.setProperty('--cy',y*100+'%');
+     surface.style.setProperty('--tiltx',(.5-y)*12+'deg');surface.style.setProperty('--tilty',(x-.5)*16+'deg');
+   };
+   all.push(card);
+ }
+ if(categoryHash())choose(categoryHash().dataset.filter);else drawWall('all');
+ if(location.hash==='#maker')document.querySelector('#maker').scrollIntoView({behavior:'instant'});
+});
+const backgrounds=[['t-dream','Космос'],['t-anim','Дракон'],['t-self','Отражение'],['t-hype','Взлёт'],['lake','Озеро']];
+const tones=[['#ffbf49','Золотой'],['#fff5ed','Белый'],['#ff8065','Коралловый'],['#83ffcd','Мятный'],['#c2aaff','Сиреневый']];
+const headline=document.querySelector('#headline'),mockup=document.querySelector('.mockup');
+let theme=0,tone=0;
+function compose(){
+  const text=headline.value.trim().slice(0,28);
+  const label=mockup.querySelector('strong');
+  label.textContent=text||'Твой заголовок';
+  label.style.color=tones[tone][0];
+  const longest=Math.max(...label.textContent.split(/\s/).map(s=>s.length));
+  label.style.fontSize=Math.min(9,81/Math.max(1,longest))+'cqw';
+  mockup.querySelector('img').src='images/flight/'+backgrounds[theme][0]+'.webp';
+  document.querySelector('#maker .btn').href=document.querySelector('[data-tg]').href+'?text='+encodeURIComponent('Привет! Хочу обложку «'+label.textContent.replace(/\s+/g,' ')+'». Фон: '+backgrounds[theme][1]+', цвет: '+tones[tone][1]+'.');
+}
+headline.oninput=()=>{
+ if(headline.value.split('\n').length>2)headline.value=headline.value.replace(/\n(?=[^\n]*\n)/g,' ');
+ compose();
+};
+for(const [group,items] of [['stock',backgrounds],['tones',tones]]){
+  const row=document.querySelector('.'+group);
+  items.forEach(([value,name],i)=>{
+    const b=document.createElement('button');
+    b.setAttribute('aria-label',name);b.setAttribute('aria-pressed',String(!i));
+    if(group==='stock')b.style.backgroundImage='url(images/flight/'+value+'.webp)';
+    else b.style.backgroundColor=value;
+    b.onclick=()=>{
+      row.querySelector('[aria-pressed=true]').setAttribute('aria-pressed','false');
+      b.setAttribute('aria-pressed','true');
+      if(group==='stock')theme=i;else tone=i;
+      compose();
+    };
+    row.append(b);
+  });
+}
+compose();
+
+
 let photos=[],current;
 const dialog=document.querySelector('dialog');
 document.addEventListener('click',e=>{
   const active=e.target.closest('[data-photo]');
   if(!active)return;
-  photos=[...active.closest('.gallery').querySelectorAll('[data-photo]')];
+  photos=all.filter(n=>n.isConnected);
   current=photos.indexOf(active);
   const controls=document.createElement('div');
   controls.className='photo-nav';

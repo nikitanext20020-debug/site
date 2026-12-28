@@ -17,16 +17,16 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="images/console/air.webp" as="image">
+  <link rel="preload" href="images/flight/sunset.webp" as="image">
   <link rel="preload" href="fonts/autograph.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/type.css">
-  <link rel="stylesheet" href="css/site.css">
-  <script defer src="js/site.js?v=flight2"></script>
-  <link rel="stylesheet" href="css/console.css?v=flight2">
-  <script defer type="module" src="js/console.js?v=flight2"></script>
-  <link rel="preload" href="images/flight/cloud.webp" as="image">
-  <link rel="stylesheet" href="css/flight.css?v=flight2">
-  <script type="module" src="js/flight.js?v=flight2"></script>
+  <link rel="stylesheet" href="css/site.css?v=signal3">
+  <script defer src="js/site.js?v=signal3"></script>
+  <link rel="stylesheet" href="css/console.css?v=signal3">
+  <script defer type="module" src="js/console.js?v=signal3"></script>
+  <link rel="preload" href="images/flight/wisp1.png" as="image">
+  <link rel="stylesheet" href="css/flight.css?v=signal3">
+  <script type="module" src="js/flight.js?v=signal3"></script>
 </head>
 <body data-page="index">
 <a class="skip" href="#main">К содержанию</a>
@@ -142,9 +142,17 @@
 </section>
 <div aria-hidden="true" class="bank"></div>
 <section id="works" class="block"><div class="section-title"><h2>Мои проекты</h2><a href="dev.html#cases">Все демо</a><div class="railcontrols"><button aria-label="Предыдущий проект">‹</button><button aria-label="Следующий проект">›</button></div></div><div class="work-grid"><article class="work"><button data-demo="neurocore" aria-label="Открыть демо: NeuroCore"><img width="720" height="405" loading="lazy" src="labs/neurocore-preview.webp" alt=""><span>Открыть демо</span></button><h3>NeuroCore</h3><p>Панель для работы с Telegram: лента событий, управление каналами и статистика.</p></article><article class="work"><button data-demo="vpn" aria-label="Открыть демо: Облачко VPN"><img width="720" height="405" loading="lazy" src="labs/vpn-preview.webp" alt=""><span>Открыть демо</span></button><h3>Облачко VPN</h3><p>Сайт сервиса с выбором тарифа, списком серверов и переходом в Telegram.</p></article>
- <article class="work"><a class="cover" href="design.html"><img loading="lazy" width="640" height="360" src="images/design/thumb/yt-preview-2.webp" alt=""><span>Открыть галерею</span></a><h3>Дизайн</h3><p>Оформлю канал или витрину магазина. Превью, карточки товаров, логотипы и шапки.</p><a data-tg href="https://t.me/pythonvoin">Обсудить дизайн</a></article>
- <article class="work"><a class="cover" href="montage.html"><img loading="lazy" width="640" height="360" src="videos/Nikita.webp" alt=""><span>Смотреть работы</span></a><h3>Монтаж</h3><p>Соберу из исходников готовое видео. Ролики для YouTube, вертикальные клипы и промо.</p><a data-tg href="https://t.me/pythonvoin">Обсудить монтаж</a></article>
+<article class="work"><button data-video="videos/projects/kadr.mp4" data-title="Кадр"><img loading="lazy" width="920" height="518" src="videos/projects/kadr-art.webp" alt=""><span>Смотреть ролик</span></button><h3>Кадр</h3><p>Скриншоты, разметка и быстрый экспорт в Windows.</p></article>
+<article class="work"><button data-video="videos/projects/tg.mp4" data-title="TG Publisher"><img loading="lazy" width="920" height="518" src="videos/projects/tg-art.webp" alt=""><span>Смотреть ролик</span></button><h3>TG Publisher</h3><p>Подготовка публикаций и отправка постов в Telegram.</p></article>
+<article class="work"><button data-video="videos/projects/leto.mp4" data-title="Лето"><img loading="lazy" width="920" height="518" src="videos/projects/leto-art.webp" alt=""><span>Смотреть ролик</span></button><h3>Лето</h3><p>VPN-клиент для Windows.</p></article>
+<article class="work"><button data-video="videos/projects/max.mp4" data-title="Desiree"><img loading="lazy" width="920" height="518" src="videos/projects/max-art.webp" alt=""><span>Смотреть ролик</span></button><h3>Desiree</h3><p>Отбор и публикация постов для MAX.</p></article>
 </div></section>
+<nav class="paths" aria-label="Услуги">
+  <a href="dev.html"><b>Разработка</b><span>Боты для Telegram и MAX, нейросети, сайты и автоматизация.</span><i>↗</i><img loading="lazy" src="videos/projects/leto-art.webp" alt=""></a>
+  <a href="design.html"><b>Дизайн</b><span>Превью, карточки товаров, логотипы и оформление каналов.</span><i>↗</i><img loading="lazy" src="images/design/thumb/yt-preview-3.webp" alt=""></a>
+  <a href="montage.html"><b>Монтаж</b><span>Реклама и видео для YouTube. Работаю с ритмом, цветом и звуком.</span><i>↗</i><img loading="lazy" src="videos/Nikita.webp" alt=""></a>
+</nav>
+
 <section class="block split" id="about"><h2>За пультом</h2><div><p class="bio">Я Никита, разработчик и автор YouTube-канала о дизайне.</p><a data-social="youtube" href="https://youtube.com/@yotubeThebadBoy">YouTube · <span id="subs">272K</span> подписчиков ↗</a><details class="channel"><summary>Видео на канале</summary><div id="channel"></div></details></div></section>
 </main>
 <footer id="contact"><div class="wrap">

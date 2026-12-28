@@ -18,61 +18,77 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/type.css">
-  <link rel="stylesheet" href="css/site.css">
-  <script defer src="js/site.js?v=flight2"></script>
-  <link rel="preload" href="images/flight/cloud.webp" as="image">
-  <link rel="stylesheet" href="css/flight.css?v=flight2">
-  <script type="module" src="js/flight.js?v=flight2"></script>
-  <link rel="stylesheet" href="css/dev.css?v=flight2">
-  <script type="module" src="js/dev.js?v=flight2"></script>
+  <link rel="stylesheet" href="css/site.css?v=signal3">
+  <script defer src="js/site.js?v=signal3"></script>
+  <link rel="preload" href="images/flight/wisp1.png" as="image">
+  <link rel="stylesheet" href="css/flight.css?v=signal3">
+  <script type="module" src="js/flight.js?v=signal3"></script>
+  <link rel="stylesheet" href="css/dev.css?v=signal3">
+  <script type="module" src="js/dev.js?v=signal3"></script>
 </head>
 <body data-page="dev">
 <a class="skip" href="#main">К содержанию</a>
 <header><div class="wrap bar"><a class="brand" href="./" aria-label="Nik — главная"><svg viewBox="0 0 42 36" aria-hidden="true"><path fill="currentColor" d="M1 32 9 4h7l12 16L33 4h8l-8 28h-7L14 16 9 32z"/></svg>Nik</a><nav id="nav" aria-label="Основное меню"><a href="./">Главная</a><a href="dev.html" aria-current="page">Разработка</a><a href="design.html">Дизайн</a><a href="montage.html">Монтаж</a></nav><a class="contact-link" href="#contact">Обсудить проект</a><button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span><span></span></button></div></header>
 <main id="main" class="wrap">
-<section class="lab" id="ai-agent-case">
- <div class="lab-copy">
-  <h1>Разработка<br><span>и нейросети</span></h1>
-  <p>Делаю ботов, подключаю ИИ и связываю ваши сервисы. Вот как заявка с сайта попадает в CRM.</p>
-  <div class="terminal">
-   <div><i></i><i></i><i></i>nik@studio: ~/orders</div>
-   <ol id="log" aria-live="polite"></ol>
-   <button id="run">▶　Запустить заявку</button>
+<section class="broadcast" id="ai-agent-case">
+ <div class="on-air">
+  <div class="intro-text">
+   <h1>Разработка<br><span>и нейросети</span></h1>
+   <p>Пишу ботов для Telegram и MAX, делаю приложения для Windows и подключаю ИИ к вашим сервисам.</p>
   </div>
-  <a href="#cases">Открыть демо ↓</a>
- </div>
- <div class="machine">
-  <button class="bot" data-pilot data-chat aria-label="Открыть ИИ-чат"><img width="430" height="470" src="images/console/face00.webp" alt=""><span>Спросить ИИ ↗</span></button>
-  <div class="layers" aria-label="Этапы обработки заявки">
-   <button aria-pressed="true"><i></i><b>01　Сайт</b></button>
-   <button aria-pressed="false"><i></i><b>02　API</b></button>
-   <button aria-pressed="false"><i></i><b>03　ИИ</b></button>
-   <button aria-pressed="false"><i></i><b>04　CRM</b></button>
+  <div class="receiver" aria-label="Телевизор с беззвучной нарезкой проектов">
+   <div class="cabinet">
+    <img class="case" src="images/flight/monitor.webp" width="815" height="601" alt="">
+    <div class="tube">
+     <div class="osd"><b id="channel-no">CH 01</b><span id="channel-name">TG Publisher</span><strong>● ЭФИР</strong></div>
+     <video id="reel" muted autoplay loop playsinline preload="auto" disablepictureinpicture poster="videos/projects/tg-art.webp" src="videos/projects/channels.mp4"></video>
+     <div class="readout"><span id="mode">▶</span><div class="tape"><i></i></div><span id="counter">00:00</span></div>
+     <button id="watch" aria-label="Смотреть TG Publisher целиком"></button>
+    </div>
+    <button id="power" class="key" aria-label="Пауза"></button>
+    <button id="back" class="key" aria-label="Предыдущий канал"></button>
+    <button id="stop" class="key" aria-label="Пауза"></button>
+    <button id="forward" class="key" aria-label="Следующий канал"></button>
+    <button id="dial" class="key" aria-label="Переключить канал"></button>
+   </div>
   </div>
+  <div class="program">
+   <div class="guide"><span>В эфире</span><button id="toggle-air" aria-label="Приостановить нарезку">Ⅱ　Пауза</button></div>
+   <div class="channels" role="group" aria-label="Каналы">
+    <button aria-pressed="true"><small>01</small>TG Publisher</button>
+    <button aria-pressed="false"><small>02</small>Desiree · MAX</button>
+    <button aria-pressed="false"><small>03</small>Лето</button>
+    <button aria-pressed="false"><small>04</small>Кадр</button>
+   </div>
+   <div class="air-actions"><a href="#films">Все проекты ↓</a>
+    <button class="bot" data-pilot data-chat><img src="images/console/face00.webp" alt="" width="430" height="470">Спросить ИИ ↗</button>
+   </div>
+  </div>
+  <span class="fast"><i></i>Листай, чтобы перемотать ↓</span>
  </div>
 </section>
 
-<section class="block" id="cases"><h2>Попробуйте проекты</h2><div class="work-grid"><article class="work"><button data-demo="neurocore" aria-label="Открыть демо: NeuroCore"><img width="720" height="405" loading="lazy" src="labs/neurocore-preview.webp" alt=""><span>Открыть демо ↗</span></button><h3>NeuroCore</h3><p>Панель для работы с Telegram: лента событий, управление каналами и статистика.</p></article><article class="work"><button data-demo="vpn" aria-label="Открыть демо: Облачко VPN"><img width="720" height="405" loading="lazy" src="labs/vpn-preview.webp" alt=""><span>Открыть демо ↗</span></button><h3>Облачко VPN</h3><p>Сайт сервиса с выбором тарифа, списком серверов и переходом в Telegram.</p></article></div>
-<article class="crm"><div><h3>Заявки в CRM</h3><p>Демо на вымышленных данных. Меняйте статус заказа прямо в таблице.</p></div>
-<table><caption>Демо · вымышленные заказы</caption><thead><tr><th>Заказчик</th><th>Сумма</th><th>Статус</th></tr></thead><tbody><tr><th scope="row">Клиент 1</th><td>5 000 ₽</td><td><button class="state" aria-label="Новая. Изменить статус: клиент 1">Новая</button></td></tr><tr><th scope="row">Клиент 2</th><td>8 000 ₽</td><td><button class="state" aria-label="Новая. Изменить статус: клиент 2">Новая</button></td></tr></tbody></table></article></section>
-<section class="block" id="films"><h2>Проекты в движении</h2><div class="promos">
+<section class="block" id="films"><h2>Проекты целиком</h2><div class="promos">
   <button class="promo" data-title="TG Publisher" data-video="videos/projects/tg.mp4">
-    <img width="800" height="450" src="videos/projects/tg.webp" alt="" loading="lazy">
+    <img width="800" height="450" src="videos/projects/tg-art.webp" alt="" loading="lazy">
     <span><b>TG Publisher</b>Публикации в Telegram</span><i aria-hidden="true">▶</i>
   </button>
   <button class="promo" data-title="Desiree" data-video="videos/projects/max.mp4">
-    <img width="800" height="450" src="videos/projects/max.webp" alt="" loading="lazy">
+    <img width="800" height="450" src="videos/projects/max-art.webp" alt="" loading="lazy">
     <span><b>Desiree</b>Отбор постов для MAX</span><i aria-hidden="true">▶</i>
   </button>
   <button class="promo" data-title="Лето" data-video="videos/projects/leto.mp4">
-    <img width="800" height="450" src="videos/projects/leto.webp" alt="" loading="lazy">
+    <img width="800" height="450" src="videos/projects/leto-art.webp" alt="" loading="lazy">
     <span><b>Лето</b>VPN-клиент для Windows</span><i aria-hidden="true">▶</i>
   </button>
   <button class="promo" data-title="Кадр" data-video="videos/projects/kadr.mp4">
-    <img width="800" height="450" src="videos/projects/kadr.webp" alt="" loading="lazy">
+    <img width="800" height="450" src="videos/projects/kadr-art.webp" alt="" loading="lazy">
     <span><b>Кадр</b>Редактор скриншотов</span><i aria-hidden="true">▶</i>
   </button>
 </div></section>
+<section class="block" id="cases"><h2>Интерактивные демо</h2><div class="work-grid"><article class="work"><button data-demo="neurocore" aria-label="Открыть демо: NeuroCore"><img width="720" height="405" loading="lazy" src="labs/neurocore-preview.webp" alt=""><span>Открыть демо ↗</span></button><h3>NeuroCore</h3><p>Панель для работы с Telegram: лента событий, управление каналами и статистика.</p></article><article class="work"><button data-demo="vpn" aria-label="Открыть демо: Облачко VPN"><img width="720" height="405" loading="lazy" src="labs/vpn-preview.webp" alt=""><span>Открыть демо ↗</span></button><h3>Облачко VPN</h3><p>Сайт сервиса с выбором тарифа, списком серверов и переходом в Telegram.</p></article></div>
+<article class="crm"><div><h3>Заявки в CRM</h3><p>Демо на вымышленных данных. Меняйте статус заказа прямо в таблице.</p></div>
+<table><caption>Демо · вымышленные заказы</caption><thead><tr><th>Заказчик</th><th>Сумма</th><th>Статус</th></tr></thead><tbody><tr><th scope="row">Клиент 1</th><td>5 000 ₽</td><td><button class="state" aria-label="Новая. Изменить статус: клиент 1">Новая</button></td></tr><tr><th scope="row">Клиент 2</th><td>8 000 ₽</td><td><button class="state" aria-label="Новая. Изменить статус: клиент 2">Новая</button></td></tr></tbody></table></article></section>
 <section id="services" class="block split"><div><h2>Чем могу помочь</h2><p>Стоимость — по задаче</p></div><div id="directions"></div></section>
 <section class="block" id="projects" hidden><h2>Другие проекты</h2><div id="more"></div></section>
 <section class="block split" id="pricing"><h2>Стоимость</h2><div id="prices"></div></section>

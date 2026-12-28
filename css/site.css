@@ -73,8 +73,8 @@ details:first-child summary {padding-top:6px}
 .channel summary {font-size:1rem}
 #channel {padding-left:0;display:grid;gap:10px}
 .bio {font-size:clamp(1.2rem,2vw,1.65rem);margin-bottom:20px;letter-spacing:-.022em;color:var(--ink)}
-.work-grid,.creative,.steps,.gallery,.clips,#reviews>div,#more {display:grid;gap:var(--gap);grid-template-columns:repeat(2,minmax(0,1fr))}
-.work-grid,.steps,.gallery,.clips,#reviews>div,#more {margin-top:38px}
+.work-grid,.creative,.steps,.gallery,.clips,#more {display:grid;gap:var(--gap);grid-template-columns:repeat(2,minmax(0,1fr))}
+.work-grid,.steps,.gallery,.clips,#more {margin-top:38px}
 .work button,.poster,.gallery button {width:100%;position:relative;display:block;border-radius:16px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
 .work button:hover,.poster:hover,.gallery button:hover {border-color:var(--accent)}
 .work img,.poster img,.creative img,.gallery img {aspect-ratio:16/9;object-fit:cover}
@@ -161,7 +161,7 @@ dialog.chat {width:min(94vw,520px)}
   .contact-link {margin-left:auto;margin-right:18px;font-size:.94rem}
   .brand {font-size:23px}
   .brand svg {width:29px}
-  .hero,.split,.intro:is(.movie,.dev-intro),.creative,.work-grid,#reviews>div,#more {grid-template-columns:1fr;gap:32px}
+  .hero,.split,.intro:is(.movie,.dev-intro),.creative,.work-grid,#more {grid-template-columns:1fr;gap:32px}
   .hero {padding:46px 0 38px;gap:14px}
   .lead {padding:0}
   h1 {font-size:clamp(2rem,7.8vw,2.65rem)}
@@ -175,7 +175,7 @@ dialog.chat {width:min(94vw,520px)}
   .creative img {max-width:140px}
   .bottom {gap:18px;margin-top:38px}
   .bottom .brand {width:100%}
-  .work-grid,.gallery,.steps,.clips,#reviews>div {margin-top:26px}
+  .work-grid,.gallery,.steps,.clips {margin-top:26px}
   #marketplaces .gallery,#logos .gallery {grid-template-columns:repeat(2,1fr)}
   .gallery,.clips {gap:14px}
   .crm {padding:16px}

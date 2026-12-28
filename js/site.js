@@ -136,18 +136,6 @@ function render(data){
   function photo(src,title,thumb){
     return '<button data-photo="'+esc(url(src))+'" data-title="'+esc(title)+'"><img loading="lazy" width="640" height="360" alt="'+esc(title)+'" src="'+esc(url(thumb)||url(src))+'"></button>';
   }
-  if(page==='design'){
-    const groups={previews:'previews',marketplaces:'cards',banners:'banners',logos:'logos'};
-    $('#galleries').innerHTML=Object.entries(groups).map(([id,category])=>{
-      const s=services.find(s=>s.category==='design'&&s.link==='#'+id);
-      const works=data.design_gallery.filter(item=>item.category===category&&url(item.image));
-      if(!works.length)return '';
-      const name=s?.title||category;
-      return '<section class="block" id="'+id+'"><div class="section-title"><h2>'+esc(name)+'</h2><span class="price">'+esc(s?.price)+'</span>'+discuss(name)+'</div><p>'+esc(s?.description)+'</p><div class="gallery">'+works.map((w,i)=>photo(w.image,(w.caption||name)+' · '+(i+1),w.thumb)).join('')+'</div></section>';
-    }).join('');
-    $('#reviews').hidden=!data.testimonials?.length;
-    $('#reviews>div').innerHTML=(data.testimonials||[]).map(t=>'<blockquote><p>'+esc(t.text)+'</p><cite>'+esc(t.author)+' · '+esc(t.role)+'</cite></blockquote>').join('');
-  }
   if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 window.nikCatalog=fetch('data/portfolio.json').then(r=>r.json());

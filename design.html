@@ -18,13 +18,13 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/type.css">
-  <link rel="stylesheet" href="css/site.css">
-  <script defer src="js/site.js?v=flight2"></script>
-  <link rel="preload" href="images/flight/cloud.webp" as="image">
-  <link rel="stylesheet" href="css/flight.css?v=flight2">
-  <script type="module" src="js/flight.js?v=flight2"></script>
-  <link rel="stylesheet" href="css/design.css?v=flight2">
-  <script type="module" src="js/design.js?v=flight2"></script>
+  <link rel="stylesheet" href="css/site.css?v=signal3">
+  <script defer src="js/site.js?v=signal3"></script>
+  <link rel="preload" href="images/flight/wisp1.png" as="image">
+  <link rel="stylesheet" href="css/flight.css?v=signal3">
+  <script type="module" src="js/flight.js?v=signal3"></script>
+  <link rel="stylesheet" href="css/design.css?v=signal3">
+  <script type="module" src="js/design.js?v=signal3"></script>
 </head>
 <body data-page="design">
 <a class="skip" href="#main">К содержанию</a>
@@ -40,8 +40,36 @@
   <div class="advance"><button aria-label="Предыдущая работа">←</button><span></span><button aria-label="Следующая работа">→</button></div>
  </div>
 
-<nav class="filters" aria-label="Галереи"><a href="#previews">Превью</a><a href="#marketplaces">Карточки товаров</a><a href="#banners">Шапки каналов</a><a href="#logos">Логотипы</a></nav></section>
-<div id="galleries"></div><section class="block" id="reviews" hidden><h2>Отзывы</h2><div></div></section>
+<nav class="filters" aria-label="Разделы дизайна"><a href="#galleries">Смотреть работы ↓</a><a href="#maker">Собрать своё превью ↗</a></nav></section>
+<section id="galleries" class="proof">
+ <div class="wall-title"><h2>Все <em>работы</em></h2><a href="https://t.me/pythonvoin" data-tg>Обсудить дизайн ↗</a></div>
+ <div class="switches" role="group" aria-label="Категории работ">
+  <button data-filter="all" aria-pressed="true">Все</button>
+  <button data-filter="previews" aria-pressed="false">Превью</button>
+  <button data-filter="marketplaces" aria-pressed="false">Карточки товаров</button>
+  <button data-filter="banners" aria-pressed="false">Шапки каналов</button>
+  <button data-filter="logos" aria-pressed="false">Логотипы</button>
+ </div>
+ <div class="wall" aria-label="Галерея работ"></div>
+</section>
+<section id="maker" class="block">
+ <h2>Собери своё <em>превью</em></h2>
+ <div class="bench">
+  <div class="mockup">
+    <img alt="" src="images/flight/t-dream.webp" loading="lazy" width="720" height="405">
+    <strong></strong>
+  </div>
+  <div class="ink">
+    <label for="headline">Твой заголовок</label>
+    <textarea id="headline" maxlength="28" rows="2" placeholder="До 28 символов">Как рождаются
+идеи</textarea>
+    <div class="stock" role="group" aria-label="Фон обложки"></div>
+    <div class="tones" role="group" aria-label="Цвет заголовка"></div>
+    <a class="btn primary" href="https://t.me/pythonvoin">Обсудить обложку ↗</a>
+  </div>
+ </div>
+</section>
+
 </main>
 <footer id="contact"><div class="wrap">
  <div class="section-title"><div><h2>Обсудим задачу?</h2><p>Расскажите, что хотите получить. Можно своими словами.</p></div><a class="btn primary" data-tg href="https://t.me/pythonvoin">Написать в Telegram <span aria-hidden="true">↗</span></a></div>

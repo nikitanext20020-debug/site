@@ -269,3 +269,11 @@ nextWork.onclick=()=>roll(1);
 track.addEventListener('scroll',updateRail,{passive:true});
 new ResizeObserver(updateRail).observe(track);
 updateRail();
+
+for(const row of document.querySelectorAll('.paths a')){
+  row.onpointermove=e=>{
+    const rect=row.getBoundingClientRect();
+    row.style.setProperty('--x',(e.clientX-rect.x-rect.width*.5)*.24+'px');
+    row.style.setProperty('--y',(e.clientY-rect.y-rect.height*.5)*.9+'px');
+  };
+}
