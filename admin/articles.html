@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Статьи · Редакция Ника</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/type.css">
+  <link rel="stylesheet" href="../css/notes.css?v=paper1">
+  <link rel="stylesheet" href="articles.css?v=1">
+  <script type="module" src="articles.js?v=1"></script>
+</head>
+<body>
+<header>
+ <div class="top">
+  <a class="brand" href="../articles.html">← Журнал</a>
+  <span id="saved" role="status">Новый черновик</span>
+  <div class="actions">
+   <button id="preview">Предпросмотр</button>
+   <button id="publish" class="primary">Публикация ↗</button>
+  </div>
+ </div>
+</header>
+<main>
+ <aside>
+  <div class="library-head"><h1>Редакция</h1><button id="create">+ Новая статья</button></div>
+  <details id="library" open>
+   <summary>Мои статьи</summary>
+   <h2>Черновики</h2>
+   <div id="drafts"></div>
+   <h2>В журнале</h2>
+   <div id="published">Загружаю список…</div>
+   <a href="./index.html" id="account">Войти через CMS →</a>
+  </details>
+ </aside>
+ <section class="workbench" aria-label="Редактор статьи">
+  <p id="notice" role="alert" hidden></p>
+  <form id="form">
+   <div class="metadata">
+    <select name="category" aria-label="Рубрика"></select>
+    <input type="date" name="date" aria-label="Дата статьи" required>
+    <span id="length"></span>
+   </div>
+   <textarea name="title" rows="1" maxlength="120" placeholder="Заголовок статьи" aria-label="Заголовок" required></textarea>
+   <textarea name="summary" rows="2" maxlength="280" placeholder="О чём статья? Эта строка появится в журнале." aria-label="Краткое описание" required></textarea>
+   <div class="cover-row">
+    <div id="sample"></div>
+    <div class="cover-controls">
+     <label for="art">Обложка</label>
+     <select id="art" name="art"></select>
+     <input name="image" type="url" aria-label="Адрес обложки" placeholder="https://…" maxlength="1200" hidden>
+    </div>
+   </div>
+   <div class="format" role="group" aria-label="Форматирование">
+    <button type="button" data-style="h" title="Подзаголовок">H2</button>
+    <button type="button" data-style="bold" title="Полужирный"><strong>Ж</strong></button>
+    <button type="button" data-style="quote">Цитата</button>
+    <button type="button" data-style="list">Список</button>
+    <button type="button" data-style="link">Ссылка</button>
+    <button type="button" data-style="picture" title="Вставить изображение по ссылке" aria-label="Добавить изображение"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 4-4 3 3 6-7 5 6"/></svg></button>
+   </div>
+   <textarea name="body" rows="9" maxlength="60000" placeholder="Начните писать. Чтобы выделить фразу, выберите её и нажмите кнопку над текстом." aria-label="Текст статьи" required></textarea>
+   <div class="edit-end">
+    <button id="download" type="button">Скачать текст ↓</button>
+    <button id="discard" type="button" disabled>Удалить черновик</button>
+   </div>
+  </form>
+  <p class="hint">Черновики хранятся только в этом браузере. Ни сохранение, ни предпросмотр не меняют сайт.</p>
+ </section>
+</main>
+<dialog id="proof">
+ <div class="dialog-tools"><b>Предпросмотр</b><button type="button" data-close>К тексту ×</button></div>
+ <div id="print"></div>
+</dialog>
+<dialog id="confirm">
+ <div class="dialog-tools"><b>Публикация</b><button type="button" data-close>Закрыть ×</button></div>
+ <div class="send">
+  <h2 id="sending-title"></h2>
+  <label for="slug">Адрес статьи</label>
+  <div class="slug"><span>articles.html?post=</span><input id="slug" required maxlength="80" pattern="[a-z0-9][a-z0-9\-]*" autocomplete="off"></div>
+  <p id="destination"></p>
+  <p id="send-status" role="status"></p>
+  <button class="primary" type="button" id="commit">Подтвердить публикацию</button>
+  <a class="primary" id="login" href="./index.html">Войти через CMS →</a>
+  <details>
+   <summary>Сохранить каталог вручную</summary>
+   <p>В файле будут статьи журнала и эта версия текста. Другие черновики останутся в браузере. Для ручной публикации замените data/articles.json в нужной ветке сайта.</p>
+   <button type="button" id="export">Скачать articles.json ↓</button>
+  </details>
+ </div>
+</dialog>
+</body>
+</html>

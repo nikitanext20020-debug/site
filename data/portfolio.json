@@ -2,8 +2,8 @@
   "site": {
     "name": "Nik",
     "fullname": "Nik · Nikitanext",
-    "tagline": "Блогер · Монтаж · Дизайн · Разработка",
-    "bio": "Да я тот самый парень, который обучал людей дизайну, есть свой канал на 272к подписчиков. На сайте мои услуги и работы.",
+    "tagline": "Нейросети, боты и сайты под ваши задачи",
+    "bio": "Я Никита, разработчик и автор YouTube-канала о дизайне. Делаю инструменты для работы с контентом и заявками. Могу связать сайт, бота и внутренние сервисы в один процесс.",
     "email": "typonik@vk.com",
     "telegram": "@pythonvoin",
     "phone": "",
@@ -12,7 +12,7 @@
       "youtube": "https://youtube.com/@yotubeThebadBoy",
       "kwork": "https://kwork.ru/user/nikitanext2002",
       "instagram": "",
-      "vk": "",
+      "vk": "https://vk.com/typonik",
       "github": ""
     }
   },
@@ -100,6 +100,60 @@
   ],
   "services": [
     {
+      "id": "ai",
+      "category": "dev",
+      "title": "Нейросети и ИИ-агенты",
+      "description": "Подключу к вашим материалам помощника, который отвечает на вопросы и передаёт сложные обращения человеку.",
+      "tag": "Консультант на сайте · Поиск по документам · Разбор заявок",
+      "price": "по задаче",
+      "link": "#contact"
+    },
+    {
+      "id": "api",
+      "category": "dev",
+      "title": "Интеграции и API",
+      "description": "Свяжу сервисы, чтобы данные о заказе не приходилось переносить вручную.",
+      "tag": "API нейросетей · Платёжная форма · Передача заказов в CRM",
+      "price": "по задаче",
+      "link": "#contact"
+    },
+    {
+      "id": "local",
+      "category": "dev",
+      "title": "Локальные нейросети",
+      "description": "Настрою модель на вашем компьютере или сервере, чтобы документы оставались внутри компании.",
+      "tag": "Подбор модели под оборудование · Локальный поиск · Расшифровка встреч",
+      "price": "по задаче",
+      "link": "#contact"
+    },
+    {
+      "id": "bots",
+      "category": "dev",
+      "title": "Боты для Telegram и MAX",
+      "description": "Бот примет заявку, поможет выбрать товар и сообщит о заказе. Для публикаций настрою расписание с учётом прав бота в канале.",
+      "tag": "Автопостинг · Отложенные публикации · Уведомления о продажах",
+      "price": "по задаче",
+      "link": "#contact"
+    },
+    {
+      "id": "flow",
+      "category": "dev",
+      "title": "Автоматизация",
+      "description": "Соберу повторяющиеся действия в один процесс, который можно запускать по расписанию.",
+      "tag": "Сбор из разрешённых источников · Выгрузка в таблицы · Сводные отчёты",
+      "price": "по задаче",
+      "link": "#contact"
+    },
+    {
+      "id": "web",
+      "category": "dev",
+      "title": "Сайты и приложения",
+      "description": "Сделаю страницу для сбора заявок или рабочий инструмент под процессы вашей команды.",
+      "tag": "Лендинг · Личный кабинет · Панель заказов",
+      "price": "по задаче",
+      "link": "#contact"
+    },
+    {
       "id": "m_srv_1",
       "category": "montage",
       "title": "Музыкальные клипы",
@@ -120,11 +174,11 @@
     {
       "id": "m_srv_3",
       "category": "montage",
-      "title": "ИИ-ролики и АИ-мультфильмы",
-      "tag": "Вирусные AI-мультфильмы",
+      "title": "ИИ-ролики и мультфильмы",
+      "tag": "Анимация и видео с нейросетями",
       "price": "от 1 500 ₽",
       "link": "#contact",
-      "description": "Создаю популярные ИИ-мульты, которые вирусятся и залетают на миллионы просмотров, а также фантастические AI-короткометражки."
+      "description": "Соберу короткую анимацию по сценарию и синхронизирую её со звуком."
     },
     {
       "id": "m_srv_4",
@@ -178,7 +232,7 @@
       "tag": "Яркие кликабельные обложки",
       "price": "от 500 ₽",
       "link": "#previews",
-      "description": "Превью YouTube, которые увеличивают CTR роликов в 2-3 раза."
+      "description": "Обложки для YouTube: выделю главный объект и соберу читаемый заголовок."
     },
     {
       "id": "d_srv_3",
@@ -187,7 +241,7 @@
       "tag": "Инфографика Wildberries, Ozon",
       "price": "от 500 ₽",
       "link": "#marketplaces",
-      "description": "Дизайн карточек товаров для маркетплейсов с высокой конверсией."
+      "description": "Покажу товар и его характеристики на карточках для Wildberries и Ozon."
     },
     {
       "id": "d_srv_4",
@@ -201,90 +255,73 @@
     {
       "id": "d_srv_5",
       "category": "design",
-      "title": "Дизайн соцсетей",
+      "title": "Шапки каналов и соцсети",
       "tag": "VK, Instagram, Telegram",
       "price": "от 500 ₽",
       "link": "#banners",
-      "description": "Оформление профилей, шаблонов постов и обложек в соцсетях."
-    },
-    {
-      "id": "v_srv_1",
-      "category": "dev",
-      "title": "Лендинги",
-      "tag": "Pixel-perfect верстка из Figma",
-      "price": "от 13 000 ₽",
-      "link": "#contact",
-      "description": "Анимации, адаптивный дизайн, высокая скорость и SEO-оптимизация."
-    },
-    {
-      "id": "v_srv_2",
-      "category": "dev",
-      "title": "Веб-приложения",
-      "tag": "React / Next.js / TypeScript",
-      "price": "от 10 000 ₽",
-      "link": "#contact",
-      "description": "SPA, дашборды управления, админ-панели. Современный стек."
-    },
-    {
-      "id": "v_srv_3",
-      "category": "dev",
-      "title": "Автоматизации",
-      "tag": "Python боты, парсеры и скрипты",
-      "price": "от 2 000 ₽",
-      "link": "#contact",
-      "description": "Интеграции с API, умные Telegram-боты, автоматические парсеры."
+      "description": "Оформлю обложку канала и подготовлю шаблоны для постов."
     }
   ],
   "design_gallery": [
     {
       "category": "previews",
       "image": "images/design/webp/yt-preview-1.webp",
-      "caption": "YouTube превью · 2026"
+      "caption": "YouTube превью · 2026",
+      "thumb": "images/design/thumb/yt-preview-1.webp"
     },
     {
       "category": "previews",
       "image": "images/design/webp/yt-preview-2.webp",
-      "caption": "YouTube превью · 2026"
+      "caption": "YouTube превью · 2026",
+      "thumb": "images/design/thumb/yt-preview-2.webp"
     },
     {
       "category": "previews",
       "image": "images/design/webp/yt-preview-3.webp",
-      "caption": "YouTube превью · 2026"
+      "caption": "YouTube превью · 2026",
+      "thumb": "images/design/thumb/yt-preview-3.webp"
     },
     {
       "category": "previews",
       "image": "images/design/webp/yt-preview-4.webp",
-      "caption": "YouTube превью · 2026"
+      "caption": "YouTube превью · 2026",
+      "thumb": "images/design/thumb/yt-preview-4.webp"
     },
     {
       "category": "previews",
       "image": "images/design/webp/social-1.webp",
-      "caption": "YouTube превью · 2026"
+      "caption": "YouTube превью · 2026",
+      "thumb": "images/design/thumb/social-1.webp"
     },
     {
       "category": "previews",
       "image": "images/design/webp/social-2.webp",
-      "caption": "YouTube превью · 2026"
+      "caption": "YouTube превью · 2026",
+      "thumb": "images/design/thumb/social-2.webp"
     },
     {
       "category": "banners",
       "image": "images/design/webp/banner-1.webp",
-      "caption": "Шапка YouTube · 2560×1440 · 2026"
+      "caption": "Шапка YouTube · 2560×1440 · 2026",
+      "thumb": "images/design/thumb/banner-1.webp"
     },
     {
       "category": "banners",
       "image": "images/design/webp/banner-2.webp",
-      "caption": "Шапка YouTube · 2560×1440 · 2026"
+      "caption": "Шапка YouTube · 2560×1440 · 2026",
+      "thumb": "images/design/thumb/banner-2.webp"
     },
     {
       "category": "banners",
       "image": "images/design/webp/banner-3.webp",
-      "caption": "Шапка YouTube · 2560×1440 · 2026"
+      "caption": "Шапка YouTube · 2560×1440 · 2026",
+      "thumb": "images/design/thumb/banner-3.webp"
     },
     {
       "category": "banners",
       "image": "images/design/webp/banner-4.webp",
-      "caption": "Шапка YouTube · 2560×1440 · 2026"
+      "caption": "Шапка YouTube · 2560×1440 · 2026",
+      "thumb": "images/design/thumb/banner-4.webp"
     },
     {
       "category": "logos",
@@ -314,12 +351,14 @@
     {
       "category": "cards",
       "image": "images/design/webp/card-1.webp",
-      "caption": "Карточка товара · Wildberries · 2026"
+      "caption": "Карточка товара · Wildberries · 2026",
+      "thumb": "images/design/thumb/card-1.webp"
     },
     {
       "category": "cards",
       "image": "images/design/webp/card-2.webp",
-      "caption": "Карточка товара · Wildberries · 2026"
+      "caption": "Карточка товара · Wildberries · 2026",
+      "thumb": "images/design/thumb/card-2.webp"
     },
     {
       "category": "cards",
@@ -330,6 +369,24 @@
       "category": "cards",
       "image": "images/design/webp/card-4.webp",
       "caption": "Карточка товара · Ozon · 2026"
+    },
+    {
+      "category": "cards",
+      "image": "images/design/webp/work-1.webp",
+      "caption": "Карточка товара",
+      "thumb": "images/design/thumb/work-1.webp"
+    },
+    {
+      "category": "cards",
+      "image": "images/design/webp/work-2.webp",
+      "caption": "Карточка товара",
+      "thumb": "images/design/thumb/work-2.webp"
+    },
+    {
+      "category": "cards",
+      "image": "images/design/webp/work-3.webp",
+      "caption": "Карточка товара",
+      "thumb": "images/design/thumb/work-3.webp"
     }
   ],
   "montage_gallery": [
@@ -337,73 +394,91 @@
       "id": "reel-1",
       "url": "videos/reel_01.mp4",
       "name": "Лайфстайл — динамичный Reels",
-      "duration": 15,
+      "duration": 17,
       "color": "rec",
-      "aspect": "9:16"
+      "aspect": "9:16",
+      "poster": "videos/reel_01.webp"
     },
     {
       "id": "reel-2",
       "url": "videos/reel_02.mp4",
       "name": "Динамичный вертикальный ролик",
-      "duration": 12,
+      "duration": 21,
       "color": "amber",
-      "aspect": "9:16"
+      "aspect": "16:9",
+      "poster": "videos/reel_02.webp"
     },
     {
       "id": "reel-3",
       "url": "videos/reel_03.mp4",
       "name": "Кинематографичный Reels",
-      "duration": 18,
+      "duration": 73,
       "color": "rec",
-      "aspect": "9:16"
+      "aspect": "16:9",
+      "poster": "videos/reel_03.webp"
     },
     {
       "id": "reel-4",
       "url": "videos/reel_04.mp4",
       "name": "Рекламный промо-ролик",
-      "duration": 14,
+      "duration": 47,
       "color": "amber",
-      "aspect": "9:16"
+      "aspect": "16:9",
+      "poster": "videos/reel_04.webp"
     },
     {
       "id": "reel-5",
       "url": "videos/AI MULT.mp4",
       "name": "ИИ-мультфильм",
-      "duration": 28,
+      "duration": 15,
       "color": "rec",
-      "aspect": "9:16"
+      "aspect": "16:9",
+      "poster": "videos/AI MULT.webp"
     },
     {
       "id": "reel-6",
       "url": "videos/LOGO.mp4",
       "name": "Анимация логотипа",
-      "duration": 8,
+      "duration": 4,
       "color": "amber",
-      "aspect": "9:16"
+      "aspect": "16:9",
+      "poster": "videos/LOGO.webp"
     },
     {
       "id": "reel-7",
       "url": "videos/VFX.mp4",
       "name": "VFX и визуальные эффекты",
-      "duration": 22,
+      "duration": 12,
       "color": "rec",
-      "aspect": "9:16"
+      "aspect": "16:9",
+      "poster": "videos/VFX.webp"
     },
     {
       "id": "reel-8",
       "url": "videos/Color.mp4",
       "name": "Цветокоррекция в DaVinci",
-      "duration": 15,
+      "duration": 20,
       "color": "amber",
-      "aspect": "9:16"
+      "aspect": "16:9",
+      "poster": "videos/Color.webp"
     },
     {
       "id": "reel-9",
       "url": "videos/MUSIC.mp4",
       "name": "Монтаж музыкального клипа",
-      "duration": 30,
+      "duration": 12,
       "color": "rec",
-      "aspect": "16:9"
+      "aspect": "16:9",
+      "poster": "videos/MUSIC.webp"
+    },
+    {
+      "id": "ai-video",
+      "name": "ИИ-видео и креатив",
+      "url": "videos/AI VIDEO.mp4",
+      "aspect": "9:16",
+      "color": "",
+      "duration": 64,
+      "poster": "videos/AI VIDEO.webp"
     }
   ],
   "dev_projects": [
@@ -469,26 +544,26 @@
     {
       "title": "Telegram-бот",
       "desc": "Приём заявок, автоответы, оплата, интеграции с таблицами и CRM.",
-      "term": "3–7 дней",
-      "price": "от 8 000 ₽"
+      "term": "",
+      "price": "по задаче"
     },
     {
       "title": "Парсер / автоматизация",
       "desc": "Сбор данных с сайтов, выгрузки, отчёты — рутина выполняется сама.",
-      "term": "2–5 дней",
-      "price": "от 5 000 ₽"
+      "term": "",
+      "price": "по задаче"
     },
     {
       "title": "Лендинг / сайт",
       "desc": "Быстрый одностраничник под рекламу или полноценный сайт с адаптивом.",
-      "term": "5–10 дней",
-      "price": "от 15 000 ₽"
+      "term": "",
+      "price": "по задаче"
     },
     {
       "title": "CRM / веб-приложение",
       "desc": "Учёт клиентов, заказов и финансов под ваши процессы — от MVP до продакшена.",
-      "term": "от 2 недель",
-      "price": "от 30 000 ₽"
+      "term": "",
+      "price": "по задаче"
     }
   ]
 }

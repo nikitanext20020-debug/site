@@ -6,48 +6,13 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CMS · Панель Управления Nik Site</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Inter"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-            display: ['"Space Grotesk"', 'sans-serif']
-          },
-          colors: {
-            cyber: {
-              bg: '#08080C',
-              card: 'rgba(20, 20, 28, 0.45)',
-              border: 'rgba(255, 255, 255, 0.08)',
-              neon: '#00FFB2',
-              glow: '#00E5FF',
-              amber: '#F5B82E',
-              rec: '#FF3B30',
-              text: '#EDE6D6'
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="../css/type.css">
+  <link rel="stylesheet" href="./admin.css">
   <style>
-    body {
-      background-color: #08080C;
-      background-image:
-        radial-gradient(at 0% 0%, rgba(0, 229, 255, 0.05) 0px, transparent 50%),
-        radial-gradient(at 100% 100%, rgba(255, 59, 48, 0.05) 0px, transparent 50%),
-        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-      color: #EDE6D6;
-      min-height: 100vh;
-    }
-
+    body { background:#10151c;color:#e8edf2;min-height:100vh;font-family:Onest,sans-serif }
+    :focus-visible {outline:2px solid #f5b82e;outline-offset:3px}
+    .flex > *, .grid > * {min-width:0}
+    img {max-width:100%}
     .glass {
       background: rgba(20, 20, 28, 0.45);
       backdrop-filter: blur(16px);
@@ -77,7 +42,7 @@
     }
 
     textarea.input {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Onest', monospace;
       min-height: 80px;
     }
 
@@ -88,7 +53,7 @@
       color: rgba(237, 230, 214, 0.45);
       margin-bottom: 6px;
       display: block;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Onest', monospace;
     }
 
     .btn {
@@ -203,7 +168,7 @@
       cursor: pointer;
       color: rgba(237, 230, 214, 0.4);
       font-weight: 500;
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Onest', sans-serif;
       transition: all .2s ease-in-out;
     }
 
@@ -288,6 +253,7 @@
 
         <button class="btn btn-primary w-full mt-2" onclick="login()">Войти в CMS →</button>
 
+        <a href="./articles.html" class="btn btn-ghost w-full">Писать статьи без входа →</a>
         <details class="text-xs text-neutral-400 mt-2">
           <summary class="hover:text-neutral-200 cursor-pointer select-none"><span class="mr-1 text-[10px]">▶</span> Как
             получить токен доступа?</summary>
@@ -300,7 +266,7 @@
             <p class="text-amber-400 font-medium">⚠️ ВАЖНО: У Classic токена обязательно должна быть включена галочка "repo", а у Fine-grained токена — права "Contents: Read/Write". Иначе вы не сможете опубликовать изменения.</p>
             <p>5. Нажми Generate token и скопируй токен сюда</p>
             <p class="text-neutral-500 font-mono text-[9px] mt-2">Токен сохраняется исключительно в вашем браузере
-              (localStorage) и не улетает на сторонние сервера.</p>
+              (sessionStorage) и не улетает на сторонние сервера.</p>
           </div>
         </details>
       </div>
@@ -333,6 +299,7 @@
     <!-- Navigation Tabs -->
     <nav class="flex border-b border-white/5 bg-[#0a0a0f] px-6 overflow-x-auto select-none sticky top-[69px] z-40">
       <div class="tab active" data-tab="hub">HUB (Главная)</div>
+      <a class="tab" href="./articles.html">Статьи →</a>
       <div class="tab" data-tab="montage">Монтаж</div>
       <div class="tab" data-tab="design">Дизайн</div>
       <div class="tab" data-tab="dev">Код (Dev)</div>
@@ -439,7 +406,7 @@
         <!-- Montage Clips Gallery -->
         <div class="glass p-6 rounded-xl space-y-4">
           <div class="flex items-center justify-between border-b border-white/5 pb-3 mb-4">
-            <h3 class="text-sm font-semibold uppercase tracking-wider text-rose-500 font-mono">Библиотека кассет
+            <h3 class="text-sm font-semibold uppercase tracking-wider text-rose-500 font-mono">Видео
               (Исходники)</h3>
             <button class="btn btn-primary py-1.5 px-3 text-xs" onclick="addMontageClip()">+ Добавить кассету</button>
           </div>
@@ -497,8 +464,7 @@
         <!-- Services -->
         <div class="glass p-6 rounded-xl space-y-4">
           <div class="flex items-center justify-between border-b border-white/5 pb-3 mb-4">
-            <h3 class="text-sm font-semibold uppercase tracking-wider text-emerald-400 font-mono">Услуги разработки
-              (Стек)</h3>
+            <h3 class="text-sm font-semibold uppercase tracking-wider text-emerald-400 font-mono">Услуги разработки</h3>
             <button class="btn btn-primary py-1.5 px-3 text-xs" onclick="addService('dev')">+ Добавить услугу</button>
           </div>
           <div id="dev-services-list" class="space-y-4"></div>
@@ -571,7 +537,7 @@
       document.getElementById('owner').value = CFG.owner;
       document.getElementById('repo').value = CFG.repo;
 
-      const saved = localStorage.getItem('nik-cms-cfg');
+      const saved = sessionStorage.getItem('nik-cms-cfg');
       if (saved) {
         const c = JSON.parse(saved);
         document.getElementById('token').value = c.token || '';
@@ -614,7 +580,7 @@
         if (!DATA.design_gallery) DATA.design_gallery = [];
         if (!DATA.montage_gallery) DATA.montage_gallery = [];
 
-        localStorage.setItem('nik-cms-cfg', JSON.stringify(CFG));
+        sessionStorage.setItem('nik-cms-cfg', JSON.stringify(CFG));
         document.getElementById('login-screen').classList.add('hidden');
         document.getElementById('main').classList.remove('hidden');
         const repoText = `${CFG.owner}/${CFG.repo} (${CFG.branch})`;
@@ -635,7 +601,7 @@
 
     function logout() {
       if (!confirm('Вы уверены, что хотите выйти из CMS? Все несохраненные изменения будут потеряны.')) return;
-      localStorage.removeItem('nik-cms-cfg');
+      sessionStorage.removeItem('nik-cms-cfg');
       location.reload();
     }
 
@@ -648,7 +614,7 @@
     }
 
     // ============ TABS ============
-    document.querySelectorAll('.tab').forEach(t => {
+    document.querySelectorAll('.tab[data-tab]').forEach(t => {
       t.addEventListener('click', () => {
         document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
         document.querySelectorAll('.tab-pane').forEach(x => x.classList.add('hidden'));
@@ -745,7 +711,7 @@
 
         card.innerHTML = `
       <div class="w-full md:w-32 aspect-video bg-neutral-900 rounded overflow-hidden relative flex-shrink-0 border border-white/5">
-        ${thumbUrl ? `<img src="${thumbUrl}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center font-mono text-[9px] text-neutral-500">НЕТ ОБЛОЖКИ</div>`}
+        ${thumbUrl ? `<img src="${escapeAttr(thumbUrl)}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center font-mono text-[9px] text-neutral-500">НЕТ ОБЛОЖКИ</div>`}
       </div>
       <div class="flex-1 grid md:grid-cols-2 gap-3 w-full">
         <div>
@@ -857,7 +823,7 @@
           <input class="input font-semibold val-title" value="${escapeAttr(srv.title || '')}" />
         </div>
         <div>
-          <label class="label">Тег / Подзаголовок</label>
+          <label class="label">Подзаголовок или примеры задач через ·</label>
           <input class="input text-xs val-tag" value="${escapeAttr(srv.tag || '')}" />
         </div>
         <div>
@@ -929,7 +895,7 @@
       container.innerHTML = '';
       const list = DATA.montage_gallery || [];
       if (!list.length) {
-        container.innerHTML = '<div class="text-center py-6 text-neutral-500">Библиотека кассет пуста</div>';
+        container.innerHTML = '<div class="text-center py-6 text-neutral-500">Видео пуста</div>';
         return;
       }
       list.forEach((clip, idx) => {
@@ -938,11 +904,11 @@
         card.innerHTML = `
       <div class="flex-grow grid md:grid-cols-2 gap-3">
         <div>
-          <label class="label">Название файла (кассеты)</label>
+          <label class="label">Название ролика</label>
           <input class="input font-mono text-xs val-name" value="${escapeAttr(clip.name || '')}" />
         </div>
         <div>
-          <label class="label">URL Видеоролика (.mp4 / youtube)</label>
+          <label class="label">URL видеоролика (.mp4)</label>
           <input class="input font-mono text-xs val-url" value="${escapeAttr(clip.url || '')}" placeholder="videos/filename.mp4" />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -958,7 +924,7 @@
             </select>
           </div>
           <div>
-            <label class="label">Цвет кассеты</label>
+            <label class="label">Метка в архиве</label>
             <select class="input text-xs val-color">
               <option value="rec" ${clip.color === 'rec' ? 'selected' : ''}>Красный (Rec)</option>
               <option value="amber" ${clip.color === 'amber' ? 'selected' : ''}>Оранжевый (Amber)</option>
@@ -966,9 +932,11 @@
           </div>
         </div>
         <div class="flex items-center">
-          <!-- Video preview container -->
+          <div class="w-full"><label class="label">Постер WebP</label>
+          <input class="input text-xs val-poster" value="${escapeAttr(clip.poster || '')}" placeholder="videos/filename.webp" /></div>
+        </div><div>
           <div class="w-full h-[60px] bg-neutral-900 rounded overflow-hidden flex items-center justify-center border border-white/5">
-            ${clip.url ? `<video src="${getAdminImageUrl(clip.url)}" class="h-full" muted autoplay loop></video>` : '<span class="text-[9px] text-neutral-500 font-mono">ПЛЕЕР</span>'}
+            ${clip.poster ? `<img loading="lazy" alt="" src="${escapeAttr(getAdminImageUrl(clip.poster))}" class="h-full">` : 'Без постера'}
           </div>
         </div>
       </div>
@@ -981,6 +949,7 @@
 
         card.querySelector('.val-name').addEventListener('change', e => { clip.name = e.target.value.trim(); });
 
+        card.querySelector('.val-poster').onchange = e => { clip.poster = e.target.value.trim(); renderMontageClips(); };
         const urlInp = card.querySelector('.val-url');
         urlInp.addEventListener('change', e => {
           clip.url = e.target.value.trim();
@@ -1002,6 +971,7 @@
       DATA.montage_gallery.push({
         id: 'reel-' + (DATA.montage_gallery.length + 1),
         url: '',
+        poster: '',
         name: 'NEW_REEL.mp4',
         duration: 15,
         color: 'rec',
@@ -1036,11 +1006,15 @@
 
         card.innerHTML = `
       <div class="w-full aspect-video bg-neutral-900 rounded overflow-hidden relative border border-white/5 flex items-center justify-center">
-        ${work.image ? `<img src="${getAdminImageUrl(work.image)}" class="w-full h-full object-cover" />` : `<span class="text-xs text-neutral-500 font-mono">ПРЕВЬЮ</span>`}
+        ${work.image ? `<img src="${escapeAttr(getAdminImageUrl(work.image))}" class="w-full h-full object-cover" />` : `<span class="text-xs text-neutral-500 font-mono">ПРЕВЬЮ</span>`}
       </div>
       <div>
         <label class="label">Изображение (URL)</label>
         <input class="input font-mono text-xs val-img" value="${escapeAttr(work.image || '')}" placeholder="https://i.ibb.co/..." />
+      </div>
+      <div>
+        <label class="label">Миниатюра WebP (необязательно)</label>
+        <input class="input text-xs val-thumb-webp" value="${escapeAttr(work.thumb || '')}" />
       </div>
       <div>
         <label class="label">Подпись / Описание</label>
@@ -1058,9 +1032,11 @@
         const imgInp = card.querySelector('.val-img');
         imgInp.addEventListener('change', e => {
           work.image = e.target.value.trim();
+          work.thumb = "";
           renderDesignGallery();
         });
 
+        card.querySelector('.val-thumb-webp').onchange = e => { work.thumb = e.target.value.trim(); };
         card.querySelector('.val-caption').addEventListener('change', e => { work.caption = e.target.value.trim(); });
 
         card.querySelector('.btn-up').addEventListener('click', () => {
@@ -1114,7 +1090,7 @@
         const imgsVal = (proj.images || []).join(', ');
         const previewsHtml = (proj.images || []).map(img => `
           <div class="w-16 h-12 bg-neutral-900 rounded overflow-hidden border border-white/5 relative flex-shrink-0 flex items-center justify-center">
-            <img src="${getAdminImageUrl(img)}" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+            <img src="${escapeAttr(getAdminImageUrl(img))}" class="w-full h-full object-cover" onerror="this.style.display='none'" />
           </div>
         `).join('');
 
@@ -1364,7 +1340,7 @@
         const result = await res.json();
         CFG.sha = result.content.sha;
         showToast('✓ Все изменения успешно применены и опубликованы!', 'success');
-        pingIndexNow();
+        if (CFG.branch === 'main' && ['nikitos404.ru','www.nikitos404.ru'].includes(location.hostname)) pingIndexNow();
       } catch (e) {
         console.error(e);
         showToast('Ошибка публикации: ' + e.message, 'error');
@@ -1403,7 +1379,7 @@
         error: 'linear-gradient(135deg, #FF3B30 0%, #D62828 100%)',
         info: 'linear-gradient(135deg, #00E5FF 0%, #0086D4 100%)'
       };
-      t.innerHTML = `<div class="toast" style="background:${colors[type]};color:#08080C;font-family:'Space Grotesk',sans-serif;">${msg}</div>`;
+      t.innerHTML = `<div class="toast" style="background:${colors[type]};color:#08080C;font-family:'Onest',sans-serif;">${escapeAttr(msg)}</div>`;
       clearTimeout(window._toastT);
       window._toastT = setTimeout(() => { t.innerHTML = ''; }, 3500);
     }
