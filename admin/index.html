@@ -6,48 +6,13 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CMS · Панель Управления Nik Site</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Inter"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-            display: ['"Space Grotesk"', 'sans-serif']
-          },
-          colors: {
-            cyber: {
-              bg: '#08080C',
-              card: 'rgba(20, 20, 28, 0.45)',
-              border: 'rgba(255, 255, 255, 0.08)',
-              neon: '#00FFB2',
-              glow: '#00E5FF',
-              amber: '#F5B82E',
-              rec: '#FF3B30',
-              text: '#EDE6D6'
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="../css/type.css">
+  <link rel="stylesheet" href="./admin.css">
   <style>
-    body {
-      background-color: #08080C;
-      background-image:
-        radial-gradient(at 0% 0%, rgba(0, 229, 255, 0.05) 0px, transparent 50%),
-        radial-gradient(at 100% 100%, rgba(255, 59, 48, 0.05) 0px, transparent 50%),
-        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-      color: #EDE6D6;
-      min-height: 100vh;
-    }
-
+    body { background:#10151c;color:#e8edf2;min-height:100vh;font-family:Onest,sans-serif }
+    :focus-visible {outline:2px solid #f5b82e;outline-offset:3px}
+    .flex > *, .grid > * {min-width:0}
+    img {max-width:100%}
     .glass {
       background: rgba(20, 20, 28, 0.45);
       backdrop-filter: blur(16px);
@@ -77,7 +42,7 @@
     }
 
     textarea.input {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Onest', monospace;
       min-height: 80px;
     }
 
@@ -88,7 +53,7 @@
       color: rgba(237, 230, 214, 0.45);
       margin-bottom: 6px;
       display: block;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Onest', monospace;
     }
 
     .btn {
@@ -203,7 +168,7 @@
       cursor: pointer;
       color: rgba(237, 230, 214, 0.4);
       font-weight: 500;
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Onest', sans-serif;
       transition: all .2s ease-in-out;
     }
 
@@ -300,7 +265,7 @@
             <p class="text-amber-400 font-medium">⚠️ ВАЖНО: У Classic токена обязательно должна быть включена галочка "repo", а у Fine-grained токена — права "Contents: Read/Write". Иначе вы не сможете опубликовать изменения.</p>
             <p>5. Нажми Generate token и скопируй токен сюда</p>
             <p class="text-neutral-500 font-mono text-[9px] mt-2">Токен сохраняется исключительно в вашем браузере
-              (localStorage) и не улетает на сторонние сервера.</p>
+              (sessionStorage) и не улетает на сторонние сервера.</p>
           </div>
         </details>
       </div>
@@ -439,7 +404,7 @@
         <!-- Montage Clips Gallery -->
         <div class="glass p-6 rounded-xl space-y-4">
           <div class="flex items-center justify-between border-b border-white/5 pb-3 mb-4">
-            <h3 class="text-sm font-semibold uppercase tracking-wider text-rose-500 font-mono">Библиотека кассет
+            <h3 class="text-sm font-semibold uppercase tracking-wider text-rose-500 font-mono">Видео
               (Исходники)</h3>
             <button class="btn btn-primary py-1.5 px-3 text-xs" onclick="addMontageClip()">+ Добавить кассету</button>
           </div>
@@ -497,8 +462,7 @@
         <!-- Services -->
         <div class="glass p-6 rounded-xl space-y-4">
           <div class="flex items-center justify-between border-b border-white/5 pb-3 mb-4">
-            <h3 class="text-sm font-semibold uppercase tracking-wider text-emerald-400 font-mono">Услуги разработки
-              (Стек)</h3>
+            <h3 class="text-sm font-semibold uppercase tracking-wider text-emerald-400 font-mono">Услуги разработки</h3>
             <button class="btn btn-primary py-1.5 px-3 text-xs" onclick="addService('dev')">+ Добавить услугу</button>
           </div>
           <div id="dev-services-list" class="space-y-4"></div>
@@ -571,7 +535,7 @@
       document.getElementById('owner').value = CFG.owner;
       document.getElementById('repo').value = CFG.repo;
 
-      const saved = localStorage.getItem('nik-cms-cfg');
+      const saved = sessionStorage.getItem('nik-cms-cfg');
       if (saved) {
         const c = JSON.parse(saved);
         document.getElementById('token').value = c.token || '';
@@ -614,7 +578,7 @@
         if (!DATA.design_gallery) DATA.design_gallery = [];
         if (!DATA.montage_gallery) DATA.montage_gallery = [];
 
-        localStorage.setItem('nik-cms-cfg', JSON.stringify(CFG));
+        sessionStorage.setItem('nik-cms-cfg', JSON.stringify(CFG));
         document.getElementById('login-screen').classList.add('hidden');
         document.getElementById('main').classList.remove('hidden');
         const repoText = `${CFG.owner}/${CFG.repo} (${CFG.branch})`;
@@ -635,7 +599,7 @@
 
     function logout() {
       if (!confirm('Вы уверены, что хотите выйти из CMS? Все несохраненные изменения будут потеряны.')) return;
-      localStorage.removeItem('nik-cms-cfg');
+      sessionStorage.removeItem('nik-cms-cfg');
       location.reload();
     }
 
@@ -857,7 +821,7 @@
           <input class="input font-semibold val-title" value="${escapeAttr(srv.title || '')}" />
         </div>
         <div>
-          <label class="label">Тег / Подзаголовок</label>
+          <label class="label">Подзаголовок или примеры задач через ·</label>
           <input class="input text-xs val-tag" value="${escapeAttr(srv.tag || '')}" />
         </div>
         <div>
@@ -929,7 +893,7 @@
       container.innerHTML = '';
       const list = DATA.montage_gallery || [];
       if (!list.length) {
-        container.innerHTML = '<div class="text-center py-6 text-neutral-500">Библиотека кассет пуста</div>';
+        container.innerHTML = '<div class="text-center py-6 text-neutral-500">Видео пуста</div>';
         return;
       }
       list.forEach((clip, idx) => {
@@ -1403,7 +1367,7 @@
         error: 'linear-gradient(135deg, #FF3B30 0%, #D62828 100%)',
         info: 'linear-gradient(135deg, #00E5FF 0%, #0086D4 100%)'
       };
-      t.innerHTML = `<div class="toast" style="background:${colors[type]};color:#08080C;font-family:'Space Grotesk',sans-serif;">${msg}</div>`;
+      t.innerHTML = `<div class="toast" style="background:${colors[type]};color:#08080C;font-family:'Onest',sans-serif;">${escapeAttr(msg)}</div>`;
       clearTimeout(window._toastT);
       window._toastT = setTimeout(() => { t.innerHTML = ''; }, 3500);
     }
