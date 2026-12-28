@@ -120,7 +120,7 @@ function render(data){
   if(site.email){$('[data-email]').textContent=site.email;$('[data-email]').href='mailto:'+site.email}
   if(page==='index'){
     if(site.bio)$('.bio').textContent=site.bio;
-    if(site.tagline)$('h1').textContent=site.tagline;
+    if(site.tagline && !$('#console'))$('h1').textContent=site.tagline;
     if(stats.subscribers)$('#subs').textContent=stats.subscribers;
     $('#channel').innerHTML=data.videos.filter(v=>url(v.url)).map(v=>'<a href="'+esc(url(v.url))+'">'+esc(v.title)+' ↗</a>').join('');
     $('.channel').hidden=!$('#channel').children.length;
