@@ -35,13 +35,15 @@
       }
     } catch {}
   </script>
-  <link rel="stylesheet" href="css/flight.css?v=orbit5">
+  <link rel="stylesheet" href="css/flight.css?v=paper1">
   <script type="module" src="js/flight.js?v=orbit5"></script>
+  <link rel="stylesheet" href="css/notes.css?v=paper1">
+  <script type="module" src="js/journal.js?v=paper1"></script>
 </head>
 <body data-page="index">
 <div class="flight" aria-hidden="true"><i></i><i></i><i></i><span>Главная</span></div>
 <a class="skip" href="#main">К содержанию</a>
-<header><div class="wrap bar"><a class="brand" href="./" aria-label="Nik — главная"><svg viewBox="0 0 42 36" aria-hidden="true"><path fill="currentColor" d="M1 32 9 4h7l12 16L33 4h8l-8 28h-7L14 16 9 32z"/></svg>Nik</a><nav id="nav" aria-label="Основное меню"><a href="./" aria-current="page">Главная</a><a href="dev.html">Разработка</a><a href="design.html">Дизайн</a><a href="montage.html">Монтаж</a></nav><button class="audio" aria-label="Звуки пульта" aria-pressed="false" title="Включить звуки пульта"><i></i><i></i><i></i><i></i><i></i></button><a class="contact-link" href="#contact">Обсудить проект</a><button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span><span></span></button></div></header>
+<header><div class="wrap bar"><a class="brand" href="./" aria-label="Nik — главная"><svg viewBox="0 0 42 36" aria-hidden="true"><path fill="currentColor" d="M1 32 9 4h7l12 16L33 4h8l-8 28h-7L14 16 9 32z"/></svg>Nik</a><nav id="nav" aria-label="Основное меню"><a href="./" aria-current="page">Главная</a><a href="dev.html">Разработка</a><a href="design.html">Дизайн</a><a href="montage.html">Монтаж</a><a href="articles.html">Статьи</a></nav><button class="audio" aria-label="Звуки пульта" aria-pressed="false" title="Включить звуки пульта"><i></i><i></i><i></i><i></i><i></i></button><a class="contact-link" href="#contact">Обсудить проект</a><button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span><span></span></button></div></header>
 <main id="main" class="wrap">
 <section id="console" aria-labelledby="deck-title">
   <div class="sky" aria-hidden="true"><div class="panorama"></div>
@@ -164,6 +166,10 @@
   <a href="montage.html"><b>Монтаж</b><span>Реклама и видео для YouTube. Работаю с ритмом, цветом и звуком.</span><i>↗</i><img loading="lazy" src="videos/Nikita.webp" alt=""></a>
 </nav>
 
+<section id="notes" class="block" hidden>
+  <div class="section-title"><h2>Статьи</h2><a href="articles.html">Все статьи ↗</a></div>
+  <div id="recent" class="note-list"></div>
+</section>
 <section class="block split" id="about"><h2>За пультом</h2><div><p class="bio">Я Никита, разработчик и автор YouTube-канала о дизайне.</p><a data-social="youtube" href="https://youtube.com/@yotubeThebadBoy">YouTube · <span id="subs">272K</span> подписчиков ↗</a><details class="channel"><summary>Видео на канале</summary><div id="channel"></div></details></div></section>
 </main>
 <footer id="contact"><div class="wrap">

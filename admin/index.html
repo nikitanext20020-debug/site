@@ -253,6 +253,7 @@
 
         <button class="btn btn-primary w-full mt-2" onclick="login()">Войти в CMS →</button>
 
+        <a href="./articles.html" class="btn btn-ghost w-full">Писать статьи без входа →</a>
         <details class="text-xs text-neutral-400 mt-2">
           <summary class="hover:text-neutral-200 cursor-pointer select-none"><span class="mr-1 text-[10px]">▶</span> Как
             получить токен доступа?</summary>
@@ -298,6 +299,7 @@
     <!-- Navigation Tabs -->
     <nav class="flex border-b border-white/5 bg-[#0a0a0f] px-6 overflow-x-auto select-none sticky top-[69px] z-40">
       <div class="tab active" data-tab="hub">HUB (Главная)</div>
+      <a class="tab" href="./articles.html">Статьи →</a>
       <div class="tab" data-tab="montage">Монтаж</div>
       <div class="tab" data-tab="design">Дизайн</div>
       <div class="tab" data-tab="dev">Код (Dev)</div>
@@ -612,7 +614,7 @@
     }
 
     // ============ TABS ============
-    document.querySelectorAll('.tab').forEach(t => {
+    document.querySelectorAll('.tab[data-tab]').forEach(t => {
       t.addEventListener('click', () => {
         document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
         document.querySelectorAll('.tab-pane').forEach(x => x.classList.add('hidden'));

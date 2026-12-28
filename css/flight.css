@@ -56,3 +56,11 @@ header{position:relative;z-index:5;border:0}
 @media(prefers-reduced-motion:reduce){.flight{display:none}.bank .pix{translate:none}*,*:before,*:after{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(max-width:355px){.contact-link{font-size:11px;padding:0 8px;white-space:nowrap}#elapsed{white-space:nowrap;font-size:10px}}
+
+@media(min-width:741px) and (max-width:950px){
+ .bar nav{gap:clamp(12px,1.8vw,20px)}
+ .bar nav a,.bar nav a[aria-current]{font-size:14px}
+ .bar .contact-link{font-size:13px;padding:0 12px}
+ .bar .brand{font-size:22px;gap:4px}
+ .bar .brand svg{width:28px}
+}
