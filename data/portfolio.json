@@ -178,7 +178,7 @@
       "tag": "Анимация и видео с нейросетями",
       "price": "от 1 500 ₽",
       "link": "#contact",
-      "description": "Создаю популярные ИИ-мульты, которые вирусятся и залетают на миллионы просмотров, а также фантастические AI-короткометражки."
+      "description": "Соберу короткую анимацию по сценарию и синхронизирую её со звуком."
     },
     {
       "id": "m_srv_4",
@@ -232,7 +232,7 @@
       "tag": "Яркие кликабельные обложки",
       "price": "от 500 ₽",
       "link": "#previews",
-      "description": "Превью YouTube, которые увеличивают CTR роликов в 2-3 раза."
+      "description": "Обложки для YouTube: выделю главный объект и соберу читаемый заголовок."
     },
     {
       "id": "d_srv_3",
@@ -241,7 +241,7 @@
       "tag": "Инфографика Wildberries, Ozon",
       "price": "от 500 ₽",
       "link": "#marketplaces",
-      "description": "Дизайн карточек товаров для маркетплейсов с высокой конверсией."
+      "description": "Покажу товар и его характеристики на карточках для Wildberries и Ozon."
     },
     {
       "id": "d_srv_4",
@@ -255,11 +255,11 @@
     {
       "id": "d_srv_5",
       "category": "design",
-      "title": "Дизайн соцсетей",
+      "title": "Шапки каналов и соцсети",
       "tag": "VK, Instagram, Telegram",
       "price": "от 500 ₽",
       "link": "#banners",
-      "description": "Оформление профилей, шаблонов постов и обложек в соцсетях."
+      "description": "Оформлю обложку канала и подготовлю шаблоны для постов."
     }
   ],
   "design_gallery": [
@@ -357,6 +357,21 @@
       "category": "cards",
       "image": "images/design/webp/card-4.webp",
       "caption": "Карточка товара · Ozon · 2026"
+    },
+    {
+      "category": "cards",
+      "image": "images/design/webp/work-1.webp",
+      "caption": "Карточка товара"
+    },
+    {
+      "category": "cards",
+      "image": "images/design/webp/work-2.webp",
+      "caption": "Карточка товара"
+    },
+    {
+      "category": "cards",
+      "image": "images/design/webp/work-3.webp",
+      "caption": "Карточка товара"
     }
   ],
   "montage_gallery": [
@@ -364,81 +379,91 @@
       "id": "reel-1",
       "url": "videos/reel_01.mp4",
       "name": "Лайфстайл — динамичный Reels",
-      "duration": 15,
+      "duration": 17,
       "color": "rec",
-      "aspect": "9:16"
+      "aspect": "9:16",
+      "poster": "videos/reel_01.webp"
     },
     {
       "id": "reel-2",
       "url": "videos/reel_02.mp4",
       "name": "Динамичный вертикальный ролик",
-      "duration": 12,
+      "duration": 21,
       "color": "amber",
-      "aspect": "9:16"
+      "aspect": "16:9",
+      "poster": "videos/reel_02.webp"
     },
     {
       "id": "reel-3",
       "url": "videos/reel_03.mp4",
       "name": "Кинематографичный Reels",
-      "duration": 18,
+      "duration": 73,
       "color": "rec",
-      "aspect": "9:16"
+      "aspect": "16:9",
+      "poster": "videos/reel_03.webp"
     },
     {
       "id": "reel-4",
       "url": "videos/reel_04.mp4",
       "name": "Рекламный промо-ролик",
-      "duration": 14,
+      "duration": 47,
       "color": "amber",
-      "aspect": "9:16"
+      "aspect": "16:9",
+      "poster": "videos/reel_04.webp"
     },
     {
       "id": "reel-5",
       "url": "videos/AI MULT.mp4",
       "name": "ИИ-мультфильм",
-      "duration": 28,
+      "duration": 15,
       "color": "rec",
-      "aspect": "9:16"
+      "aspect": "16:9",
+      "poster": "videos/AI MULT.webp"
     },
     {
       "id": "reel-6",
       "url": "videos/LOGO.mp4",
       "name": "Анимация логотипа",
-      "duration": 8,
+      "duration": 4,
       "color": "amber",
-      "aspect": "9:16"
+      "aspect": "16:9",
+      "poster": "videos/LOGO.webp"
     },
     {
       "id": "reel-7",
       "url": "videos/VFX.mp4",
       "name": "VFX и визуальные эффекты",
-      "duration": 22,
+      "duration": 12,
       "color": "rec",
-      "aspect": "9:16"
+      "aspect": "16:9",
+      "poster": "videos/VFX.webp"
     },
     {
       "id": "reel-8",
       "url": "videos/Color.mp4",
       "name": "Цветокоррекция в DaVinci",
-      "duration": 15,
+      "duration": 20,
       "color": "amber",
-      "aspect": "9:16"
+      "aspect": "16:9",
+      "poster": "videos/Color.webp"
     },
     {
       "id": "reel-9",
       "url": "videos/MUSIC.mp4",
       "name": "Монтаж музыкального клипа",
-      "duration": 30,
+      "duration": 12,
       "color": "rec",
-      "aspect": "16:9"
+      "aspect": "16:9",
+      "poster": "videos/MUSIC.webp"
     },
     {
       "id": "ai-video",
       "name": "ИИ-видео и креатив",
       "url": "videos/AI VIDEO.mp4",
-      "aspect": "720:950",
+      "aspect": "9:16",
       "color": "",
-      "duration": 64
+      "duration": 64,
+      "poster": "videos/AI VIDEO.webp"
     }
   ],
   "dev_projects": [

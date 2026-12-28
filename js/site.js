@@ -34,7 +34,6 @@ modal.onclose=()=>{
   content.replaceChildren();
 };
 modal.onclick=e=>{
-  if(e.target===modal && !modal.getBoundingClientRect().toJSON().width)return;
   if(e.target===modal && !document.elementFromPoint(e.clientX,e.clientY)?.closest('#content,.dialog-bar'))modal.close();
 };
 document.addEventListener('click',e=>{
@@ -55,6 +54,7 @@ document.addEventListener('click',e=>{
   } else if(button.classList.contains('state')){
     const states=['Новая','В работе','Готово'];
     button.textContent=states[(states.indexOf(button.textContent)+1)%states.length];
+    button.setAttribute('aria-label',button.closest('tr').querySelector('th').textContent+': '+button.textContent+'. Изменить статус');
   } else if(button.hasAttribute('data-chat')) openChat();
 });
 
@@ -131,7 +131,7 @@ function render(data){
     $('#prices').innerHTML=data.dev_pricing.map(s=>'<details><summary>'+esc(s.title)+'</summary><div><p>'+esc(s.desc)+'</p><small>'+esc(s.price)+'</small>'+discuss(s.title)+'</div></details>').join('');
     const verified=data.dev_projects.filter(p=>p.images?.some(url)||(/^https:\/\//.test(p.link)&&!p.link.includes('nikitanext20020-debug/site')));
     $('#projects').hidden=!verified.length;
-    $('#more').innerHTML=verified.map(p=>'<article><h3>'+esc(p.title)+'</h3><p>'+esc(p.description)+'</p>'+p.images.filter(url).map(src=>photo(src,p.title)).join('')+(url(p.link)?'<a href="'+esc(url(p.link))+'">Открыть проект ↗</a>':'')+'</article>').join('');
+    $('#more').innerHTML=verified.map(p=>'<article><h3>'+esc(p.title)+'</h3><p>'+esc(p.description)+'</p>'+(p.images||[]).filter(url).map(src=>photo(src,p.title)).join('')+(url(p.link)?'<a href="'+esc(url(p.link))+'">Открыть проект ↗</a>':'')+'</article>').join('');
   }
   function photo(src,title){
     return '<button data-photo="'+esc(url(src))+'" data-title="'+esc(title)+'"><img loading="lazy" width="640" height="360" alt="'+esc(title)+'" src="'+esc(url(src))+'"></button>';
@@ -151,7 +151,7 @@ function render(data){
   if(page==='montage'){
     $('#editing').innerHTML=services.filter(s=>s.category==='montage').map((s,i)=>details({...s,tag:s.price+' · '+s.tag},i)).join('');
     $('#clips').innerHTML=data.montage_gallery.filter(c=>url(c.url)).map(c=>{
-      const poster=c.poster||c.url.replace(/\.mp4$/i,'.webp');
+      const poster=c.poster||'videos/Nikita.webp';
       return '<button data-video="'+esc(url(c.url))+'" data-title="'+esc(c.name)+'"><span class="poster"><img loading="lazy" width="640" height="360" alt="" src="'+esc(url(poster))+'"><span aria-hidden="true">▶</span></span><strong>'+esc(c.name)+'</strong></button>';
     }).join('');
   }

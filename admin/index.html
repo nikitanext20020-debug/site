@@ -902,11 +902,11 @@
         card.innerHTML = `
       <div class="flex-grow grid md:grid-cols-2 gap-3">
         <div>
-          <label class="label">Название файла (кассеты)</label>
+          <label class="label">Название ролика</label>
           <input class="input font-mono text-xs val-name" value="${escapeAttr(clip.name || '')}" />
         </div>
         <div>
-          <label class="label">URL Видеоролика (.mp4 / youtube)</label>
+          <label class="label">URL видеоролика (.mp4)</label>
           <input class="input font-mono text-xs val-url" value="${escapeAttr(clip.url || '')}" placeholder="videos/filename.mp4" />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -922,7 +922,7 @@
             </select>
           </div>
           <div>
-            <label class="label">Цвет кассеты</label>
+            <label class="label">Метка в архиве</label>
             <select class="input text-xs val-color">
               <option value="rec" ${clip.color === 'rec' ? 'selected' : ''}>Красный (Rec)</option>
               <option value="amber" ${clip.color === 'amber' ? 'selected' : ''}>Оранжевый (Amber)</option>
@@ -930,9 +930,11 @@
           </div>
         </div>
         <div class="flex items-center">
-          <!-- Video preview container -->
+          <div class="w-full"><label class="label">Постер WebP</label>
+          <input class="input text-xs val-poster" value="${escapeAttr(clip.poster || '')}" placeholder="videos/filename.webp" /></div>
+        </div><div>
           <div class="w-full h-[60px] bg-neutral-900 rounded overflow-hidden flex items-center justify-center border border-white/5">
-            ${clip.url ? `<video src="${getAdminImageUrl(clip.url)}" class="h-full" muted autoplay loop></video>` : '<span class="text-[9px] text-neutral-500 font-mono">ПЛЕЕР</span>'}
+            ${clip.poster ? `<img loading="lazy" alt="" src="${escapeAttr(getAdminImageUrl(clip.poster))}" class="h-full">` : 'Без постера'}
           </div>
         </div>
       </div>
@@ -945,6 +947,7 @@
 
         card.querySelector('.val-name').addEventListener('change', e => { clip.name = e.target.value.trim(); });
 
+        card.querySelector('.val-poster').onchange = e => { clip.poster = e.target.value.trim(); renderMontageClips(); };
         const urlInp = card.querySelector('.val-url');
         urlInp.addEventListener('change', e => {
           clip.url = e.target.value.trim();
@@ -966,6 +969,7 @@
       DATA.montage_gallery.push({
         id: 'reel-' + (DATA.montage_gallery.length + 1),
         url: '',
+        poster: '',
         name: 'NEW_REEL.mp4',
         duration: 15,
         color: 'rec',
@@ -1000,7 +1004,7 @@
 
         card.innerHTML = `
       <div class="w-full aspect-video bg-neutral-900 rounded overflow-hidden relative border border-white/5 flex items-center justify-center">
-        ${work.image ? `<img src="${getAdminImageUrl(work.image)}" class="w-full h-full object-cover" />` : `<span class="text-xs text-neutral-500 font-mono">ПРЕВЬЮ</span>`}
+        ${work.image ? `<img src="${escapeAttr(getAdminImageUrl(work.image))}" class="w-full h-full object-cover" />` : `<span class="text-xs text-neutral-500 font-mono">ПРЕВЬЮ</span>`}
       </div>
       <div>
         <label class="label">Изображение (URL)</label>

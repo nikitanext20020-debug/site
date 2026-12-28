@@ -57,7 +57,7 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
       s[2]=Math.max(0,Math.min(1,(depth+2.6)/5.2));
     }
     ctx.clearRect(0,0,w,h);
-    ctx.strokeStyle='#c2d2e4';ctx.lineWidth=lite?.85:.75;
+    ctx.strokeStyle='#c2d2e4';ctx.lineWidth=lite ? .85 : .75;
     for(let band=0;band<6;band++){
       ctx.beginPath();
       for(const [a,b] of links){
