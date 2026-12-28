@@ -19,15 +19,46 @@
   <link rel="preload" href="fonts/cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/type.css">
   <link rel="stylesheet" href="css/site.css">
-  <script defer src="js/site.js"></script>
+  <script defer src="js/site.js?v=flight2"></script>
+  <link rel="preload" href="images/flight/cloud.webp" as="image">
+  <link rel="stylesheet" href="css/flight.css?v=flight2">
+  <script type="module" src="js/flight.js?v=flight2"></script>
+  <link rel="stylesheet" href="css/montage.css?v=flight2">
+  <script type="module" src="js/montage.js?v=flight2"></script>
 </head>
 <body data-page="montage">
 <a class="skip" href="#main">К содержанию</a>
-<header><div class="wrap bar"><a class="brand" href="./" aria-label="Nik — главная"><svg viewBox="0 0 42 36" aria-hidden="true"><path fill="currentColor" d="M1 32 9 4h7l12 16L33 4h8l-8 28h-7L14 16 9 32z"/></svg>Nik</a><nav id="nav" aria-label="Основное меню"><a href="./">Главная</a><a href="dev.html">Разработка</a><a href="design.html">Дизайн</a><a href="montage.html" aria-current="page">Монтаж</a></nav><a class="contact-link" href="#contact">Связаться ↗</a><button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span><span></span></button></div></header>
-<main id="main" class="wrap"><section class="intro movie"><div><h1>Монтаж видео и моушн-дизайн</h1><p>Соберу ролик из ваших исходников, выстрою ритм, поработаю со звуком и цветом.</p><a class="btn primary" data-tg href="https://t.me/pythonvoin">Обсудить проект <span aria-hidden="true">↗</span></a></div>
-<button class="poster" data-video="videos/Nikita.mp4" data-title="Шоурил"><img width="640" height="360" alt="" src="videos/Nikita.webp"><span>▶　Смотреть шоурил</span></button></section>
-<section class="block" id="works"><h2>Работы</h2><div class="clips" id="clips"></div></section>
-<section class="block split" id="services"><h2>Услуги монтажа</h2><div id="editing"></div></section>
+<header><div class="wrap bar"><a class="brand" href="./" aria-label="Nik — главная"><svg viewBox="0 0 42 36" aria-hidden="true"><path fill="currentColor" d="M1 32 9 4h7l12 16L33 4h8l-8 28h-7L14 16 9 32z"/></svg>Nik</a><nav id="nav" aria-label="Основное меню"><a href="./">Главная</a><a href="dev.html">Разработка</a><a href="design.html">Дизайн</a><a href="montage.html" aria-current="page">Монтаж</a></nav><a class="contact-link" href="#contact">Обсудить проект</a><button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span><span></span></button></div></header>
+<main id="main" class="wrap"><section id="works" class="suite">
+ <div class="marquee"><h1>Монтаж <em>и моушн</em></h1><a href="#services">Услуги монтажа ↓</a></div>
+ <div class="rack">
+  <div class="station">
+   <div class="tally"><b>●　MONITOR</b><span id="current">Шоурил</span><time id="stamp">00:00:00:00</time></div>
+   <div id="monitor-screen-container">
+    <video id="monitor-video" playsinline preload="none" poster="videos/Nikita.webp" aria-label="Видео работы"></video>
+    <button id="center-play" aria-label="Смотреть видео">▶</button>
+    <div id="fs-controls">
+     <button id="fs-back" aria-label="Выйти из полноэкранного режима">↙</button>
+     <button id="fs-play"><span id="fs-play-svg">▶</span><span id="fs-pause-svg">Ⅱ</span></button>
+     <div id="fs-progress" role="slider" tabindex="0" aria-label="Перемотка" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="fs-progress-fill"></i></div>
+     <span id="fs-time"></span><button id="fs-mute"><span id="fs-sound-svg">Звук</span><span id="fs-muted-svg">Без звука</span></button>
+    </div>
+   </div>
+   <div class="mix">
+    <button id="main-play" aria-label="Воспроизвести">▶</button>
+    <div class="transport-bar">
+     <div class="ruler"><time>00:00</time><time id="length">—:—</time></div>
+     <div class="wave-track"><svg viewBox="0 0 800 52" preserveAspectRatio="none"></svg><i></i><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Перемотать ролик"></div>
+    </div>
+    <button id="mute" aria-label="Выключить звук"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="volume" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg></button>
+    <button id="expand" aria-label="Открыть видео на весь экран"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zm-3-12v2h3v3h2V5h-5z"/></svg></button>
+   </div>
+  </div>
+  <div class="library"><h2>Кассеты <small></small></h2><div id="clips"></div></div>
+ </div>
+</section>
+
+<section class="block" id="services"><h2>Услуги монтажа</h2><div id="editing"></div></section>
 </main>
 <footer id="contact"><div class="wrap">
  <div class="section-title"><div><h2>Обсудим задачу?</h2><p>Расскажите, что хотите получить. Можно своими словами.</p></div><a class="btn primary" data-tg href="https://t.me/pythonvoin">Написать в Telegram <span aria-hidden="true">↗</span></a></div>

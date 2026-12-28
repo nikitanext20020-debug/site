@@ -19,18 +19,61 @@
   <link rel="preload" href="fonts/cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/type.css">
   <link rel="stylesheet" href="css/site.css">
-  <script defer src="js/site.js"></script>
+  <script defer src="js/site.js?v=flight2"></script>
+  <link rel="preload" href="images/flight/cloud.webp" as="image">
+  <link rel="stylesheet" href="css/flight.css?v=flight2">
+  <script type="module" src="js/flight.js?v=flight2"></script>
+  <link rel="stylesheet" href="css/dev.css?v=flight2">
+  <script type="module" src="js/dev.js?v=flight2"></script>
 </head>
 <body data-page="dev">
 <a class="skip" href="#main">К содержанию</a>
-<header><div class="wrap bar"><a class="brand" href="./" aria-label="Nik — главная"><svg viewBox="0 0 42 36" aria-hidden="true"><path fill="currentColor" d="M1 32 9 4h7l12 16L33 4h8l-8 28h-7L14 16 9 32z"/></svg>Nik</a><nav id="nav" aria-label="Основное меню"><a href="./">Главная</a><a href="dev.html" aria-current="page">Разработка</a><a href="design.html">Дизайн</a><a href="montage.html">Монтаж</a></nav><a class="contact-link" href="#contact">Связаться ↗</a><button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span><span></span></button></div></header>
+<header><div class="wrap bar"><a class="brand" href="./" aria-label="Nik — главная"><svg viewBox="0 0 42 36" aria-hidden="true"><path fill="currentColor" d="M1 32 9 4h7l12 16L33 4h8l-8 28h-7L14 16 9 32z"/></svg>Nik</a><nav id="nav" aria-label="Основное меню"><a href="./">Главная</a><a href="dev.html" aria-current="page">Разработка</a><a href="design.html">Дизайн</a><a href="montage.html">Монтаж</a></nav><a class="contact-link" href="#contact">Обсудить проект</a><button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span><span></span></button></div></header>
 <main id="main" class="wrap">
-<section class="intro dev-intro"><div><h1>Разработка и автоматизация с ИИ</h1><p>От первого сообщения клиента до записи в CRM. Соберу нужные шаги в один процесс.</p><a class="btn primary" data-tg href="https://t.me/pythonvoin">Обсудить проект <span aria-hidden="true">↗</span></a></div>
-<aside id="ai-agent-case"><svg viewBox="0 0 64 48" width="64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 33V6h39v27H19L9 42v-9ZM50 14h9v30l-9-6H32"/><path d="M14 20h4m4 0h4m4 0h4" stroke-width="4"/></svg><h2>ИИ-консультант</h2><p>Попробуйте на своей задаче. Помощник подскажет, с чего начать.</p><button class="btn" data-chat>Открыть чат ↗</button></aside></section>
-<section id="services" class="block split"><div><h2>Чем могу помочь</h2><p>Стоимость — по задаче</p></div><div id="directions"></div></section>
-<section class="block" id="cases"><h2>Попробуйте демо</h2><div class="work-grid"><article class="work"><button data-demo="neurocore" aria-label="Открыть демо: NeuroCore"><img width="720" height="405" loading="lazy" src="labs/neurocore-preview.webp" alt=""><span>Открыть демо ↗</span></button><h3>NeuroCore</h3><p>Панель для работы с Telegram: лента событий, управление каналами и статистика.</p></article><article class="work"><button data-demo="vpn" aria-label="Открыть демо: Облачко VPN"><img width="720" height="405" loading="lazy" src="labs/vpn-preview.webp" alt=""><span>Открыть демо ↗</span></button><h3>Облачко VPN</h3><p>Сайт сервиса с выбором тарифа, списком серверов и переходом в Telegram.</p></article></div>
+<section class="lab" id="ai-agent-case">
+ <div class="lab-copy">
+  <h1>Разработка<br><span>и нейросети</span></h1>
+  <p>Делаю ботов, подключаю ИИ и связываю ваши сервисы. Вот как заявка с сайта попадает в CRM.</p>
+  <div class="terminal">
+   <div><i></i><i></i><i></i>nik@studio: ~/orders</div>
+   <ol id="log" aria-live="polite"></ol>
+   <button id="run">▶　Запустить заявку</button>
+  </div>
+  <a href="#cases">Открыть демо ↓</a>
+ </div>
+ <div class="machine">
+  <button class="bot" data-pilot data-chat aria-label="Открыть ИИ-чат"><img width="430" height="470" src="images/console/face00.webp" alt=""><span>Спросить ИИ ↗</span></button>
+  <div class="layers" aria-label="Этапы обработки заявки">
+   <button aria-pressed="true"><i></i><b>01　Сайт</b></button>
+   <button aria-pressed="false"><i></i><b>02　API</b></button>
+   <button aria-pressed="false"><i></i><b>03　ИИ</b></button>
+   <button aria-pressed="false"><i></i><b>04　CRM</b></button>
+  </div>
+ </div>
+</section>
+
+<section class="block" id="cases"><h2>Попробуйте проекты</h2><div class="work-grid"><article class="work"><button data-demo="neurocore" aria-label="Открыть демо: NeuroCore"><img width="720" height="405" loading="lazy" src="labs/neurocore-preview.webp" alt=""><span>Открыть демо ↗</span></button><h3>NeuroCore</h3><p>Панель для работы с Telegram: лента событий, управление каналами и статистика.</p></article><article class="work"><button data-demo="vpn" aria-label="Открыть демо: Облачко VPN"><img width="720" height="405" loading="lazy" src="labs/vpn-preview.webp" alt=""><span>Открыть демо ↗</span></button><h3>Облачко VPN</h3><p>Сайт сервиса с выбором тарифа, списком серверов и переходом в Telegram.</p></article></div>
 <article class="crm"><div><h3>Заявки в CRM</h3><p>Демо на вымышленных данных. Меняйте статус заказа прямо в таблице.</p></div>
 <table><caption>Демо · вымышленные заказы</caption><thead><tr><th>Заказчик</th><th>Сумма</th><th>Статус</th></tr></thead><tbody><tr><th scope="row">Клиент 1</th><td>5 000 ₽</td><td><button class="state" aria-label="Новая. Изменить статус: клиент 1">Новая</button></td></tr><tr><th scope="row">Клиент 2</th><td>8 000 ₽</td><td><button class="state" aria-label="Новая. Изменить статус: клиент 2">Новая</button></td></tr></tbody></table></article></section>
+<section class="block" id="films"><h2>Проекты в движении</h2><div class="promos">
+  <button class="promo" data-title="TG Publisher" data-video="videos/projects/tg.mp4">
+    <img width="800" height="450" src="videos/projects/tg.webp" alt="" loading="lazy">
+    <span><b>TG Publisher</b>Публикации в Telegram</span><i aria-hidden="true">▶</i>
+  </button>
+  <button class="promo" data-title="Desiree" data-video="videos/projects/max.mp4">
+    <img width="800" height="450" src="videos/projects/max.webp" alt="" loading="lazy">
+    <span><b>Desiree</b>Отбор постов для MAX</span><i aria-hidden="true">▶</i>
+  </button>
+  <button class="promo" data-title="Лето" data-video="videos/projects/leto.mp4">
+    <img width="800" height="450" src="videos/projects/leto.webp" alt="" loading="lazy">
+    <span><b>Лето</b>VPN-клиент для Windows</span><i aria-hidden="true">▶</i>
+  </button>
+  <button class="promo" data-title="Кадр" data-video="videos/projects/kadr.mp4">
+    <img width="800" height="450" src="videos/projects/kadr.webp" alt="" loading="lazy">
+    <span><b>Кадр</b>Редактор скриншотов</span><i aria-hidden="true">▶</i>
+  </button>
+</div></section>
+<section id="services" class="block split"><div><h2>Чем могу помочь</h2><p>Стоимость — по задаче</p></div><div id="directions"></div></section>
 <section class="block" id="projects" hidden><h2>Другие проекты</h2><div id="more"></div></section>
 <section class="block split" id="pricing"><h2>Стоимость</h2><div id="prices"></div></section>
 </main>

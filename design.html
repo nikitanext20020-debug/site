@@ -19,12 +19,27 @@
   <link rel="preload" href="fonts/cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/type.css">
   <link rel="stylesheet" href="css/site.css">
-  <script defer src="js/site.js"></script>
+  <script defer src="js/site.js?v=flight2"></script>
+  <link rel="preload" href="images/flight/cloud.webp" as="image">
+  <link rel="stylesheet" href="css/flight.css?v=flight2">
+  <script type="module" src="js/flight.js?v=flight2"></script>
+  <link rel="stylesheet" href="css/design.css?v=flight2">
+  <script type="module" src="js/design.js?v=flight2"></script>
 </head>
 <body data-page="design">
 <a class="skip" href="#main">К содержанию</a>
-<header><div class="wrap bar"><a class="brand" href="./" aria-label="Nik — главная"><svg viewBox="0 0 42 36" aria-hidden="true"><path fill="currentColor" d="M1 32 9 4h7l12 16L33 4h8l-8 28h-7L14 16 9 32z"/></svg>Nik</a><nav id="nav" aria-label="Основное меню"><a href="./">Главная</a><a href="dev.html">Разработка</a><a href="design.html" aria-current="page">Дизайн</a><a href="montage.html">Монтаж</a></nav><a class="contact-link" href="#contact">Связаться ↗</a><button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span><span></span></button></div></header>
-<main id="main" class="wrap"><section class="intro"><h1>Дизайн для каналов и магазинов</h1><p>Оформлю канал в одном стиле или покажу, чем ваш товар отличается от соседних на витрине.</p>
+<header><div class="wrap bar"><a class="brand" href="./" aria-label="Nik — главная"><svg viewBox="0 0 42 36" aria-hidden="true"><path fill="currentColor" d="M1 32 9 4h7l12 16L33 4h8l-8 28h-7L14 16 9 32z"/></svg>Nik</a><nav id="nav" aria-label="Основное меню"><a href="./">Главная</a><a href="dev.html">Разработка</a><a href="design.html" aria-current="page">Дизайн</a><a href="montage.html">Монтаж</a></nav><a class="contact-link" href="#contact">Обсудить проект</a><button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span><span></span></button></div></header>
+<main id="main" class="wrap"><section class="atelier">
+ <div class="paper-title">
+  <h1>Дизайн</h1>
+  <p>для каналов и магазинов</p>
+  <svg aria-hidden="true" viewBox="0 0 310 36"><path d="M4 28Q164 -1 301 8Q207 11 158 24"/></svg>
+ </div>
+ <div class="carousel" aria-label="Избранные работы">
+  <div class="prints"></div>
+  <div class="advance"><button aria-label="Предыдущая работа">←</button><span></span><button aria-label="Следующая работа">→</button></div>
+ </div>
+
 <nav class="filters" aria-label="Галереи"><a href="#previews">Превью</a><a href="#marketplaces">Карточки товаров</a><a href="#banners">Шапки каналов</a><a href="#logos">Логотипы</a></nav></section>
 <div id="galleries"></div><section class="block" id="reviews" hidden><h2>Отзывы</h2><div></div></section>
 </main>

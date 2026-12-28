@@ -148,16 +148,10 @@ function render(data){
     $('#reviews').hidden=!data.testimonials?.length;
     $('#reviews>div').innerHTML=(data.testimonials||[]).map(t=>'<blockquote><p>'+esc(t.text)+'</p><cite>'+esc(t.author)+' · '+esc(t.role)+'</cite></blockquote>').join('');
   }
-  if(page==='montage'){
-    $('#editing').innerHTML=services.filter(s=>s.category==='montage').map((s,i)=>details({...s,tag:s.price+' · '+s.tag},i)).join('');
-    $('#clips').innerHTML=data.montage_gallery.filter(c=>url(c.url)).map(c=>{
-      const poster=c.poster||'videos/Nikita.webp';
-      return '<button data-video="'+esc(url(c.url))+'" data-title="'+esc(c.name)+'"><span class="poster"><img loading="lazy" width="640" height="360" alt="" src="'+esc(url(poster))+'"><span aria-hidden="true">▶</span></span><strong>'+esc(c.name)+'</strong></button>';
-    }).join('');
-  }
   if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
-fetch('data/portfolio.json').then(r=>r.json()).then(render).catch(()=>{
+window.nikCatalog=fetch('data/portfolio.json').then(r=>r.json());
+window.nikCatalog.then(render).catch(()=>{
   const alert=document.createElement('p');alert.role='alert';
   alert.textContent='Не удалось загрузить каталог. Обновите страницу или напишите в Telegram.';
   $('main').append(alert);

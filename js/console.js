@@ -4,48 +4,24 @@ const toggle = el('#toggle');
 const clips = [...document.querySelectorAll('[data-clip]')];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const mobile = matchMedia('(max-width:740px)');
-const duration = 16, cut = 8;
-const descriptions = ['Один пост выходит по расписанию в Telegram и MAX','Модель отвечает по вашим файлам без интернета'];
+const scenes=[...document.querySelectorAll('.display .scene')];
+const cut=8,duration=scenes.length*cut;
+const descriptions=[
+  'Один пост выходит по расписанию в Telegram и MAX',
+  'Модель отвечает по вашим файлам без интернета',
+  'Ассистент находит ответы в ваших документах',
+  'Заявка попадает в таблицу и в Telegram',
+  'Сайт ведёт от знакомства с услугой до заявки',
+  'Обложка показывает идею ролика до первого клика',
+  'Из отдельных кадров собираю цельный ролик'
+];
 const post = el('.sent p').textContent;
 const reply = 'В пятницу, до 16:00. К макету нужно приложить две обложки.';
 const clamp = x => Math.max(0, Math.min(1,x));
 let position = reduced.matches ? 7 : 0;
 let playing = !reduced.matches, inView = false, previous = -1, last = 0, raf;
-// The Blender turntable is decoded only on desktop, after first paint.
-const pilot=el('.robot img');
-const sky=el('.sky');
-const dial=el('.jog');
-const frames=[pilot.src];
-let gaze=0, lookAt=0, turnStart=-Infinity;
-function loadPilot(){
-  if(mobile.matches || reduced.matches || frames.length>1)return;
-  for(let i=1;i<=10;i++){
-    const image=new Image();
-    image.src='images/console/face'+String(i).padStart(2,'0')+'.webp';
-    frames.push(image);
-  }
-}
-function faceDisplay(){
-  if(!mobile.matches && !reduced.matches)turnStart=performance.now();
-}
-function pose(time){
-  const angle=time-turnStart;
-  const target=angle<1600 ? 10*Math.sin(Math.PI*clamp(angle/1600))**2 : lookAt;
-  gaze+=.24*(target-gaze);
-  const index=Math.max(0,Math.min(10,Math.round(gaze)));
-  const frame=frames[index];
-  if(index===0)pilot.src!==frames[0] && (pilot.src=frames[0]);
-  else if(frame?.naturalWidth && pilot.src!==frame.src)pilot.src=frame.src;
-  return angle<1600 || Math.abs(target-gaze)>.05;
-}
-function resetMotion(){
-  if(mobile.matches||reduced.matches){
-    gaze=lookAt=0;turnStart=-Infinity;pilot.src=frames[0];
-    sky.style.removeProperty('--dx');sky.style.removeProperty('--dy');
-  }else loadPilot();
-}
-for(const media of [mobile,reduced])media.addEventListener('change',resetMotion);
-
+const sky=el('.sky'),dial=el('.jog');
+const faceDisplay=()=>document.dispatchEvent(new Event('look-at-screen'));
 // Timebase and 24 fps counter adapted from the original editing desk, 634d304.
 function formatClock(value) {
   const total = Math.max(0, Math.floor(value || 0));
@@ -79,13 +55,17 @@ function render(value) {
   position = Math.max(0,Math.min(duration,value));
   range.value = position;
   dial.style.setProperty('--turn',position*45+'deg');
-  const index = Number(position >= cut), t = position - cut*index;
+  const index=Math.min(scenes.length-1,Math.floor(position/cut)),t=position-cut*index;
+  clips[index].style.setProperty('--part',t/cut);
   if (index !== previous) {
     if (previous !== -1) faceDisplay();
     previous=index;
-    document.body.classList.toggle('night',!!index);
+    document.body.classList.toggle('night',index%2===1);
     clips.forEach((c,i)=>c.setAttribute('aria-pressed',String(i===index)));
-    el('.bots').hidden=!!index; el('.local').hidden=!index;
+    scenes.forEach((s,i)=>s.hidden=i!==index);
+    const row=el('.clips-row');
+    row.scrollLeft=clips[index].offsetLeft-clips[0].offsetLeft;
+    if(index!==6)el('.splice video').pause();
     el('.benefit span').textContent=descriptions[index];
     el('#discuss').href='https://t.me/pythonvoin?text='+encodeURIComponent('Здравствуйте! Интересует: '+clips[index].textContent.trim());
   }
@@ -103,14 +83,38 @@ function render(value) {
     reveal(el('.sent>div:last-child'),(t-5.22)/.36,20);
     el('.composer').setAttribute('aria-hidden',String(t>=4.8));
     el('.sent').setAttribute('aria-hidden',String(t<4.8));
-  } else {
+  } else if(index===1){
     el('.silicon').style.setProperty('--phase',reduced.matches ? 0 : (t*45)%75);
     el('.offline').classList.toggle('cut',t>=2);
     el('.offline span').textContent=t>=2?'Нет интернета':'В сети';
     reveal(el('.answer'),(t-.55)/.3);
     type(el('.answer p'),reply,(t-.82)/4.85);
+  } else drawExample(index,t);
+}
+function drawExample(index,t){
+  const scene=scenes[index];
+  if(index===2){
+    scene.style.setProperty('--mark',clamp((t-.8)/1.8)*100+'%');
+    const answer=el('.talk p+p');
+    type(answer,'Да, если оформите заказ до 14:00.',(t-2)/3.2);
+    reveal(answer,(t-1.6)/.3);reveal(el('.talk small'),(t-5)/.4);
+  }
+  if(index===3)[...scene.children].forEach((n,i)=>reveal(n,(t+.6-i*2)/.6,22));
+  if(index===4)[...el('.preview-web').children].forEach((n,i)=>reveal(n,(t+.6-i*1.6)/.6,20));
+  if(index===5)scene.style.setProperty('--mark',clamp((t-.65)/5)*100+'%');
+  if(index===6){
+    const montage=el('.splice video');
+    if(!montage.hasAttribute('src')&&inView)montage.src=montage.dataset.src;
+    const time=Math.max(0,t-2.2);
+    if(Math.abs(montage.currentTime-time)>.18)montage.currentTime=time;
+    scene.style.setProperty('--gap',(1-clamp(t/2))*6+'%');
+    reveal(el('.splice div'),(2.6-t)/.55);
+    reveal(montage,(t-2)/.6);
+    if(playing&&t>2&&montage.paused&&inView)montage.play().catch(()=>{});
+    if(!playing||t<=2)montage.pause();
   }
 }
+
 function controls(){
   toggle.setAttribute('aria-label',playing?'Пауза':position===duration?'Повторить':'Воспроизвести');
   el('#toggle use').setAttribute('href',playing?'#pause':'#play');
@@ -119,14 +123,15 @@ function tick(now){
   if (!inView || document.hidden) return;
   if(playing){
     if(last)render(position+Math.max(0,now-last)/1000);
-    if(position>=duration){playing=false;controls()}
+    if(position>=duration){playing=false;controls();el(".splice video").pause()}
   }
-  const turning=pose(now);
+
   last=now;
-  if(playing || turning) raf=requestAnimationFrame(tick);
+  if(playing) raf=requestAnimationFrame(tick);
 }
 function resume(){
   cancelAnimationFrame(raf);last=0;controls();
+  if(!playing||!inView||document.hidden)el('.splice video').pause();
   if(inView&&!document.hidden)raf=requestAnimationFrame(tick);
 }
 function select(index){
@@ -136,7 +141,7 @@ function select(index){
 }
 clips.forEach((button,i)=>button.onclick=()=>select(i));
 
-el('#next').onclick=()=>select(1-previous);
+el('#next').onclick=()=>select((previous+1)%clips.length);
 toggle.onclick=()=>{
   if(position===duration)render(0);
   playing=!playing;resume();
@@ -144,7 +149,7 @@ toggle.onclick=()=>{
 range.addEventListener('input',()=>{playing=false;render(+range.value);resume()});
 range.addEventListener('pointerdown',()=>{playing=false;resume()});
 el('.clips-row').addEventListener('pointerdown',event=>{
-  if(Math.abs(event.clientX-el('#timeline-playhead').getBoundingClientRect().left)>12)return;
+  if(event.pointerType!=="mouse"||Math.abs(event.clientX-el('#timeline-playhead').getBoundingClientRect().left)>12)return;
   const start=event.clientX, row=event.currentTarget;
   const seek=e=>{
     if(Math.abs(e.clientX-start)<4 && !row.hasPointerCapture(e.pointerId))return;
@@ -164,7 +169,7 @@ el('.clips-row').addEventListener('pointerdown',event=>{
 });
 range.addEventListener('keydown',e=>{
   if(e.key==='PageUp'||e.key==='PageDown'){
-    e.preventDefault();select(e.key==='PageUp'?0:1);
+    e.preventDefault();select(Math.max(0,Math.min(clips.length-1,previous+(e.key==='PageUp'?-1:1))));
   }
 });
 document.addEventListener('visibilitychange',resume);
@@ -206,7 +211,7 @@ dial.addEventListener('pointermove',e=>{
 });
 dial.onpointercancel=()=>{drag=null};
 dial.onclick=e=>{
-  if(!drag?.moved || e.detail===0)select(1-previous);
+  if(!drag?.moved || e.detail===0)select((previous+1)%clips.length);
   drag=null;
 };
 dial.onkeydown=e=>{
@@ -218,15 +223,12 @@ function follow(e){
   const x=e.clientX/innerWidth-.5, y=e.clientY/innerHeight-.5;
   sky.style.setProperty('--dx',(-x*16)+'px');
   sky.style.setProperty('--dy',(-y*10)+'px');
-  lookAt=e.target.closest('.operator')?0:clamp(.24-x)*8;
-  if(!playing){cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
 }
 el('#console').addEventListener('pointermove',follow);
-el('#console').addEventListener('pointerleave',()=>{lookAt=0;if(!playing)resume()});
 drawTracks();render(position);controls();
 new IntersectionObserver(([entry])=>{
   inView=entry.isIntersecting;resume();
-  if(inView)requestAnimationFrame(loadPilot);
+
 }).observe(el('.deck'));
 
 // Short mechanical clicks are synthesized only after explicit opt-in.

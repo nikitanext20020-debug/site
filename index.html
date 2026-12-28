@@ -21,9 +21,12 @@
   <link rel="preload" href="fonts/autograph.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/type.css">
   <link rel="stylesheet" href="css/site.css">
-  <script defer src="js/site.js"></script>
-  <link rel="stylesheet" href="css/console.css?v=8f69431">
-  <script defer type="module" src="js/console.js?v=8f69431"></script>
+  <script defer src="js/site.js?v=flight2"></script>
+  <link rel="stylesheet" href="css/console.css?v=flight2">
+  <script defer type="module" src="js/console.js?v=flight2"></script>
+  <link rel="preload" href="images/flight/cloud.webp" as="image">
+  <link rel="stylesheet" href="css/flight.css?v=flight2">
+  <script type="module" src="js/flight.js?v=flight2"></script>
 </head>
 <body data-page="index">
 <a class="skip" href="#main">К содержанию</a>
@@ -80,12 +83,32 @@
               <div class="answer"><b><svg><use href="#cpu"/></svg>Локальная модель</b><p></p><small><svg><use href="#lock"/></svg>Бриф.pdf · на вашем ПК</small></div>
             </div>
           </div>
-          <div class="osd"><span>Демонстрация</span><time id="monitor-timecode">00:00:00:00</time></div>
+                    <div class="scene extra docs" hidden>
+            <div class="sheet"><strong>База знаний</strong><small>Доставка.pdf</small><span>Заказы до 14:00 отправляем в тот же день.</span></div>
+            <div class="talk"><p>Успеете отправить сегодня?</p><p></p><small>Источник: Доставка.pdf</small></div>
+          </div>
+          <div class="scene extra api" hidden>
+            <div><small>01 / Сайт</small><strong>Анна</strong>Съёмка · 12 мая</div>
+            <div><small>02 / Таблица</small><strong>+ Строка 17</strong>Анна · 12 мая</div>
+            <div><small>03 / Telegram</small><strong>Новая заявка</strong>Съёмка для Анны</div>
+          </div>
+          <div class="scene extra landing-demo" hidden>
+            <div class="preview-web"><div><b>Тропа</b>　　Маршруты　　О нас</div><strong>В горы на выходные</strong><span>Выбрать маршрут　↗</span></div>
+          </div>
+          <div class="scene extra draft" hidden>
+            <div><img src="images/design/thumb/yt-preview-2.webp" alt="Превью Самообман"><img src="images/design/thumb/yt-preview-2.webp" alt=""></div>
+          </div>
+          <div class="scene extra splice" hidden>
+            <video muted playsinline preload="none" poster="videos/Nikita.webp" data-src="videos/Nikita.mp4"></video>
+            <div><img src="videos/Nikita.webp" alt=""><img src="videos/VFX.webp" alt=""><img src="videos/Color.webp" alt=""></div>
+          </div>
+
+<div class="osd"><span>Демонстрация</span><time id="monitor-timecode">00:00:00:00</time></div>
         </div>
         <div class="benefit"><span aria-live="polite">Один пост выходит по расписанию в Telegram и MAX</span><a id="discuss" href="https://t.me/pythonvoin">Обсудить</a></div>
       </div>
       <aside class="operator">
-        <button class="robot" data-chat aria-label="Открыть чат с ИИ-оператором">
+        <button class="robot" data-pilot data-chat aria-label="Открыть чат с ИИ-оператором">
           <img width="430" height="470" src="images/console/face00.webp" alt="">
         </button>
         <button class="ask" data-chat><svg><use href="#talk"/></svg>Спросить ИИ</button>
@@ -97,21 +120,27 @@
         <button id="toggle" aria-label="Пауза"><svg><use href="#pause"/></svg></button>
         <button id="next" aria-label="Следующий клип"><svg><use href="#prev"/></svg></button>
         <button class="jog" aria-label="Колесо перемотки. Нажмите для перехода к следующему клипу или потяните для перемотки"><i></i></button>
-        <span id="elapsed">00:00 / 00:16</span>
+        <span id="elapsed">00:00 / 00:56</span>
       </div>
       <div class="timeline" id="timeline-track">
-        <div class="ruler"><span>00:00</span><span>00:04</span><span>00:08</span><span>00:12</span><span>00:16</span></div>
+        <div class="ruler"><span>00:00</span><span>00:14</span><span>00:28</span><span>00:42</span><span>00:56</span></div>
         <div class="clips-row">
-          <button data-clip="0" aria-pressed="true"><svg><use href="#send"/></svg>Боты Telegram и MAX<svg class="wave"></svg></button>
-          <button data-clip="1" aria-pressed="false"><svg><use href="#cpu"/></svg>Локальная модель<svg class="wave"></svg></button>
+          <button data-clip="0" aria-pressed="true"><svg><use href="#send"/></svg>Боты TG и MAX<svg class="wave"></svg></button>
+          <button data-clip="1" aria-pressed="false"><svg><use href="#cpu"/></svg>Локальный ИИ<svg class="wave"></svg></button>
+          <button data-clip="2" aria-pressed="false">Нейросети<svg class="wave"></svg></button>
+          <button data-clip="3" aria-pressed="false">API<svg class="wave"></svg></button>
+          <button data-clip="4" aria-pressed="false">Сайты<svg class="wave"></svg></button>
+          <button data-clip="5" aria-pressed="false">Дизайн<svg class="wave"></svg></button>
+          <button data-clip="6" aria-pressed="false">Монтаж<svg class="wave"></svg></button>
         </div>
-        <input aria-label="Позиция в демонстрации" type="range" min="0" max="16" step=".04" value="0">
+        <input aria-label="Позиция в демонстрации" type="range" min="0" max="56" step=".04" value="0">
         <div id="timeline-playhead"></div>
       </div>
     </div>
   </div>
   <a class="explore" href="#works">Смотреть проекты <svg><use href="#down"/></svg></a>
 </section>
+<div aria-hidden="true" class="bank"></div>
 <section id="works" class="block"><div class="section-title"><h2>Мои проекты</h2><a href="dev.html#cases">Все демо</a><div class="railcontrols"><button aria-label="Предыдущий проект">‹</button><button aria-label="Следующий проект">›</button></div></div><div class="work-grid"><article class="work"><button data-demo="neurocore" aria-label="Открыть демо: NeuroCore"><img width="720" height="405" loading="lazy" src="labs/neurocore-preview.webp" alt=""><span>Открыть демо</span></button><h3>NeuroCore</h3><p>Панель для работы с Telegram: лента событий, управление каналами и статистика.</p></article><article class="work"><button data-demo="vpn" aria-label="Открыть демо: Облачко VPN"><img width="720" height="405" loading="lazy" src="labs/vpn-preview.webp" alt=""><span>Открыть демо</span></button><h3>Облачко VPN</h3><p>Сайт сервиса с выбором тарифа, списком серверов и переходом в Telegram.</p></article>
  <article class="work"><a class="cover" href="design.html"><img loading="lazy" width="640" height="360" src="images/design/thumb/yt-preview-2.webp" alt=""><span>Открыть галерею</span></a><h3>Дизайн</h3><p>Оформлю канал или витрину магазина. Превью, карточки товаров, логотипы и шапки.</p><a data-tg href="https://t.me/pythonvoin">Обсудить дизайн</a></article>
  <article class="work"><a class="cover" href="montage.html"><img loading="lazy" width="640" height="360" src="videos/Nikita.webp" alt=""><span>Смотреть работы</span></a><h3>Монтаж</h3><p>Соберу из исходников готовое видео. Ролики для YouTube, вертикальные клипы и промо.</p><a data-tg href="https://t.me/pythonvoin">Обсудить монтаж</a></article>
