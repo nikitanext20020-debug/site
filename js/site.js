@@ -113,6 +113,7 @@ function render(data){
   document.querySelectorAll('[data-tg]').forEach(a=>a.href=tg);
   document.querySelectorAll('[data-social]').forEach(a=>{a.href=url(site.social[a.dataset.social])||a.href});
   if(site.email){$('[data-email]').textContent=site.email;$('[data-email]').href='mailto:'+site.email}
+  if (site.emailBriefEnabled === true) offerEmailBrief();
   if(page==='index'){
     if(site.bio)$('.bio').textContent=site.bio;
     if(site.tagline && !$('#console'))$('h1').textContent=site.tagline;
@@ -147,9 +148,10 @@ if(['nikitos404.ru','www.nikitos404.ru'].includes(location.hostname)){
   script.async=true;script.src='https://mc.yandex.ru/metrika/tag.js?id='+id;document.head.append(script);
 }
 
-// Load the email option near Contacts. Telegram stays usable even if the API is off.
-const contact = document.querySelector('#contact .section-title [data-tg]');
-if (contact) {
+// Keep the contact link independent of the mail deployment and its credentials.
+function offerEmailBrief() {
+  const contact = document.querySelector('#contact .section-title [data-tg]');
+  if (!contact) return;
   const loadBrief = () => import('./brief.js?v=1').then(m=>m.setupBrief(contact, show)).catch(()=>{});
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries=>{
