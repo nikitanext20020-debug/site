@@ -5,11 +5,13 @@ const projects=[...document.querySelectorAll('.promo')];
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 const screen=find('#watch'), mode=find('#mode'), pause=find('#toggle-air');
 let current=-1, visible=false, stopped=reduced.matches, scrubbing=false, timer, tick;
+let blocked=false,starting=false;
 const segment=4.5;
 reel.muted=true;
 
 // Map a rectangular video plane to the four glass corners of the CRT.
 function projection([[x0,y0],[x1,y1],[x2,y2],[x3,y3]]){
+  if(touchGlass.matches)return new DOMMatrix([(x1-x0)/800,(y1-y0)/800,(x3-x0)/564,(y3-y0)/564,x0,y0]);
   const a=x1-x2,b=x3-x2,c=y1-y2,d=y3-y2;
   const x=x0-x1+x2-x3,y=y0-y1+y2-y3;
   const g=(x*d-b*y)/(a*d-b*c), k=(a*y-x*c)/(a*d-b*c);
@@ -19,12 +21,19 @@ function projection([[x0,y0],[x1,y1],[x2,y2],[x3,y3]]){
 const stage=find('.on-air'), story=find('.broadcast'), receiver=find('.receiver');
 const shell=find('.case:not(.sidewall,.topwall)'), side=find('.sidewall'), topCase=find('.topwall'), lens=find('.lens');
 const compact=matchMedia('(max-width:740px)');
+const touchGlass=matchMedia('(max-width:740px), (pointer:coarse)');
 const limit=x=>Math.min(1,Math.max(0,x));
 const smooth=x=>x*x*(3-2*x);
 let geometry, lastY=scrollY, position=-1;
 function measure(){
   const w=shell.offsetWidth,h=shell.offsetHeight, left=shell.offsetLeft,top=shell.offsetTop;
-  const source=[[159,144],[519,207],[497,497],[164,394]].map(([x,y])=>[x*w/815+left,y*h/601+top]);
+  // Some mobile compositors flatten the video plane but still report the full
+  // projected bounds. Keep its transform affine and trim it to the CRT bezel.
+  lens.classList.toggle('flat-glass',touchGlass.matches);
+  const corners=touchGlass.matches
+    ? [[159,124],[519,207],[511,502],[151,419]]
+    : [[159,144],[519,207],[497,497],[164,394]];
+  const source=corners.map(([x,y])=>[x*w/815+left,y*h/601+top]);
   const start=projection(source);
   const local=new DOMMatrix().translate(left,top);
   tube.style.transform=start.toString();
@@ -71,6 +80,7 @@ function status(){
     if(current!==-1&&!reduced.matches){
       tube.classList.remove('zap');void tube.offsetWidth;tube.classList.add('zap');
     }
+    if(current!==-1)document.dispatchEvent(new Event('look-at-screen'));
     current=n;
     buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
     const {title,video}=projects[n].dataset;
@@ -83,23 +93,33 @@ function status(){
   find('#counter').textContent='00:'+String(Math.floor(time)).padStart(2,'0');
 }
 function playback(){
-  const playing=visible&&!document.hidden&&!stopped&&!scrubbing&&!find('dialog').open;
-  if(playing&&reel.paused)reel.play().catch(e=>{if(e.name==='NotAllowedError'){stopped=true;playback()}});
-  else if(!playing)reel.pause();
-  mode.textContent=scrubbing?'▶▶':stopped?'Ⅱ':'▶';
-  find('#air-pause').textContent=stopped?'▶':'Ⅱ';
-  find('#air-pause').setAttribute('aria-label',stopped?'Продолжить':'Пауза');
-  const label=stopped?'Воспроизвести':'Пауза';
-  pause.textContent=stopped?'▶　Смотреть':'Ⅱ　Пауза';
+  const paused=stopped||blocked;
+  const playing=visible&&!document.hidden&&!paused&&!scrubbing&&!find('dialog').open;
+  if(playing&&reel.paused&&!starting){
+    starting=true;
+    reel.play().catch(e=>{
+      if(e.name==='NotAllowedError'){blocked=true;playback()}
+    }).finally(()=>{starting=false});
+  }else if(!playing&&!reel.paused)reel.pause();
+  mode.textContent=scrubbing?'▶▶':paused?'Ⅱ':'▶';
+  find('#air-pause').textContent=paused?'▶':'Ⅱ';
+  find('#air-pause').setAttribute('aria-label',paused?'Продолжить':'Пауза');
+  const label=paused?'Воспроизвести':'Пауза';
+  pause.textContent=paused?'▶　Смотреть':'Ⅱ　Пауза';
   for(const key of [pause,find('#power'),find('#stop')])key.setAttribute('aria-label',label);
 }
 function channel(n){
-  clearTimeout(timer);wanted=null;scrubbing=false;
-  reel.currentTime=((n+4)%4)*segment;
-  status();playback();
+  clearTimeout(timer);scrubbing=false;
+  blocked=false;
+  wanted=((n+4)%4)*segment;
+  seekLatest();playback();
 }
 buttons.forEach((b,i)=>b.onclick=()=>channel(i));
-find('#power').onclick=find('#stop').onclick=pause.onclick=()=>{stopped=!stopped;playback()};
+find('#power').onclick=find('#stop').onclick=pause.onclick=()=>{
+  stopped=!(stopped||blocked);blocked=false;
+  clearTimeout(timer);scrubbing=false;
+  playback();
+};
 find('#back').onclick=()=>channel(current-1);
 find('#dial').onclick=find('#forward').onclick=()=>channel(current+1);
 tube.addEventListener('keydown',e=>{
@@ -111,6 +131,7 @@ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;playback()},{t
 new MutationObserver(playback).observe(find('dialog'),{attributes:true,attributeFilter:['open']});
 document.addEventListener('visibilitychange',playback);
 reduced.onchange=()=>{stopped=reduced.matches;measure();playback()};
+addEventListener('pageshow',()=>{measure();playback()});
 let wanted=null;
 function seekLatest(){
   if(wanted===null||reel.seeking||!reel.readyState)return;
@@ -140,6 +161,8 @@ function schedule(){if(!tick)tick=requestAnimationFrame(()=>update())}
 addEventListener('scroll',schedule,{passive:true});
 const resize=new ResizeObserver(measure);
 for(const node of [stage,story,receiver])resize.observe(node);
+touchGlass.addEventListener('change',measure);
+addEventListener('orientationchange',()=>requestAnimationFrame(measure));
 measure();
 cabinet.addEventListener('pointermove',e=>{
   if(e.pointerType!=='mouse'||reduced.matches||position>.05)return;
@@ -151,6 +174,8 @@ cabinet.onpointerleave=()=>{cabinet.style.cssText=''};
 find('#air-prev').onclick=()=>channel(current-1);
 find('#air-next').onclick=()=>channel(current+1);
 find('#air-pause').onclick=()=>pause.click();
+const bounds=cabinet.getBoundingClientRect();
+visible=bounds.bottom>0&&bounds.top<innerHeight;
 status();playback();
 
 // Keep the actual service and price data in the portfolio, not in presentation code.

@@ -174,3 +174,14 @@ main:has(.broadcast){overflow-x:clip;width:100%;padding-inline:max(5.5%,(100vw -
 .case:not(.sidewall,.topwall){clip-path:polygon(15.6% 15.4%,73% 27%,67.5% 98.6%,16.4% 74.4%)}
 .case.topwall{clip-path:polygon(0 0,100% 0,100% 20.8%,85.3% 21.3%,72.7% 27.8%,15% 16%,0 16%);transform-origin:0 0}
 .case.sidewall{transform-origin:0 0;clip-path:polygon(72% 27%,85.2% 20.9%,100% 20.9%,100% 100%,66.6% 100%)}
+
+@media(max-width:740px){.on-air:before,.on-air:after{top:-108px}}
+
+/* 800 × 564 screen coordinates; clip once instead of skewing the video twice. */
+.flat-glass .tube{
+ border-radius:0;
+ clip-path:path('M1 76 Q0 37 40 35 L749 0 Q800 0 800 52 L773 520 Q770 564 728 564 L65 526 Q24 524 22 482 Z');
+}
+.flat-glass .osd{height:88px;padding:31px 48px 0}
+.flat-glass .readout{height:88px;padding:0 62px 36px}
+.flat-glass #reel{height:384px;object-fit:contain}

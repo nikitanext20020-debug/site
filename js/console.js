@@ -21,6 +21,8 @@ const clamp = x => Math.max(0, Math.min(1,x));
 let position = reduced.matches ? 7 : 0;
 let playing = !reduced.matches, inView = false, previous = -1, last = 0, raf;
 const sky=el('.sky'),dial=el('.jog');
+const desk=el('.deck'),montage=el('.splice video');
+let previewPending=false,previewBlocked=false;
 const faceDisplay=()=>document.dispatchEvent(new Event('look-at-screen'));
 // Timebase and 24 fps counter adapted from the original editing desk, 634d304.
 function formatClock(value) {
@@ -65,7 +67,7 @@ function render(value) {
     scenes.forEach((s,i)=>s.hidden=i!==index);
     const row=el('.clips-row');
     row.scrollLeft=clips[index].offsetLeft-clips[0].offsetLeft;
-    if(index!==6)el('.splice video').pause();
+    if(index!==6)montage.pause();
     el('.benefit span').textContent=descriptions[index];
     el('#discuss').href='https://t.me/pythonvoin?text='+encodeURIComponent('Здравствуйте! Интересует: '+clips[index].textContent.trim());
   }
@@ -103,15 +105,25 @@ function drawExample(index,t){
   if(index===4)[...el('.preview-web').children].forEach((n,i)=>reveal(n,(t+.6-i*1.6)/.6,20));
   if(index===5)scene.style.setProperty('--mark',clamp((t-.65)/5)*100+'%');
   if(index===6){
-    const montage=el('.splice video');
-    if(!montage.hasAttribute('src')&&inView)montage.src=mobile.matches?'videos/loops/home-sm.mp4':montage.dataset.src;
+    if(!montage.hasAttribute('src')&&inView){
+      montage.muted=true;
+      montage.src=mobile.matches?'videos/loops/home-sm.mp4':montage.dataset.src;
+    }
     const time=Math.max(0,t-2.2);
-    if(Math.abs(montage.currentTime-time)>.18)montage.currentTime=time;
+    if(montage.readyState&&!montage.seeking&&Math.abs(montage.currentTime-time)>.18)montage.currentTime=time;
     scene.style.setProperty('--gap',(1-clamp(t/2))*6+'%');
     reveal(el('.splice div'),(2.6-t)/.55);
     reveal(montage,(t-2)/.6);
-    if(playing&&t>2&&montage.paused&&inView)montage.play().catch(()=>{});
-    if(!playing||t<=2)montage.pause();
+    if(!playing||t<=2||!inView)montage.pause();
+    else if(montage.paused&&!previewPending&&!previewBlocked){
+      previewPending=true;
+      montage.play().catch(error=>{
+        // A denied autoplay must not trigger a new play() on every frame.
+        if(error.name==='NotAllowedError'&&previous===6){
+          previewBlocked=true;playing=false;resume();
+        }
+      }).finally(()=>{previewPending=false});
+    }
   }
 }
 
@@ -123,7 +135,7 @@ function tick(now){
   if (!inView || document.hidden) return;
   if(playing){
     if(last)render(position+Math.max(0,now-last)/1000);
-    if(position>=duration){playing=false;controls();el(".splice video").pause()}
+    if(position>=duration){playing=false;controls();montage.pause()}
   }
 
   last=now;
@@ -131,12 +143,13 @@ function tick(now){
 }
 function resume(){
   cancelAnimationFrame(raf);last=0;controls();
-  if(!playing||!inView||document.hidden)el('.splice video').pause();
+  if(!playing||!inView||document.hidden)montage.pause();
   if(inView&&!document.hidden)raf=requestAnimationFrame(tick);
 }
 function select(index){
-  render(index*cut+(reduced.matches?7:0));
   playing=!reduced.matches;
+  previewBlocked=false;
+  render(index*cut+(reduced.matches?7:0));
   resume();
 }
 clips.forEach((button,i)=>button.onclick=()=>select(i));
@@ -144,7 +157,12 @@ clips.forEach((button,i)=>button.onclick=()=>select(i));
 el('#next').onclick=()=>select((previous+1)%clips.length);
 toggle.onclick=()=>{
   if(position===duration)render(0);
-  playing=!playing;resume();
+  if(!playing&&previous===6&&position>cut*6+2){
+    previewBlocked=false;
+    playing=true;
+    render(position); // play inline within the tap, before the next animation frame
+  }else playing=!playing;
+  resume();
 };
 range.addEventListener('input',()=>{playing=false;render(+range.value);resume()});
 range.addEventListener('pointerdown',()=>{playing=false;resume()});
@@ -173,7 +191,7 @@ range.addEventListener('keydown',e=>{
   }
 });
 document.addEventListener('visibilitychange',resume);
-reduced.addEventListener('change',()=>{playing=false;render(previous*cut+7);resume()});
+reduced.addEventListener('change',()=>select(previous));
 
 function drawTracks(){
   document.querySelectorAll('.wave').forEach((wave,j)=>{
@@ -226,33 +244,17 @@ function follow(e){
 }
 el('#console').addEventListener('pointermove',follow);
 drawTracks();render(position);controls();
+function syncDesk(){
+  const rect=desk.getBoundingClientRect();
+  inView=rect.bottom>0&&rect.top<innerHeight;
+  resume();
+}
 new IntersectionObserver(([entry])=>{
   inView=entry.isIntersecting;resume();
+}).observe(desk);
+addEventListener('pageshow',syncDesk);
+syncDesk();
 
-}).observe(el('.deck'));
-
-// Short mechanical clicks are synthesized only after explicit opt-in.
-let audio;
-const sound=el('.audio');
-function tap(strength=1){
-  if(!audio||sound.getAttribute('aria-pressed')!=='true')return;
-  const length=Math.floor(audio.sampleRate*.055);
-  const buffer=audio.createBuffer(1,length,audio.sampleRate), data=buffer.getChannelData(0);
-  for(let i=0;i<length;i++){
-    const t=i/audio.sampleRate;
-    data[i]=strength*(.15*Math.sin(t*1980)+.07*(Math.random()*2-1))*Math.exp(-t*112);
-  }
-  const effect=audio.createBufferSource();
-  effect.buffer=buffer;effect.connect(audio.destination);effect.start();
-}
-sound.onclick=()=>{
-  const enabled=sound.getAttribute('aria-pressed')!=='true';
-  if(enabled){audio??=new AudioContext();audio.resume()}
-  sound.setAttribute('aria-pressed',String(enabled));
-  sound.title=enabled?'Выключить звуки пульта':'Включить звуки пульта';
-  tap();
-};
-el('.deck').addEventListener('click',e=>{if(e.target.closest('button'))tap()});
 const track=el('.work-grid');
 const [prevWork,nextWork]=document.querySelectorAll('.railcontrols button');
 function updateRail(){
@@ -262,7 +264,6 @@ function updateRail(){
 function roll(direction){
   const step=track.children[1].offsetLeft-track.children[0].offsetLeft;
   track.scrollBy({left:step*direction,behavior:reduced.matches?'auto':'smooth'});
-  tap();
 }
 prevWork.onclick=()=>roll(-1);
 nextWork.onclick=()=>roll(1);

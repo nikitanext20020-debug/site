@@ -74,3 +74,10 @@ h1 em{font-style:normal;color:var(--accent)}
  .suite{padding-bottom:40px}
 }
 @media(max-width:740px){.suite{--montage-sky:url(../images/console/air-sm.webp)}}
+
+@media(max-width:740px){.suite:before{top:-108px}}
+
+@media(pointer:coarse) and (prefers-reduced-motion:no-preference){
+ .edit.in-frame video{animation:poster-arrive .8s cubic-bezier(.16,.76,.29,1) both}
+ @keyframes poster-arrive{from{transform:scale(1.09);opacity:.45}to{transform:none;opacity:1}}
+}

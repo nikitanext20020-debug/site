@@ -41,7 +41,7 @@ let fsSavedScrollY = 0;
 let fsHideTimer = null;
 
 function isPlayerFullscreen() {
-  return document.fullscreenElement === screenContainer || pseudoFS;
+  return document.fullscreenElement === screenContainer || document.webkitFullscreenElement === screenContainer || pseudoFS;
 }
 
 function showFsControls() {
@@ -108,11 +108,13 @@ async function toggleFullscreen() {
   try {
     if (document.fullscreenElement === screenContainer) {
       await document.exitFullscreen();
+    } else if (document.webkitFullscreenElement === screenContainer && document.webkitExitFullscreen) {
+      document.webkitExitFullscreen();
     } else if (pseudoFS) {
       exitPseudoFS(false);
-    } else if (screenContainer.requestFullscreen) {
+    } else if (document.fullscreenEnabled && screenContainer.requestFullscreen) {
       await screenContainer.requestFullscreen();
-    } else if (screenContainer.webkitRequestFullscreen) {
+    } else if (document.webkitFullscreenEnabled && screenContainer.webkitRequestFullscreen) {
       screenContainer.webkitRequestFullscreen();
     } else {
       enterPseudoFS(); // iPhone Safari path
@@ -128,9 +130,11 @@ fsBack.addEventListener('click', toggleFullscreen);
 
 document.addEventListener('fullscreenchange', updateFullscreenState);
 document.addEventListener('webkitfullscreenchange', updateFullscreenState);
-document.addEventListener('fullscreenerror', () => {
-  if (!isPlayerFullscreen()) enterPseudoFS();
-});
+function fullscreenFailed(){
+  if(!isPlayerFullscreen())enterPseudoFS();
+}
+screenContainer.addEventListener('fullscreenerror',fullscreenFailed);
+screenContainer.addEventListener('webkitfullscreenerror',fullscreenFailed);
 
 // Escape closes the CSS fallback (native fullscreen handles Esc itself).
 document.addEventListener('keydown', (e) => {
@@ -277,6 +281,7 @@ loadClip(clips[0],get('clips').firstChild,false);
 const still=matchMedia('(max-width:740px), (prefers-reduced-motion:reduce), (pointer:coarse)');
 const visible=new IntersectionObserver(entries=>{
   for(const {target:v,isIntersecting} of entries){
+    if(isIntersecting)v.parentElement.classList.add('in-frame');
     if(isIntersecting&&!still.matches){
       if(!v.hasAttribute('src'))v.src=v.dataset.src;
       v.play().catch(()=>{});

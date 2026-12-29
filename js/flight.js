@@ -17,7 +17,9 @@ function clearFlight(){
 }
 if(document.documentElement.classList.contains('arriving')){
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(!document.documentElement.classList.contains('arriving'))return;
     clouds.classList.add('landing');
+    setTimeout(()=>{if(clouds.classList.contains('landing'))clearFlight()},950);
     document.documentElement.classList.remove('arriving');
   }));
 }
@@ -39,8 +41,10 @@ document.addEventListener('click',async e=>{
   label.textContent=link?.textContent||'Статьи';
   clouds.className='flight departing';
   const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-  const anim=clouds.getAnimations({subtree:true});
-  await Promise.race([Promise.allSettled(anim.map(a=>a.finished)),delay(590)]);
+  // Some WebKit versions omit child transitions from getAnimations({subtree:true}).
+  const edge=clouds.querySelector('i:last-of-type');
+  const sail=edge.getAnimations?.().find(animation=>animation.animationName==='sail');
+  await (sail?.finished?Promise.race([sail.finished.catch(()=>{}),delay(590)]):delay(500));
   try{sessionStorage.setItem(key,JSON.stringify({time:Date.now(),path:u.pathname}))}catch{}
   location.assign(u.href);
   setTimeout(clearFlight,2200);
@@ -123,7 +127,21 @@ if(pilot){
   },{passive:true});
   document.documentElement.addEventListener('pointerleave',reset);
   for(const m of [still,reduced])m.addEventListener('change',reset);
-  document.addEventListener('look-at-screen',()=>{aimUntil=performance.now()+760;wake()});
+  // Touch devices use the single poster, not the desktop sequence of Blender views.
+  let nod;
+  document.addEventListener('look-at-screen',()=>{
+    if(!active||reduced.matches)return;
+    if(still.matches){
+      nod?.cancel();
+      nod=head.animate([
+        {transform:'none'},
+        {transform:'translate(-6%,4%) rotate(-9deg)',offset:.32},
+        {transform:'translate(-5%,3%) rotate(-7deg)',offset:.6},
+        {transform:'none'}
+      ],{duration:880,easing:'ease-in-out'});
+    }else{aimUntil=performance.now()+760;wake()}
+  });
+  reduced.addEventListener('change',()=>nod?.cancel());
 }
 
 // Tilt only the artwork, never the hit target.

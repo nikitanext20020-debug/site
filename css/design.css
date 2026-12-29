@@ -95,3 +95,15 @@ h1,h2{font-family:Display,Georgia,serif;font-weight:600}
  .wall button{margin-bottom:25px}.legend{margin-top:11px}
  .wall-title h2,#maker h2{font-size:46px}
 }
+
+@media(max-width:740px){.atelier:before,.atelier:after{top:-108px}}
+
+@media(pointer:coarse) and (prefers-reduced-motion:no-preference){
+ .wall button.present .foil:after{animation:print-shine .95s var(--delay,0s) ease-out both}
+ .wall button.present .foil i{scale:.82}
+ @keyframes print-shine{
+   0%{opacity:0;transform:translateX(-90%)}
+   42%{opacity:.55}
+   100%{opacity:0;transform:translateX(90%)}
+ }
+}
