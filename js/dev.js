@@ -9,9 +9,8 @@ let blocked=false,starting=false;
 const segment=4.5;
 reel.muted=true;
 
-// Map a rectangular video plane to the four glass corners of the CRT.
+// The glass and the cabinet are projected once from their original resolution.
 function projection([[x0,y0],[x1,y1],[x2,y2],[x3,y3]]){
-  if(touchGlass.matches)return new DOMMatrix([(x1-x0)/800,(y1-y0)/800,(x3-x0)/564,(y3-y0)/564,x0,y0]);
   const a=x1-x2,b=x3-x2,c=y1-y2,d=y3-y2;
   const x=x0-x1+x2-x3,y=y0-y1+y2-y3;
   const g=(x*d-b*y)/(a*d-b*c), k=(a*y-x*c)/(a*d-b*c);
@@ -19,34 +18,26 @@ function projection([[x0,y0],[x1,y1],[x2,y2],[x3,y3]]){
     (x3-x0+x3*k)/564,(y3-y0+y3*k)/564,0,k/564,0,0,1,0,x0,y0,0,1]);
 }
 const stage=find('.on-air'), story=find('.broadcast'), receiver=find('.receiver');
-const shell=find('.case:not(.sidewall,.topwall)'), side=find('.sidewall'), topCase=find('.topwall'), lens=find('.lens');
+const face=find('.face'),side=find('.flank'),lid=find('.lid'),handle=find('.handle'),hand=find('.operator-hand');
 const compact=matchMedia('(max-width:740px)');
 const touchGlass=matchMedia('(max-width:740px), (pointer:coarse)');
 const limit=x=>Math.min(1,Math.max(0,x));
 const smooth=x=>x*x*(3-2*x);
 let geometry, lastY=scrollY, position=-1;
 function measure(){
-  const w=shell.offsetWidth,h=shell.offsetHeight, left=shell.offsetLeft,top=shell.offsetTop;
-  // Some mobile compositors flatten the video plane but still report the full
-  // projected bounds. Keep its transform affine and trim it to the CRT bezel.
-  lens.classList.toggle('flat-glass',touchGlass.matches);
-  const corners=touchGlass.matches
-    ? [[159,124],[519,207],[511,502],[151,419]]
-    : [[159,144],[519,207],[497,497],[164,394]];
-  const source=corners.map(([x,y])=>[x*w/815+left,y*h/601+top]);
-  const start=projection(source);
-  const local=new DOMMatrix().translate(left,top);
-  tube.style.transform=start.toString();
+  const w=receiver.clientWidth,h=receiver.clientHeight;
   const width=stage.clientWidth,height=stage.clientHeight;
   const desktop=!compact.matches;
-  const size=desktop?Math.min(innerWidth*.77,height*.776,1110):Math.min(innerWidth*.889,height*.55);
+  const size=desktop?Math.min(innerWidth*.77,height*.776,1110):Math.min(innerWidth*.821,height*.54);
   const cx=width/2-receiver.offsetLeft;
-  // Keep the bottom of the enlarged case clear of the mobile channel selector.
-  const cy=desktop?height*.469-receiver.offsetTop:receiver.offsetHeight+26-size*.57;
-  const dest=[[-.5,-.35],[.5,-.35],[.5,.35],[-.5,.35]].map(([x,y])=>[cx+x*size,cy+y*size]);
-  const edge=local.inverse().multiply(start);
-  geometry={source,dest,inverse:start.inverse(),edge,back:edge.inverse(),
-    length:story.offsetHeight-height};
+  const cy=desktop?height*.467-receiver.offsetTop:receiver.offsetHeight+17-size*.532;
+  // On touch devices an affine screen avoids WebKit flattening the video.
+  const source=(touchGlass.matches
+    ? [[.072,.188],[.731,.298],[.717,.899],[.058,.789]]
+    : [[.066,.167],[.726,.303],[.706,.891],[.085,.71]])
+    .map(([x,y])=>[x*w,y*h]);
+  const dest=[[-.5,-.3525],[.5,-.3525],[.5,.3525],[-.5,.3525]].map(([x,y])=>[cx+x*size,cy+y*size]);
+  geometry={source,dest,w,h,length:story.offsetHeight-height};
   position=-1;
   update(false);
 }
@@ -54,14 +45,23 @@ function focus(progress){
   const t=reduced.matches?0:smooth(limit(progress/.79));
   if(t===position)return;
   position=t;
-  const {source,dest,inverse,edge,back}=geometry;
-  // The right side narrows separately as the front face turns to the camera.
+  const {source,dest,w,h}=geometry;
   const quad=source.map((corner,i)=>corner.map((x,j)=>x+(dest[i][j]-x)*t));
-  const transform=projection(quad).multiply(inverse);
-  lens.style.transform=t===0?'none':transform.toString();
-  side.style.transform=t===0?'none':edge.translate(919,0).scale(1-t*.982,1).translate(-919,0).multiply(back).toString();
-  const lid=new DOMMatrix([1,0,1.84*t,1-.36*t,0,0]);
-  topCase.style.transform=t===0?'none':edge.translate(0,-89).multiply(lid).translate(0,89).multiply(back).toString();
+  const glass=projection(quad);
+  tube.style.transform=glass.scale(.5).toString();
+  const front=glass.translate(-74,-64);
+  face.style.transform=front.toString();
+  function point(x,y){
+    const p=front.transformPoint({x,y});
+    return [p.x/p.w,p.y/p.w];
+  }
+  const left=point(17,12),right=point(930,12),bottom=point(930,724);
+  const depth=w*(1-t)*.215,up=h*(.042+.084*(1-t));
+  const rearL=[left[0]+depth,left[1]-up*(touchGlass.matches?1:.79)],rearR=[right[0]+depth,right[1]-up];
+  lid.style.transform=projection([rearL,rearR,right,left]).toString();
+  side.hidden=t>.98;
+  if(!side.hidden)side.style.transform=projection([right,rearR,[bottom[0]+depth,bottom[1]-up-(touchGlass.matches?0:h*.064*(1-t))],bottom]).toString();
+  handle.style.transform=new DOMMatrix().translate(depth*.6,-up*.46).multiply(front).translate(272,-74).toString();
   stage.style.setProperty('--focus',t);
   stage.style.setProperty('--fade',1-smooth(limit(t*2.85)));
   stage.style.setProperty('--show',smooth(limit((t-.35)/.48)));
@@ -73,6 +73,22 @@ function focus(progress){
   }
 }
 
+// Keep the finger on the physical key, even while the cabinet is turning.
+let gesture, lastChannel=0;
+function pressKey(backwards){
+  if(reduced.matches || !visible || document.hidden)return;
+  gesture?.cancel();
+  const x=backwards?-126:0;
+  gesture=hand.animate([
+    {opacity:0,transform:'translate(215px,265px) rotate(12deg)'},
+    {opacity:1,transform:'translate('+(x+42)+'px,24px) rotate(-17deg)',offset:.28},
+    {opacity:1,transform:'translate('+x+'px,0) rotate(-17deg) scale(.98)',offset:.44},
+    {opacity:1,transform:'translate('+x+'px,0) rotate(-17deg) scale(.98)',offset:.57},
+    {opacity:1,transform:'translate('+(x+36)+'px,20px) rotate(-14deg)',offset:.72},
+    {opacity:0,transform:'translate(212px,285px) rotate(10deg)'}
+  ],{duration:970,easing:'ease-in-out'});
+}
+
 function status(){
   const time=reel.currentTime;
   const n=Math.min(3,Math.floor(time/segment));
@@ -82,6 +98,7 @@ function status(){
     }
     if(current!==-1)document.dispatchEvent(new Event('look-at-screen'));
     current=n;
+    if(!scrubbing)lastChannel=n;
     buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
     const {title,video}=projects[n].dataset;
     find('#channel-no').textContent='CH 0'+(n+1);
@@ -111,6 +128,7 @@ function playback(){
 function channel(n){
   clearTimeout(timer);scrubbing=false;
   blocked=false;
+  if((n+4)%4!==current)pressKey(n<current);
   wanted=((n+4)%4)*segment;
   seekLatest();playback();
 }
@@ -154,6 +172,8 @@ function update(user=true){
   if(!scrubbing){scrubbing=true;playback()}
   mode.textContent=reverse?'◀◀':'▶▶';
   wanted=rate*17.90;
+  const slot=Math.floor(wanted/segment);
+  if(slot!==lastChannel){pressKey(reverse);lastChannel=slot}
   seekLatest();clearTimeout(timer);
   timer=setTimeout(()=>{scrubbing=false;playback()},240);
 }
@@ -220,7 +240,7 @@ window.nikCatalog.then(({services})=>{
       li.append(text,remove);return li;
     }));
     if(!lines.length){
-      const empty=document.createElement('li');empty.textContent='Выбери услуги или опиши свою задачу в Telegram.';brief.append(empty);
+      const empty=document.createElement('li');empty.textContent='Выберите услуги или опишите задачу в Telegram.';brief.append(empty);
     }
     const label=lines.map(s=>s.title).join(', ');
     find('.receipt-head span').textContent='× '+pad(lines.length);

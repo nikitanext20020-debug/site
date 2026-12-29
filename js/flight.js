@@ -33,7 +33,7 @@ document.addEventListener('click',async e=>{
   const u=new URL(a.href);
   if(u.origin!==location.origin||u.pathname===location.pathname||a.getAttribute('href').startsWith('#'))return;
   const link=[...document.querySelectorAll('#nav a')].find(l=>new URL(l.href).pathname===u.pathname);
-  const story=a.matches('a.spread,a.note-link');
+  const story=a.matches('a.spread,a.note-link,.reader-tools a,.prose a')&&/^\/(articles\/|articles\.html)/.test(u.pathname);
   if(!link&&!story)return;
   e.preventDefault();
   if(leaving)return;
@@ -51,22 +51,36 @@ document.addEventListener('click',async e=>{
 });
 
 
+// Pass between two banks of clouds without capturing scroll or pointer events.
 const bank=document.querySelector('.bank');
 if(bank){
-  // The distant wisps drift slowly; the foreground splits around the lens.
+  const courier=document.createElement('div');
+  courier.className='courier';
+  courier.innerHTML='<svg class="route-line" viewBox="0 0 1000 220" preserveAspectRatio="none"><path pathLength="1" d="M-50 150 Q225 -15 500 110 T1050 70"/></svg><div class="paper-jet"><svg viewBox="0 0 148 96" fill="none"><path d="M4 20 144 7 62 89 47 49Z" fill="#7293ba"/><path d="M4 20 144 7 47 49Z" fill="#fffdf3"/><path d="M47 49 144 7 60 59 62 89Z" fill="#b0cfe6"/><path d="M60 59 144 7 109 88Z" fill="#ffb784"/><path d="M60 59 144 7 117 62 109 88Z" fill="#ffdfbc"/><path d="M60 59 144 7" stroke="white" stroke-width="2"/><path d="M62 89 75 68 60 59Z" fill="#506582"/><path d="M92 44 112 31" stroke="#f46434" stroke-width="4" stroke-linecap="round"/></svg></div>';
   for(const [name,frames] of [['horizon',[2,4,0]],['middle',[3,1]],['near',[5,2]]]){
+    if(name==='near')bank.append(courier);
     const layer=document.createElement('div');
     layer.className=name;
     for(const frame of frames)layer.append(sprite(frame));
     bank.append(layer);
   }
+  const route=bank.querySelector('.route-line path'),jet=bank.querySelector('.paper-jet');
+  const length=route.getTotalLength();
   let pending=false;
   function paint(){
     pending=false;
     const rect=bank.getBoundingClientRect();
+    if(rect.top>innerHeight+96 || rect.bottom < -96)return;
     const depth=Math.max(0,Math.min(1,(innerHeight-rect.top)/(innerHeight+rect.height)));
     const t=Math.max(0,Math.min(1,(depth-.08)/.82));
-    bank.style.setProperty('--pass',reduced.matches?0:t*t*(3-2*t));
+    const pass=reduced.matches?0:t*t*(3-2*t);
+    bank.style.setProperty('--pass',pass);
+    const p=reduced.matches ? .52 : .05+.90*pass;
+    const at=route.getPointAtLength(p*length);
+    const ahead=route.getPointAtLength((p+.005)*length);
+    const slope=Math.atan2((ahead.y-at.y)*rect.height/220,(ahead.x-at.x)*rect.width/1000);
+    jet.style.transform='translate3d('+at.x*rect.width/1000+'px,'+at.y*rect.height/220+'px,0) translate(-37%,-46%) rotate('+(slope+.34)+'rad) scale('+(.68+.48*Math.sin(p*Math.PI))+')';
+    route.style.strokeDashoffset=1-p;
   }
   function queue(){
     if(!pending){pending=true;requestAnimationFrame(paint)}

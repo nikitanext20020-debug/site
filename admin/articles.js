@@ -1,5 +1,5 @@
 import {node,cover,topics,covers,page,minutes,getCatalog,secureURL} from '../js/paper.js?v=2';
-import {printIssue} from './print.js?v=2';
+import {printIssue} from './print.js?v=3';
 
 const $=s=>document.querySelector(s);
 const form=$('#form'), f=form.elements, small=matchMedia('(max-width:890px)');

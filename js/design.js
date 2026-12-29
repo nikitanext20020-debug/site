@@ -145,7 +145,7 @@ let theme=0,tone=0;
 function compose(){
   const text=headline.value.trim().slice(0,28);
   const label=mockup.querySelector('strong');
-  label.textContent=text||'Твой заголовок';
+  label.textContent=text||'Заголовок обложки';
   label.style.color=tones[tone][0];
   const longest=Math.max(...label.textContent.split(/\s/).map(s=>s.length));
   label.style.fontSize=Math.min(9,81/Math.max(1,longest))+'cqw';

@@ -29,8 +29,9 @@ function printPost(doc,a,next){
     const more=node('div','next-note');
     more.append(node('span','','Читать дальше'),row(next));reader.append(more);
   }
+  const clouds=node('div','bank');clouds.setAttribute('aria-hidden','true');
   doc.body.dataset.page='post';
-  doc.querySelector('main').replaceChildren(reader);
+  doc.querySelector('main').replaceChildren(reader,clouds);
   doc.title=title;
   doc.querySelector('link[rel=canonical]').href=url;
   doc.querySelector('meta[name=description]').content=a.summary;

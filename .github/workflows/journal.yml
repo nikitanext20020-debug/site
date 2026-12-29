@@ -1,0 +1,59 @@
+name: Daily journal
+on:
+  schedule:
+    # 09:17 Moscow; the second run catches a missed release.
+    - cron: '17 6,12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: daily-journal
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm ci --prefix .github/journal --ignore-scripts --no-audit --no-fund
+      - name: Print one article and check the static issue
+        id: issue
+        run: node .github/journal/publish.cjs
+      - name: Commit only the journal
+        run: |
+          git add -- .github/journal/queue.json articles.html data/articles.json sitemap.xml articles/*.html
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Journal: ${{ steps.issue.outputs.slug }}"
+          git push origin HEAD:main
+      - name: Request Pages build and verify live article
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLUG: ${{ steps.issue.outputs.slug }}
+        run: |
+          live() {
+            for file in "articles/$SLUG.html" articles.html data/articles.json sitemap.xml; do
+              curl --max-time 12 -fsS "https://nikitos404.ru/$file?issue=$GITHUB_RUN_ID-$1" -o "$RUNNER_TEMP/issue" || return 1
+              cmp -s "$file" "$RUNNER_TEMP/issue" || return 1
+            done
+          }
+          if ! live 0; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+            for n in {1..20}; do
+              sleep 12
+              if live "$n"; then break; fi
+              if [ "$n" = 20 ]; then echo "::error::Check Pages deployment"; exit 1; fi
+            done
+          fi
+          echo "[Открыть статью](https://nikitos404.ru/articles/$SLUG.html)" >> "$GITHUB_STEP_SUMMARY"

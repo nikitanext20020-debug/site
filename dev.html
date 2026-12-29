@@ -67,10 +67,10 @@
       }
     } catch {}
   </script>
-  <link rel="stylesheet" href="css/flight.css?v=touch1">
-  <script type="module" src="js/flight.js?v=touch1"></script>
-  <link rel="stylesheet" href="css/dev.css?v=touch1">
-  <script type="module" src="js/dev.js?v=touch1"></script>
+  <link rel="stylesheet" href="css/flight.css?v=courier1">
+  <script type="module" src="js/flight.js?v=courier1"></script>
+  <link rel="stylesheet" href="css/dev.css?v=studio3">
+  <script type="module" src="js/dev.js?v=studio3"></script>
 </head>
 <body data-page="dev">
 <div class="flight" aria-hidden="true"><i></i><i></i><i></i><span>Разработка</span></div>
@@ -81,27 +81,31 @@
  <div class="on-air">
   <div class="intro-text">
    <h1>Разработка<br><span>и нейросети</span></h1>
-   <p>Разрабатываю ботов для Telegram и MAX, сайты и приложения для Windows. Связываю сервисы по API и внедряю ИИ.</p>
+   <p>Создаю сайты и приложения для Windows, разрабатываю ботов для Telegram и MAX. Подключаю ИИ к документам компании и связываю сервисы по API.</p>
   </div>
   <div class="receiver" aria-label="Телевизор с беззвучной нарезкой проектов">
    <div class="cabinet"><div class="lens">
-    <img class="case topwall" src="images/flight/monitor.webp" width="815" height="601" alt="">
-    <img class="case sidewall" src="images/flight/monitor.webp" width="815" height="601" alt="">
-    <img class="case" src="images/flight/monitor.webp" width="815" height="601" alt="">
+    <div class="depth lid" aria-hidden="true"></div>
+    <div class="depth flank" aria-hidden="true"></div>
+    <div class="handle" aria-hidden="true"></div>
+    <div class="face">
+     <img class="panel" src="images/flight/panel.webp" width="2275" height="1776" alt="" fetchpriority="high">
+     <button id="power" class="key" aria-label="Пауза"></button>
+     <button id="back" class="key" aria-label="Предыдущий канал"></button>
+     <button id="stop" class="key" aria-label="Пауза"></button>
+     <button id="forward" class="key" aria-label="Следующий канал"></button>
+     <button id="dial" class="key" aria-label="Переключить канал"></button>
+     <img class="operator-hand" src="images/flight/hand.webp" alt="" width="1692" height="1296" draggable="false">
+    </div>
     <div class="tube">
      <div class="osd"><b id="channel-no">CH 01</b><span id="channel-name">TG Publisher</span><strong>● ЭФИР</strong></div>
      <video id="reel" muted loop playsinline preload="auto" disablepictureinpicture poster="videos/projects/tg-art.webp">
-      <source media="(max-width:740px), (max-height:560px) and (pointer:coarse)" src="videos/projects/channels-sm.mp4" type="video/mp4">
-      <source src="videos/projects/channels.mp4" type="video/mp4">
+      <source media="(max-width:740px), (max-height:560px) and (pointer:coarse)" src="videos/projects/channels-touch.mp4" type="video/mp4">
+      <source src="videos/projects/channels-hd.mp4" type="video/mp4">
      </video>
      <div class="readout"><span id="mode">▶</span><div class="tape"><i></i></div><span id="counter">00:00</span></div>
      <button id="watch" aria-label="Смотреть TG Publisher целиком"></button>
     </div>
-    <button id="power" class="key" aria-label="Пауза"></button>
-    <button id="back" class="key" aria-label="Предыдущий канал"></button>
-    <button id="stop" class="key" aria-label="Пауза"></button>
-    <button id="forward" class="key" aria-label="Следующий канал"></button>
-    <button id="dial" class="key" aria-label="Переключить канал"></button>
    </div></div>
   </div>
   <div class="program">
@@ -109,7 +113,7 @@
    <div class="channels" role="group" aria-label="Каналы">
     <button aria-pressed="true"><small>01</small>TG Publisher</button>
     <button aria-pressed="false"><small>02</small>CROSSPOST MAX</button>
-    <button aria-pressed="false"><small>03</small>Лето</button>
+    <button aria-pressed="false"><small>03</small>VPN-клиент на Rust</button>
     <button aria-pressed="false"><small>04</small>Кадр</button>
    </div>
    <div class="air-actions"><a href="#films">Все проекты ↓</a>
@@ -122,22 +126,23 @@
    <button id="air-next" aria-label="Следующий проект">→</button>
    <a href="#films">Все проекты ↓</a>
   </div>
-  <span class="fast"><i></i>Листай, чтобы перемотать ↓</span>
+  <span class="fast"><i></i>Прокрутите, чтобы сменить проект ↓</span>
  </div>
 </section>
 
-<section class="block" id="films"><h2>Проекты целиком</h2><div class="promos">
+<div aria-hidden="true" class="bank"></div>
+<section class="block" id="films"><h2>Обзоры проектов</h2><p class="studio-note">В каждом ролике показан один сценарий целиком: от выбора источника до публикации поста, от снимка экрана до готового файла.</p><div class="promos">
   <button class="promo" data-title="TG Publisher" data-video="videos/projects/tg.mp4">
     <img width="800" height="450" src="videos/projects/tg-art.webp" alt="" loading="lazy">
-    <span><b>TG Publisher</b>Публикации в Telegram</span><i aria-hidden="true">▶</i>
+    <span><b>TG Publisher</b>Подготовка постов и публикация по расписанию</span><i aria-hidden="true">▶</i>
   </button>
   <button class="promo" data-title="CROSSPOST MAX" data-video="videos/projects/max.mp4">
     <img width="800" height="450" src="videos/projects/max-art.webp" alt="" loading="lazy">
-    <span><b>CROSSPOST MAX</b>Отбор постов для MAX</span><i aria-hidden="true">▶</i>
+    <span><b>CROSSPOST MAX</b>Перенос публикаций из Telegram в MAX</span><i aria-hidden="true">▶</i>
   </button>
-  <button class="promo" data-title="Лето" data-video="videos/projects/leto.mp4">
+  <button class="promo" data-title="VPN-клиент на Rust" data-video="videos/projects/leto.mp4">
     <img width="800" height="450" src="videos/projects/leto-art.webp" alt="" loading="lazy">
-    <span><b>Лето</b>VPN-клиент для Windows</span><i aria-hidden="true">▶</i>
+    <span><b>VPN-клиент на Rust</b>«Лето» для Windows</span><i aria-hidden="true">▶</i>
   </button>
   <button class="promo" data-title="Кадр" data-video="videos/projects/kadr.mp4">
     <img width="800" height="450" src="videos/projects/kadr-art.webp" alt="" loading="lazy">
@@ -149,7 +154,7 @@
 <section id="services" class="block quote">
  <div class="quote-title">
   <h2>Сколько стоит <span>проект?</span></h2>
-  <p>Выбери, что нужно сделать. Я уточню детали и назову цену до начала работы.</p>
+  <p>Отметьте нужные услуги. Я уточню, какие системы уже работают, и согласую с вами объём, стоимость и сроки до начала разработки.</p>
  </div>
  <div id="pricing">
   <div class="patchboard">
@@ -178,7 +183,7 @@
 
 </main>
 <footer id="contact"><div class="wrap">
- <div class="section-title"><div><h2>Обсудим задачу?</h2><p>Расскажите, что хотите получить. Можно своими словами.</p></div><a class="btn primary" data-tg href="https://t.me/pythonvoin">Написать в Telegram <span aria-hidden="true">↗</span></a></div>
+ <div class="section-title"><div><h2>Обсудим задачу?</h2><p>Расскажите, что сейчас приходится делать вручную и какими сервисами вы пользуетесь. Предложу, с чего начать.</p></div><a class="btn primary" data-tg href="https://t.me/pythonvoin">Написать в Telegram <span aria-hidden="true">↗</span></a></div>
  <div class="bottom"><a class="brand" href="./" aria-label="Nik — главная"><svg viewBox="0 0 82 36" width="70" height="31" aria-hidden="true"><path fill="currentColor" d="M1 32 9 4h7l12 16L33 4h8l-8 28h-7L14 16 9 32zM37 32l5.7-20h8L45 32zM49 32l8-28h8l-4.3 15L71 12h10L67 22l8 10H65l-6-7.9-2.2 7.9z"/><circle cx="49" cy="5.6" r="4.3" fill="var(--accent)"/></svg></a><a data-email href="mailto:typonik@vk.com">typonik@vk.com</a><a data-social="vk" href="https://vk.com/typonik">VK</a><a data-social="kwork" href="https://kwork.ru/user/nikitanext2002">Kwork</a><a data-social="youtube" href="https://youtube.com/@yotubeThebadBoy">YouTube</a></div>
 </div></footer>
 <dialog aria-labelledby="modal-heading"><div class="dialog-bar"><h2 id="modal-heading"></h2><button class="close" aria-label="Закрыть">×</button></div><div id="content"></div></dialog>

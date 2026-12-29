@@ -132,3 +132,29 @@ header{position:relative;z-index:5;border:0}
  .bar nav{order:3;display:flex;position:static;width:100%;flex-wrap:wrap;background:none;padding:0;gap:8px 14px}
  .bar nav a,.bar nav a[aria-current]{padding:6px 0;font-size:14px}
 }
+
+/* A paper courier travels inside the scene, never across text or controls. */
+.courier{z-index:1;overflow:hidden}
+.bank .near{z-index:2}
+.route-line{position:absolute;inset:0;width:100%;height:100%;mask-image:linear-gradient(90deg,transparent,#000 17% 83%,transparent)}
+.route-line path{fill:none;stroke:#fff8da;stroke-width:2;stroke-dasharray:1 1;opacity:.68}
+.paper-jet{position:absolute;left:0;top:0;width:clamp(72px,8.5vw,154px);filter:drop-shadow(0 9px 5px #23133850)}
+.paper-jet svg{display:block;width:100%}
+body:not([data-page="index"]) .bank{height:clamp(155px,17vw,275px);overflow:clip;mask-image:linear-gradient(transparent,black 19% 78%,transparent)}
+body:not([data-page="index"]) .bank .pix{margin-top:3%}
+body[data-page="dev"] .bank{background:radial-gradient(ellipse,#25687580,transparent 71%)}
+body[data-page="dev"] .bank .pix{filter:hue-rotate(-116deg) saturate(.72)}
+body[data-page="design"] .bank{background:radial-gradient(ellipse,#f6ba8788,transparent 70%)}
+body[data-page="design"] .bank .pix{filter:sepia(.65) saturate(1.6);opacity:.68}
+body[data-page="design"] .route-line path{stroke:#ad4229}
+body[data-page="montage"] .bank .pix{filter:hue-rotate(26deg)}
+body[data-page="post"] .bank{height:clamp(140px,14vw,200px)}
+.studio-note{font-size:clamp(16px,1.42vw,21px);line-height:1.55;max-width:62ch;margin:18px 0 26px;color:var(--muted)}
+.proof .studio-note{color:#dacbce}
+.issue .studio-note{margin-top:-12px;margin-bottom:32px}
+#about .bio+p{max-width:52ch;margin-bottom:20px}
+@media(max-width:740px){
+ .bank .courier{overflow:visible}
+ .issue .studio-note{margin-top:0;margin-bottom:19px}
+ #about .bio+p{font-size:16px}
+}
