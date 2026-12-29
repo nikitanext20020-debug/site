@@ -60,7 +60,7 @@ export default async function handler(req, res) {
       const response = await fetch('https://dreamprompting.com/api/v1/chat/completions', {
         method: 'POST', redirect: 'error', signal: AbortSignal.timeout(primary ? 16500 : 10500),
         headers: {'Content-Type':'application/json', 'User-Agent':'NikStudio/1.0', Authorization:'Bearer ' + key},
-        body: JSON.stringify({model:route, allow_fallback:primary, max_tokens:800,
+        body: JSON.stringify({model:route, ...(primary ? {allow_fallback:true, max_tokens:800} : {}),
           messages:[{role:'system',content:system}, ...messages]})
       });
       trace(primary, String(response.status));
@@ -79,6 +79,11 @@ export default async function handler(req, res) {
         return fail(429,'Temporarily rate limited');
       }
       if (!response.ok) {
+        const detail = await response.json().catch(()=>null);
+        const reason = String(detail?.error?.message || detail?.message || detail?.error || '');
+        const category = ['allow_fallback','max_tokens','system','auto','model','token','quota','credit','key','messages','provider']
+          .find(field => reason.toLowerCase().includes(field));
+        if (category) trace(primary, response.status + '-' + category);
         if (primary && (response.status === 408 || response.status >= 500)) continue;
         return fail(502,'Provider unavailable');
       }
