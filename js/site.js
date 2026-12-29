@@ -146,3 +146,17 @@ if(['nikitos404.ru','www.nikitos404.ru'].includes(location.hostname)){
   const script=document.createElement('script');
   script.async=true;script.src='https://mc.yandex.ru/metrika/tag.js?id='+id;document.head.append(script);
 }
+
+// Load the email option near Contacts. Telegram stays usable even if the API is off.
+const contact = document.querySelector('#contact .section-title [data-tg]');
+if (contact) {
+  const loadBrief = () => import('./brief.js?v=1').then(m=>m.setupBrief(contact, show)).catch(()=>{});
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries=>{
+      if (!entries.some(entry=>entry.isIntersecting)) return;
+      observer.disconnect();
+      loadBrief();
+    }, {rootMargin:'650px'});
+    observer.observe(contact);
+  } else loadBrief();
+}
