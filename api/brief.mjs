@@ -59,8 +59,11 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control','no-store');
   res.setHeader('Vary','Origin');
   const origin = req.headers.origin;
-  if (!origins.has(origin)) return fail(403);
-  res.setHeader('Access-Control-Allow-Origin',origin);
+  // Browsers omit Origin on same-origin GETs. Only allow the public status check.
+  const localStatus = req.method === 'GET' && origin === undefined &&
+    req.headers['sec-fetch-site'] === 'same-origin' && req.headers.host === 'site-black-five-18.vercel.app';
+  if (!localStatus && !origins.has(origin)) return fail(403);
+  if (!localStatus) res.setHeader('Access-Control-Allow-Origin',origin);
   res.setHeader('Access-Control-Allow-Methods','GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers','Content-Type');
   if (req.method === 'OPTIONS') return res.status(204).end();

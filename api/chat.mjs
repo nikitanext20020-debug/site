@@ -47,23 +47,34 @@ export default async function handler(req, res) {
   const key = process.env.DREAMPROMPTING_API_KEY?.trim();
   if (!key) return fail(503,'Chat unavailable');
   const messages = input.map(({role,content}) => ({role,content:content.trim()}));
-  // One bounded retry through DreamPrompting; the browser times out after 30 seconds.
+  // DreamPrompting tries Gemma first. Leave time for one recovery attempt before the UI's 30s deadline.
+  const attempts = [];
+  const trace = (primary, state) => {
+    // Only fixed classifications and HTTP codes; never log content or credentials.
+    attempts[primary ? 0 : 1] = state;
+    res.setHeader('X-Nik-Chat-Upstream', attempts.join(','));
+  };
   for (const route of [model, 'auto']) {
     const primary = route === model;
     try {
       const response = await fetch('https://dreamprompting.com/api/v1/chat/completions', {
-        method: 'POST', redirect: 'error', signal: AbortSignal.timeout(primary ? 12000 : 13000),
-        headers: {'Content-Type':'application/json', Authorization:'Bearer ' + key},
-        body: JSON.stringify({model:route, max_tokens:800,
+        method: 'POST', redirect: 'error', signal: AbortSignal.timeout(primary ? 16500 : 10500),
+        headers: {'Content-Type':'application/json', 'User-Agent':'NikStudio/1.0', Authorization:'Bearer ' + key},
+        body: JSON.stringify({model:route, allow_fallback:primary, max_tokens:800,
           messages:[{role:'system',content:system}, ...messages]})
       });
+      trace(primary, String(response.status));
       if (response.status === 429) {
         const retryAfter = response.headers.get('Retry-After');
-        // Respect shared limits; changing models cannot restore exhausted account quotas.
-        if (primary && !retryAfter && response.headers.get('X-RateLimit-Remaining') !== '0') {
+        const exhausted = response.headers.get('X-RateLimit-Remaining') === '0';
+        const detail = await response.json().catch(()=>null);
+        const shared = exhausted || /quota|daily|per minute|requests?\/min|token budget/i.test(detail?.error?.message || '');
+        // Don't retry an account-wide limit or an explicit cooldown.
+        if (primary && !retryAfter && !shared) {
           await new Promise(resolve=>setTimeout(resolve, 750));
           continue;
         }
+        if (shared) trace(primary, 'quota');
         res.setHeader('Retry-After',retryAfter || '60');
         return fail(429,'Temporarily rate limited');
       }
@@ -71,13 +82,17 @@ export default async function handler(req, res) {
         if (primary && (response.status === 408 || response.status >= 500)) continue;
         return fail(502,'Provider unavailable');
       }
-      const text = (await response.json()).choices?.[0]?.message?.content;
+      const data = await response.json();
+      const text = data.choices?.[0]?.message?.content;
       if (typeof text === 'string' && text.trim()) {
-        res.setHeader('X-Nik-Chat-Route',primary ? 'gemma' : 'auto');
+        const actual = data.model;
+        const gemma = typeof actual === 'string' && /(?:^|\/)gemma-4-31b-it(?::free)?$/.test(actual);
+        res.setHeader('X-Nik-Chat-Route',!primary ? 'auto' : gemma ? 'gemma' : actual ? 'auto' : 'gateway');
         return res.status(200).json({reply:text.trim()});
       }
-    } catch {
-      // Never send provider errors or client messages back as diagnostics.
+      trace(primary, 'empty');
+    } catch (error) {
+      trace(primary, error?.name === 'TimeoutError' ? 'timeout' : error instanceof SyntaxError ? 'invalid' : 'network');
     }
   }
   return fail(502,'Chat unavailable');
