@@ -1,5 +1,5 @@
 /* ===============================================================
-   NEURO.CORE — refined dark dashboard
+   Нейрокомментинг — refined dark dashboard
    =============================================================== */
 
 * { box-sizing: border-box; }
@@ -102,7 +102,6 @@ svg { display: block; }
   box-shadow: 0 0 20px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,0.35);
 }
 .brand-name { color: var(--text); }
-.brand-dot { color: var(--accent); }
 
 .tabs {
   display: flex;
@@ -754,7 +753,7 @@ input:disabled + .slider { opacity: 0.5; cursor: not-allowed; }
 .hidden { display: none !important; }
 
 /* ============== RESPONSIVE ============== */
-@media (max-width: 860px) {
+@media (max-width: 1280px) {
   .topbar {
     flex-wrap: wrap;
     gap: 12px;
@@ -775,6 +774,8 @@ input:disabled + .slider { opacity: 0.5; cursor: not-allowed; }
   .tabs::-webkit-scrollbar { display: none; }
   .tab { flex: 0 0 auto; }
 
+}
+@media (max-width: 860px) {
   main { padding: 20px 16px 80px; }
   .page-header { margin-bottom: 18px; }
   .page-header h2 { font-size: 20px; }
@@ -795,6 +796,9 @@ input:disabled + .slider { opacity: 0.5; cursor: not-allowed; }
 }
 
 @media (max-width: 420px) {
+  .brand { gap: 6px; font-size: 14px; }
+  .status-cluster { gap: 4px; }
+  .status-pill { padding: 7px 5px; }
   .metrics-row { grid-template-columns: 1fr 1fr; }
   .page-actions .btn { padding: 8px 12px; }
   .log-line { grid-template-columns: 58px 1fr; }

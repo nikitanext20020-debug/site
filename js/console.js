@@ -256,20 +256,106 @@ addEventListener('pageshow',syncDesk);
 syncDesk();
 
 const track=el('.work-grid');
+const board=el('#works .board');
+const statusText=el('#works .works-count');
 const [prevWork,nextWork]=document.querySelectorAll('.railcontrols button');
+const plural=new Intl.PluralRules('ru');
+const endings={one:'проект',few:'проекта',many:'проектов',other:'проекта'};
+const projects=[...track.children].map(card=>({
+  card, monitor:card.querySelector('.tv'), tags:[...card.querySelectorAll('.tags li')]
+}));
+const matchesTag=({tags},value)=>!value || tags.some(tag=>tag.textContent===value);
+const visibleCards=()=>projects.filter(({card})=>!card.hidden);
+let railFrame=0;
+
 function updateRail(){
-  prevWork.disabled=track.scrollLeft<2;
-  nextWork.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-2;
+  railFrame=0;
+  const left=track.scrollLeft;
+  const width=track.clientWidth;
+  prevWork.disabled=left<=1;
+  nextWork.disabled=left+width>=track.scrollWidth-1;
+  const bounds=visibleCards().map(({card,monitor})=>({
+    monitor, x:card.offsetLeft-left, w:card.offsetWidth
+  }));
+  for (const {monitor,x,w} of bounds) {
+    if(!w) continue;
+    const bend=clamp((x+w-width)/w)-clamp(-x/w);
+    monitor.style.setProperty('--bend',bend.toFixed(3));
+    monitor.style.setProperty('--hinge',bend<0?'100%':'0%');
+  }
+}
+function queueRail(){
+  if(!railFrame) railFrame=requestAnimationFrame(updateRail);
 }
 function roll(direction){
-  const step=track.children[1].offsetLeft-track.children[0].offsetLeft;
-  track.scrollBy({left:step*direction,behavior:reduced.matches?'auto':'smooth'});
+  const cards=visibleCards();
+  if(cards.length<2) return;
+  const origin=cards[0].card.offsetLeft;
+  const stops=cards.map(({card})=>card.offsetLeft-origin);
+  const target=(direction>0?stops:stops.reverse()).find(x=>(x-track.scrollLeft)*direction>2);
+  if(target!==undefined)track.scrollTo({left:target,behavior:reduced.matches?'auto':'smooth'});
 }
 prevWork.onclick=()=>roll(-1);
 nextWork.onclick=()=>roll(1);
-track.addEventListener('scroll',updateRail,{passive:true});
-new ResizeObserver(updateRail).observe(track);
-updateRail();
+track.addEventListener('scroll',queueRail,{passive:true});
+new ResizeObserver(queueRail).observe(track);
+
+function selectProjects(value,animate){
+  let count=0;
+  for(const item of projects){
+    item.card.hidden=!matchesTag(item,value);
+    for(const tag of item.tags)tag.classList.toggle('on',tag.textContent===value);
+    if(item.card.hidden) continue;
+    if(animate && !reduced.matches){
+      item.monitor.getAnimations().forEach(a=>a.cancel());
+      item.monitor.animate([{transform:'perspective(1100px) rotateY(-58deg)',opacity:0},{}],
+        {duration:420,delay:count*48,fill:'backwards',easing:'cubic-bezier(.2,.75,.25,1)'});
+    }
+    count++;
+  }
+  statusText.textContent=value
+    ? value+': '+count+' '+endings[plural.select(count)]+' из '+projects.length
+    : 'Выберите клавишу, чтобы увидеть проекты с этим тегом.';
+  track.scrollLeft=0;
+  queueRail();
+}
+for(const radio of board.querySelectorAll('input')){
+  radio.nextElementSibling.querySelector('small').textContent=projects.filter(p=>matchesTag(p,radio.value)).length;
+}
+board.addEventListener('change',e=>selectProjects(e.target.value,true));
+board.parentElement.hidden=false;
+el('.railcontrols').hidden=false;
+selectProjects(board.querySelector(':checked').value,false);
+
+function tilt(surface, container, xName, yName, scale){
+  container.addEventListener('pointermove',event=>{
+    if(reduced.matches || event.pointerType!=='mouse')return;
+    const r=container.getBoundingClientRect();
+    const x=clamp((event.clientX-r.left)/r.width);
+    const y=clamp((event.clientY-r.top)/r.height);
+    surface.style.setProperty(xName,(.5-y)*scale+'deg');
+    surface.style.setProperty(yName,(x-.5)*scale+'deg');
+    if(surface!==board){
+      surface.style.setProperty('--gx',x*100+'%');
+      surface.style.setProperty('--gy',y*100+'%');
+    }
+  },{passive:true});
+  container.addEventListener('pointerleave',()=>{
+    surface.style.removeProperty(xName);
+    surface.style.removeProperty(yName);
+  });
+}
+tilt(board,board.parentElement,'--bx','--bz',9);
+for(const {monitor} of projects)tilt(monitor.querySelector('button'),monitor,'--rx','--ry',8);
+
+// The landscape is below the fold. The CSS fallback stays visible until first paint.
+const summit=el('.summit canvas');
+const loadValley=new IntersectionObserver(([entry])=>{
+  if(!entry.isIntersecting)return;
+  loadValley.disconnect();
+  import('./valley.js?v=1').then(m=>m.mountValley(summit)).catch(()=>{summit.hidden=true});
+},{rootMargin:'500px'});
+loadValley.observe(summit);
 
 for(const row of document.querySelectorAll('.paths a')){
   row.onpointermove=e=>{
