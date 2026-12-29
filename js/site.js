@@ -54,6 +54,7 @@ document.addEventListener('click',e=>{
   } else if(button.hasAttribute('data-chat')) openChat();
 });
 
+const nikApi='https://site-black-five-18.vercel.app/api';
 const historyItems=[];
 function openChat(){
   const box=document.createElement('div');
@@ -77,12 +78,12 @@ function openChat(){
     send.disabled=true;input.value='';add(text,'user');
     const status=add('Пишу ответ…');
     try{
-      const response=await fetch('https://site-zsd.vercel.app/api/chat',{
+      const response=await fetch(nikApi+'/chat',{
         method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({messages:[...historyItems.slice(-10),message]}),
         signal:AbortSignal.any([controller.signal,AbortSignal.timeout(30000)])
       });
-      if(response.status===429){status.textContent='Слишком много сообщений. Попробуйте через минуту.';input.value=text;return}
+      if(response.status===429){status.textContent='Сейчас достигнут лимит запросов. Попробуйте позже или напишите Никите в Telegram.';input.value=text;return}
       if(!response.ok)throw Error();
       const {reply}=await response.json();
       if(typeof reply!=='string'||!reply.trim())throw Error();
@@ -152,7 +153,7 @@ if(['nikitos404.ru','www.nikitos404.ru'].includes(location.hostname)){
 function offerEmailBrief() {
   const contact = document.querySelector('#contact .section-title [data-tg]');
   if (!contact) return;
-  const loadBrief = () => import('./brief.js?v=1').then(m=>m.setupBrief(contact, show)).catch(()=>{});
+  const loadBrief = () => import('./brief.js?v=2').then(m=>m.setupBrief(contact, show, nikApi+'/brief')).catch(()=>{});
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries=>{
       if (!entries.some(entry=>entry.isIntersecting)) return;

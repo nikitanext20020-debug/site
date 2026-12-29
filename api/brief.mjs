@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-const origins = new Set(['https://nikitos404.ru', 'https://www.nikitos404.ru']);
+const origins = new Set(['https://nikitos404.ru', 'https://www.nikitos404.ru', 'https://site-black-five-18.vercel.app']);
 const owner = 'typonik@vk.com';
 const from = 'Nik Studio <hello@nikitos404.ru>';
 const services = new Map([

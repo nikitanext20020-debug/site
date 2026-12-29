@@ -1,6 +1,4 @@
-const endpoint = 'https://site-zsd.vercel.app/api/brief';
-
-export async function setupBrief(telegram, show) {
+export async function setupBrief(telegram, show, endpoint) {
   const status = await fetch(endpoint,{credentials:'omit',signal:AbortSignal.timeout(7000)});
   if (!status.ok || (await status.json()).enabled !== true) return;
   const css = document.createElement('link');
@@ -24,7 +22,7 @@ export async function setupBrief(telegram, show) {
 
   let form;
   open.onclick=()=>{
-    if (!form || form.dataset.sent) form=makeForm(telegram);
+    if (!form || form.dataset.sent) form=makeForm(telegram, endpoint);
     const include=form.querySelector('.brief-include');
     const chosen=[...document.querySelectorAll('#directions [aria-pressed=true] span')].map(s=>s.textContent).join(', ');
     include.hidden=!chosen || form.elements.task.value.includes(chosen);
@@ -44,7 +42,7 @@ export async function setupBrief(telegram, show) {
   };
 }
 
-function makeForm(telegram) {
+function makeForm(telegram, endpoint) {
   const form=document.createElement('form');
   form.className='brief-form ym-hide-content ym-disable-keys';
   form.method='post';

@@ -3,7 +3,7 @@ const system = `Ты — ИИ-консультант сайта Никиты (Ni
 Стоимость разработки — по задаче. Не придумывай цены, сроки, результаты, отзывы, клиентов и гарантии. Демо — не заказы. Направляй за оценкой в Telegram @pythonvoin. Не запрашивай секреты, не принимай оплату. На посторонние темы не отвечай.`;
 
 const model = 'openrouter/google/gemma-4-31b-it:free';
-const origins = new Set(['https://nikitos404.ru', 'https://www.nikitos404.ru']);
+const origins = new Set(['https://nikitos404.ru', 'https://www.nikitos404.ru', 'https://site-black-five-18.vercel.app']);
 // Per warm function instance. For a deployment-wide quota use a shared store or edge rule.
 const windows = new Map();
 function accept(ip, now) {
@@ -47,22 +47,38 @@ export default async function handler(req, res) {
   const key = process.env.DREAMPROMPTING_API_KEY?.trim();
   if (!key) return fail(503,'Chat unavailable');
   const messages = input.map(({role,content}) => ({role,content:content.trim()}));
-  try {
-    const response = await fetch('https://dreamprompting.com/api/v1/chat/completions', {
-      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(25000),
-      headers: {'Content-Type':'application/json', Authorization:'Bearer ' + key},
-      body: JSON.stringify({model, max_tokens:2000,
-        messages:[{role:'system',content:system}, ...messages]})
-    });
-    if (response.status === 429) {
-      res.setHeader('Retry-After','60');
-      return fail(429,'Too many messages');
+  // One bounded retry through DreamPrompting; the browser times out after 30 seconds.
+  for (const route of [model, 'auto']) {
+    const primary = route === model;
+    try {
+      const response = await fetch('https://dreamprompting.com/api/v1/chat/completions', {
+        method: 'POST', redirect: 'error', signal: AbortSignal.timeout(primary ? 12000 : 13000),
+        headers: {'Content-Type':'application/json', Authorization:'Bearer ' + key},
+        body: JSON.stringify({model:route, max_tokens:800,
+          messages:[{role:'system',content:system}, ...messages]})
+      });
+      if (response.status === 429) {
+        const retryAfter = response.headers.get('Retry-After');
+        // Respect shared limits; changing models cannot restore exhausted account quotas.
+        if (primary && !retryAfter && response.headers.get('X-RateLimit-Remaining') !== '0') {
+          await new Promise(resolve=>setTimeout(resolve, 750));
+          continue;
+        }
+        res.setHeader('Retry-After',retryAfter || '60');
+        return fail(429,'Temporarily rate limited');
+      }
+      if (!response.ok) {
+        if (primary && (response.status === 408 || response.status >= 500)) continue;
+        return fail(502,'Provider unavailable');
+      }
+      const text = (await response.json()).choices?.[0]?.message?.content;
+      if (typeof text === 'string' && text.trim()) {
+        res.setHeader('X-Nik-Chat-Route',primary ? 'gemma' : 'auto');
+        return res.status(200).json({reply:text.trim()});
+      }
+    } catch {
+      // Never send provider errors or client messages back as diagnostics.
     }
-    if (!response.ok) return fail(502,'Provider unavailable');
-    const reply = (await response.json()).choices?.[0]?.message?.content?.trim();
-    if (!reply) return fail(502,'No reply');
-    return res.status(200).json({reply});
-  } catch {
-    return fail(502,'Chat unavailable');
   }
+  return fail(502,'Chat unavailable');
 }
