@@ -1,4 +1,5 @@
-import {node,cover,topics,covers,page,minutes,getCatalog,secureURL} from '../js/paper.js?v=1';
+import {node,cover,topics,covers,page,minutes,getCatalog,secureURL} from '../js/paper.js?v=2';
+import {printIssue} from './print.js?v=2';
 
 const $=s=>document.querySelector(s);
 const form=$('#form'), f=form.elements, small=matchMedia('(max-width:890px)');
@@ -9,7 +10,8 @@ let drafts=[],active,unsaved=false,posts=null,sha='',config;
 try{config=JSON.parse(sessionStorage.getItem('nik-cms-cfg'))}catch{}
 const connected=!!(config?.token&&config.owner&&config.repo&&config.branch);
 const target=connected?config.owner+'/'+config.repo+' · '+config.branch:'';
-const api=connected?'https://api.github.com/repos/'+encodeURIComponent(config.owner)+'/'+encodeURIComponent(config.repo)+'/contents/data/articles.json':'';
+const repo=connected?'https://api.github.com/repos/'+encodeURIComponent(config.owner)+'/'+encodeURIComponent(config.repo):'';
+const api=repo+'/contents/data/articles.json';
 function notice(text='',ok=false){
   const n=$('#notice');n.hidden=!text;n.textContent=text;n.classList.toggle('ok',ok);
 }
@@ -184,7 +186,7 @@ $('#publish').onclick=()=>{
   $('#slug').value=active.base?.slug||active.slug||slugify(f.title.value);
   $('#slug').readOnly=!!active.base;
   $('#sending-title').textContent=draft().title;
-  $('#destination').textContent=connected?'GitHub: '+target+'. Изменится только data/articles.json. Доступность на сайте зависит от ветки публикации.':'Войдите в CMS и откройте «Статьи» в этой же вкладке. До подтверждения текст останется черновиком.';
+  $('#destination').textContent=connected?'GitHub: '+target+'. Одним коммитом обновятся журнал, страницы статей, каталог и sitemap.xml. Доступность на сайте зависит от ветки публикации.':'Войдите в CMS и откройте «Статьи» в этой же вкладке. До подтверждения текст останется черновиком.';
   $('#send-status').textContent=posts?'':'Каталог недоступен. Обновите страницу перед публикацией.';
   $('#login').hidden=connected;$('#commit').hidden=!connected;
   $('#commit').disabled=$('#export').disabled=!posts;
@@ -209,6 +211,33 @@ $('#export').onclick=()=>{
 function headers(){
   return {Authorization:'Bearer '+config.token,Accept:'application/vnd.github+json'};
 }
+async function github(path,method='GET',body){
+  const res=await fetch(repo+path,{method,headers:{...headers(),'Content-Type':'application/json'},
+    cache:'no-store',body:body&&JSON.stringify(body)});
+  if(res.status===409||res.status===422)throw Error('Ветка изменилась или запись отклонена. Обновите редактор. Черновик сохранён.');
+  if(!res.ok)throw Error('Ошибка GitHub ('+res.status+'). Проверьте ветку и право записи.');
+  return res.json();
+}
+function decode(file){
+  return new TextDecoder().decode(Uint8Array.from(atob(file.content),c=>c.charCodeAt(0)));
+}
+// Build against one snapshot; concurrent updates must not be overwritten.
+async function publish(data,slug){
+  const branch=config.branch.split('/').map(encodeURIComponent).join('/');
+  const head=(await github('/git/ref/heads/'+branch)).object.sha;
+  const [base,catalog,template,map]=await Promise.all([
+    github('/git/commits/'+head),...['data/articles.json','articles.html','sitemap.xml'].map(
+      path=>github('/contents/'+path+'?ref='+head))
+  ]);
+  if(catalog.sha!==sha)throw Error('Журнал изменился в другой вкладке. Обновите редактор. Черновик сохранён.');
+  const files=printIssue(data,decode(template),decode(map));
+  const tree=Object.entries(files).map(([path,content])=>({path,mode:'100644',type:'blob',content}));
+  const next=await github('/git/trees','POST',{base_tree:base.tree.sha,tree});
+  const commit=await github('/git/commits','POST',{message:'journal: '+slug,tree:next.sha,parents:[head]});
+  const updated=await github('/contents/data/articles.json?ref='+commit.sha);
+  await github('/git/refs/heads/'+branch,'PATCH',{sha:commit.sha,force:false});
+  return updated.sha;
+}
 let busy=false;
 $('#confirm').oncancel=e=>{if(busy)e.preventDefault()};
 $('#commit').onclick=async()=>{
@@ -221,14 +250,7 @@ $('#commit').onclick=async()=>{
     status.textContent='Сохраняю статью в GitHub…';
     const bytes=new TextEncoder().encode(text);
     if(bytes.length>950000)throw Error('Для публикации через редактор каталог слишком большой. Скачайте его для ручного сохранения.');
-    let binary='';
-    for(let i=0;i<bytes.length;i+=16384)binary+=String.fromCharCode(...bytes.subarray(i,i+16384));
-    const result=await fetch(api,{method:'PUT',headers:{...headers(),'Content-Type':'application/json'},
-      body:JSON.stringify({message:'journal: '+$('#slug').value.trim(),content:btoa(binary),sha,branch:config.branch})});
-    if(result.status===409||result.status===422)throw Error('Каталог изменился или GitHub отклонил запись. Обновите страницу. Черновик сохранён.');
-    if(!result.ok)throw Error('GitHub не принял изменения ('+result.status+'). Проверьте ветку и право записи.');
-    const saved=await result.json();
-    sha=saved.content.sha;posts=data;
+    sha=await publish(data,$('#slug').value.trim());posts=data;
     dialog.close();
     try{forget();notice('Записано в '+target+'. Проверьте публикацию после обновления сайта.',true)}
     catch{notice('Записано в GitHub. Локальную копию оставил: она могла измениться в другой вкладке.')}
@@ -253,8 +275,7 @@ async function load(){
     if(!result.ok)throw Error('Не удалось загрузить каталог ('+result.status+').');
     const json=await result.json();
     if(connected){
-      const bytes=Uint8Array.from(atob(json.content),c=>c.charCodeAt(0));
-      posts=getCatalog(JSON.parse(new TextDecoder().decode(bytes)));sha=json.sha;
+      posts=getCatalog(JSON.parse(decode(json)));sha=json.sha;
     }else posts=getCatalog(json);
     libraries();
   }catch{

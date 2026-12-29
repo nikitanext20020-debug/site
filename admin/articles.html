@@ -8,9 +8,9 @@
   <title>Статьи · Редакция Ника</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/type.css">
-  <link rel="stylesheet" href="../css/notes.css?v=paper1">
+  <link rel="stylesheet" href="../css/notes.css?v=ink2">
   <link rel="stylesheet" href="articles.css?v=1">
-  <script type="module" src="articles.js?v=1"></script>
+  <script type="module" src="articles.js?v=2"></script>
 </head>
 <body>
 <header>
@@ -79,14 +79,14 @@
  <div class="send">
   <h2 id="sending-title"></h2>
   <label for="slug">Адрес статьи</label>
-  <div class="slug"><span>articles.html?post=</span><input id="slug" required maxlength="80" pattern="[a-z0-9][a-z0-9\-]*" autocomplete="off"></div>
+  <div class="slug"><span>articles/</span><input id="slug" required maxlength="80" pattern="[a-z0-9][a-z0-9\-]*" autocomplete="off"><span>.html</span></div>
   <p id="destination"></p>
   <p id="send-status" role="status"></p>
   <button class="primary" type="button" id="commit">Подтвердить публикацию</button>
   <a class="primary" id="login" href="./index.html">Войти через CMS →</a>
   <details>
    <summary>Сохранить каталог вручную</summary>
-   <p>В файле будут статьи журнала и эта версия текста. Другие черновики останутся в браузере. Для ручной публикации замените data/articles.json в нужной ветке сайта.</p>
+   <p>В файле будут статьи журнала и эта версия текста. Другие черновики останутся в браузере. Это резервная копия, не публикация. Чтобы обновить HTML и карту сайта, опубликуйте статью через GitHub в редакторе.</p>
    <button type="button" id="export">Скачать articles.json ↓</button>
   </details>
  </div>

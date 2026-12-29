@@ -36,12 +36,38 @@ header{position:relative;z-index:5;border:0}
  .flight i{background-size:60vw 18vh,56vw 16vh,65vw 20vh}
  .flight i:last-of-type{background-size:70vw auto,81vw auto,95vw auto}
  .flight span{font-size:14vw}
- .bank .pix:nth-child(even){display:none}
 }
 @media(prefers-reduced-motion:reduce){.flight:is(.departing,.landing),.arriving .flight{display:none}}
 
-.bank{pointer-events:none;position:relative;height:clamp(115px,13vw,230px);width:100vw;margin:4px calc(50% - 50vw) -8px;overflow:clip;mask-image:linear-gradient(black 50%,transparent)}
-.bank .pix{width:max(22%,190px);translate:calc(var(--dir)*var(--shift,0)*var(--k)*18vw) calc((1 - var(--shift,0))*23px*var(--k));mask-image:linear-gradient(black 48%,transparent 87%)}
+/* Use natural scrolling: no pinned viewport, no wheel or touch interception. */
+.bank{--pass:0;pointer-events:none;position:relative;height:clamp(200px,24vw,375px);width:100vw;margin:0 calc(50% - 50vw);isolation:isolate;overflow-x:clip;overflow-y:visible;background:radial-gradient(ellipse at 50% 40%,#71386488,transparent 71%)}
+.bank>div{position:absolute;inset:0}
+.bank .pix{top:50%;max-width:none;transform:translate3d(calc(var(--dx)*var(--pass)),calc(-50% + var(--dy)*var(--pass)),0) scale(calc(1 + var(--zoom)*var(--pass)));mask-image:linear-gradient(black 68%,transparent 93%)}
+.horizon{--zoom:.08;--dy:28%;--dx:-12vw;opacity:.63}
+.horizon img{width:min(32vw,580px)}
+.horizon img:first-child{left:10%;top:32%}
+.horizon img:nth-child(2){left:37%;top:41%;width:26vw;--dx:4vw}
+.horizon img:last-child{right:11%;top:27%;--dx:14vw}
+.middle{--zoom:.22;--dy:-12%;--dx:-28vw}
+.middle img{width:min(42vw,690px)}
+.middle img:first-child{left:15%;top:41%}
+.middle img:last-child{right:12%;top:52%;--dx:27vw}
+.near{--zoom:.55;--dy:-24%;--dx:-39vw}
+.near img{width:min(55vw,900px)}
+.near img:first-child{left:-16%;top:28%}
+.near img:last-child{right:-19%;top:19%;--dx:41vw}
+#console .explore{position:relative;z-index:1}
+@media(max-width:740px){
+ .bank{height:clamp(172px,44vw,240px)}
+ .horizon img{width:54vw}
+ .horizon img:nth-child(2){width:51vw;left:25%}
+ .middle img{width:68vw}
+ .middle img:first-child{left:-8%}
+ .middle img:last-child{right:-9%;top:58%}
+ .near img{width:85vw}
+ .near img:first-child{left:-44%;top:18%}
+ .near img:last-child{right:-48%;top:9%}
+}
 
 [data-pilot] img{pointer-events:none}
 .work button,.work a.cover,.gallery button,.promo{transition:transform .28s,box-shadow .3s}
@@ -53,7 +79,7 @@ header{position:relative;z-index:5;border:0}
  .bar nav a[aria-current]:after{right:auto;width:54px;bottom:7px;left:0}
 
 }
-@media(prefers-reduced-motion:reduce){.flight{display:none}.bank .pix{translate:none}*,*:before,*:after{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){.flight{display:none}.bank{--pass:0!important}*,*:before,*:after{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(max-width:355px){.contact-link{font-size:11px;padding:0 8px;white-space:nowrap}#elapsed{white-space:nowrap;font-size:10px}}
 
@@ -62,4 +88,11 @@ header{position:relative;z-index:5;border:0}
  .bar nav a,.bar nav a[aria-current]{font-size:14px}
  .bar .contact-link{font-size:13px;padding:0 12px}
  .bar .brand svg{width:58px}
+}
+
+@media(scripting:none) and (max-width:740px){
+ .bar{flex-wrap:wrap;height:auto;gap:12px;padding:12px 0}
+ .bar .menu,.bar .audio{display:none}
+ .bar nav{order:3;display:flex;position:static;width:100%;flex-wrap:wrap;background:none;padding:0;gap:8px 14px}
+ .bar nav a,.bar nav a[aria-current]{padding:6px 0;font-size:14px}
 }

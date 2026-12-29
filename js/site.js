@@ -130,7 +130,7 @@ function render(data){
   }
   if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
-window.nikCatalog=fetch('data/portfolio.json').then(r=>r.json());
+window.nikCatalog=fetch(new URL('../data/portfolio.json',document.currentScript.src)).then(r=>r.json());
 window.nikCatalog.then(render).catch(()=>{
   const alert=document.createElement('p');alert.role='alert';
   alert.textContent='Не удалось загрузить каталог. Обновите страницу или напишите в Telegram.';

@@ -1,6 +1,8 @@
 // Public reader and CMS preview share the same rendering and URL rules.
-export const topics=['Разработка','Нейросети','Дизайн','Монтаж','За кадром'];
+export const topics=['Разработка','Автоматизация','Нейросети','Дизайн','Монтаж','За кадром'];
 export const covers={
+  tg:['TG Publisher','videos/projects/tg-art.webp'],
+  max:['CROSSPOST MAX','videos/projects/max-art.webp'],
   channels:['Два канала','images/console/ridge.webp'],
   thumbnail:['Превью','images/design/thumb/yt-preview-2.webp'],
   desk:['Монтажная','videos/Nikita.webp'],
@@ -72,7 +74,9 @@ function inline(el,text){
     el.append(text.slice(pos,m.index));
     if(m[1])el.append(node('strong','',m[1]));
     else if(secureURL(m[3])){
-      const a=node('a','',m[2]);a.href=secureURL(m[3]);a.target='_blank';a.rel='noopener noreferrer';
+      const a=node('a','',m[2]);const url=new URL(m[3]);
+      if(url.origin==='https://nikitos404.ru')a.href=new URL(url.pathname.slice(1)+url.search+url.hash,root);
+      else{a.href=url.href;a.target='_blank';a.rel='noopener noreferrer'}
       el.append(a);
     }else el.append(m[0]);
     pos=m.index+m[0].length;
@@ -83,15 +87,35 @@ export function page(a){
   const sheet=node('article','paper');
   sheet.append(meta(a),node('h1','',a.title),node('p','standfirst',a.summary),cover(a));
   const copy=node('div','prose');
-  let list=null,i=0;
+  let list=null,table=null,i=0;
   for(const raw of a.body.split(/\r?\n/)){
     const line=raw.trim();
-    if(line.startsWith('- ')){
-      if(!list){list=node('ul');copy.append(list)}
-      list.append(inline(node('li'),line.slice(2)));continue;
+    if(!line)continue;
+    const item=line.match(/^(-|\d+\.) (.+)$/);
+    if(item){
+      const tag=item[1]==='-'?'ul':'ol';
+      if(!list||list.localName!==tag){list=node(tag);copy.append(list)}
+      list.append(inline(node('li'),item[2]));table=null;continue;
     }
     list=null;
-    if(!line)continue;
+    if(line.startsWith('|')&&line.endsWith('|')){
+      const cells=line.slice(1,-1).split('|').map(s=>s.trim());
+      if(cells.every(s=>/^:?-{3,}:?$/.test(s)))continue;
+      const heading=!table;
+      if(heading){
+        const wrap=node('div','table-wrap');
+        table=node('table');wrap.append(table);copy.append(wrap);
+      }
+      const tr=(heading?table.createTHead():table.tBodies[0]||table.createTBody()).insertRow();
+      for(const [col,value] of cells.entries()){
+        const cell=inline(node(heading?'th':'td'),value);
+        if(heading)cell.scope='col';
+        else cell.dataset.label=table.tHead.rows[0].cells[col]?.textContent||'';
+        tr.append(cell);
+      }
+      continue;
+    }
+    table=null;
     const image=line.match(/^!\[([^\]]*)\]\((https:\/\/[^\s)]+)\)$/);
     if(image&&secureURL(image[2])){
       const fig=node('figure'),pic=node('img');
@@ -106,4 +130,27 @@ export function page(a){
   }
   sheet.append(copy,node('p','signed','Ник'));
   return sheet;
+}
+
+export const link=a=>'articles/'+a.slug+'.html';
+export function row(a,home=false){
+  const entry=node('a','note-link');entry.href=link(a);
+  const intro=node('div','note-text');
+  intro.append(meta(a),node(home?'h3':'h2','',a.title));
+  if(!home)intro.append(node('p','',a.summary));
+  const arrow=node('span','go-note','↗');arrow.setAttribute('aria-hidden','true');
+  entry.append(cover(a,true),intro,arrow);
+  return entry;
+}
+export const num=n=>String(n).padStart(2,'0');
+export function spread(book,a,index,count){
+    book.href=link(a);
+    const left=node('div','leaf-left'),right=node('div','leaf-right');
+    left.append(meta(a),node('h2','',a.title),node('p','',a.summary),node('span','read-note','Читать статью  ↗'));
+    const photo=node('div','instant');
+    const caption=node('div','handnote','Из блокнота Ника');
+    caption.append(node('span','','№ '+num(count-index)));
+    photo.append(cover(a),caption);right.append(photo);
+    book.replaceChildren(left,right);
+    return {left,right};
 }

@@ -29,8 +29,9 @@ for(const [i,name] of works.entries()){
     if(swiped&&e.detail)return;
     if(index!==i){shift(i);return}
     const source=all.find(x=>x.dataset.photo.endsWith('/'+name+'.webp'));
-    if(source&&!source.isConnected)drawWall('previews');
-    if(source)source.click();
+    if(!source)return;
+    show(source.dataset.title,new Image());
+    photoControls(source,all.filter(n=>n.dataset.kind==='previews'));
   };
   cards.push(b);rail.append(b);
 }
@@ -180,8 +181,10 @@ let photos=[],current;
 const dialog=document.querySelector('dialog');
 document.addEventListener('click',e=>{
   const active=e.target.closest('[data-photo]');
-  if(!active)return;
-  photos=all.filter(n=>n.isConnected);
+  if(active)photoControls(active,all.filter(n=>n.isConnected));
+});
+function photoControls(active,group){
+  photos=group;
   current=photos.indexOf(active);
   const controls=document.createElement('div');
   controls.className='photo-nav';
@@ -190,7 +193,7 @@ document.addEventListener('click',e=>{
   controls.firstElementChild.onclick=()=>browse(-1);
   controls.lastElementChild.onclick=()=>browse(1);
   browse(0);
-});
+}
 function browse(delta){
   current=(current+delta+photos.length)%photos.length;
   const {photo,title}=photos[current].dataset;

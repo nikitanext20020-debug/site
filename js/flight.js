@@ -7,7 +7,7 @@ let leaving=false;
 const sprite=i=>{
   const img=new Image();
   img.className='pix';img.alt='';
-  img.src='images/flight/wisp'+(i%6+1)+'.png';
+  img.src=new URL('../images/flight/wisp'+(i%6+1)+'.png',import.meta.url);
   return img;
 };
 function clearFlight(){
@@ -31,11 +31,12 @@ document.addEventListener('click',async e=>{
   const u=new URL(a.href);
   if(u.origin!==location.origin||u.pathname===location.pathname||a.getAttribute('href').startsWith('#'))return;
   const link=[...document.querySelectorAll('#nav a')].find(l=>new URL(l.href).pathname===u.pathname);
-  if(!link)return;
+  const story=a.matches('a.spread,a.note-link');
+  if(!link&&!story)return;
   e.preventDefault();
   if(leaving)return;
   leaving=true;
-  label.textContent=link.textContent;
+  label.textContent=link?.textContent||'Статьи';
   clouds.className='flight departing';
   const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   const anim=clouds.getAnimations({subtree:true});
@@ -48,13 +49,34 @@ document.addEventListener('click',async e=>{
 
 const bank=document.querySelector('.bank');
 if(bank){
-  for(let i=0;i<12;i++){
-    const img=sprite(i+2);
-    img.style.cssText='left:'+(i*9.5-10)+'%;top:'+(i%3*19)+'px;--dir:'+(i<6?-1:1)+';--k:'+(1+i%3*.5)+';opacity:'+(0.53+i%3*.22);
-    bank.append(img);
+  // The distant wisps drift slowly; the foreground splits around the lens.
+  for(const [name,frames] of [['horizon',[2,4,0]],['middle',[3,1]],['near',[5,2]]]){
+    const layer=document.createElement('div');
+    layer.className=name;
+    for(const frame of frames)layer.append(sprite(frame));
+    bank.append(layer);
   }
-  const shift=()=>bank.style.setProperty('--shift',Math.min(1,Math.max(0,(innerHeight-bank.getBoundingClientRect().top)/(innerHeight*.87)))+'');
-  if(!reduced.matches){addEventListener('scroll',shift,{passive:true});addEventListener('resize',shift);shift()}
+  let pending=false;
+  function paint(){
+    pending=false;
+    const rect=bank.getBoundingClientRect();
+    const depth=Math.max(0,Math.min(1,(innerHeight-rect.top)/(innerHeight+rect.height)));
+    const t=Math.max(0,Math.min(1,(depth-.08)/.82));
+    bank.style.setProperty('--pass',reduced.matches?0:t*t*(3-2*t));
+  }
+  function queue(){
+    if(!pending){pending=true;requestAnimationFrame(paint)}
+  }
+  function follow(){
+    removeEventListener('scroll',queue);
+    if(!reduced.matches)addEventListener('scroll',queue,{passive:true});
+    paint();
+  }
+  follow();
+  reduced.addEventListener('change',follow);
+  addEventListener('resize',queue);
+  addEventListener('pageshow',queue);
+  document.fonts.ready.then(queue);
 }
 const sky=document.querySelector('.sky');
 if(sky)for(let i=0;i<3;i++){

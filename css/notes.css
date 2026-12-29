@@ -64,3 +64,17 @@
 .prose figure{margin:1.6em 0}
 .prose figure img{display:block;width:100%;height:auto;border-radius:6px}
 .prose figcaption{font-size:.84em;color:var(--muted);text-align:center;margin-top:8px}
+
+.prose ol{margin:1em 0;padding-left:1.55em}
+.table-wrap{overflow-x:auto;margin:1.4em 0}
+.prose table{border-collapse:collapse;font:inherit;font-size:.88em;line-height:1.42}
+.prose :is(td,th){border:1px solid #d5bda3;padding:.75em;text-align:left;vertical-align:top}
+.prose th{background:#f2dec5}
+@media(max-width:600px){
+ .prose table,.prose tbody,.prose tr,.prose td{display:block}
+ .prose thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .prose td{border:0;padding:5px 0}
+ .prose td:first-child{font-size:1.15em;font-weight:650;color:var(--accent)}
+ .prose td[data-label]:not(:first-child):before{content:attr(data-label) ': ';font-weight:600}
+ .prose tr{border-block-start:1px solid #d5bda3;padding:.65em 0}
+}
