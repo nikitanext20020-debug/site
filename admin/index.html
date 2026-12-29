@@ -1018,7 +1018,7 @@
       </div>
       <div>
         <label class="label">Подпись / Описание</label>
-        <input class="input text-xs val-caption" value="${escapeAttr(work.caption || '')}" placeholder="Превью YouTube · 2026" />
+        <input class="input text-xs val-caption" value="${escapeAttr(work.caption || '')}" placeholder="Если пусто — название категории" />
       </div>
       <div class="flex justify-between items-center mt-2">
         <div class="flex gap-2">
@@ -1064,7 +1064,7 @@
       DATA.design_gallery.push({
         category: cat,
         image: '',
-        caption: 'Работа дизайна · 2026'
+        caption: ''
       });
       renderDesignGallery();
     }

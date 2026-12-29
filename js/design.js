@@ -58,17 +58,9 @@ rail.onpointerleave=()=>{if(!swiped)drag=null};
 // Use the original artwork for both the wall and the lightbox.
 const wall=document.querySelector('.wall');
 const filters=[...document.querySelectorAll('[data-filter]')];
-const names={
- 'yt-preview-1':'Хайп или долгосрок?', 'yt-preview-2':'Самообман','yt-preview-3':'Осколки','yt-preview-4':'История в Roblox',
- 'social-1':'Фил Спенсер','social-2':'Анимация товаров',
- 'banner-1':'Ледяной мир','banner-2':'Crypto ONS','banner-3':'Красный и синий','banner-4':'Игровой канал',
- 'logo-1':'ВланМил','logo-2':'Шаг','logo-3':'Сахар','logo-4':'Бионика Принт','logo-5':'Атлант',
- 'card-1':'Держатель','card-2':'Эспандер','card-3':'Набор для съёмки','card-4':'Наушники',
- 'work-1':'Микрофон','work-2':'Чистый звук','work-3':'Кольцевой свет'
-};
 const order=['yt-preview-3','work-1','logo-4','yt-preview-2','yt-preview-4','social-2','card-2','banner-2','work-3','yt-preview-1','logo-2','social-1','banner-4','card-3','logo-5','card-1','banner-1','work-2','logo-1','card-4','banner-3','logo-3'];
 const categories={previews:'previews',cards:'marketplaces',logos:'logos',banners:'banners'};
-const short={previews:'Превью',cards:'Карточка товара',logos:'Логотип',banners:'Шапка канала'};
+const short={previews:'Превью YouTube',cards:'Карточка товара',logos:'Логотип',banners:'Шапка канала'};
 const motion=matchMedia('(prefers-reduced-motion:reduce)');
 const observer=new IntersectionObserver(entries=>{
   for(const entry of entries)if(entry.isIntersecting){
@@ -110,12 +102,17 @@ for(const query of ['(max-width:619px)','(max-width:959px)'])matchMedia(query).o
 const key=w=>w.image.split('/').pop().split('.')[0];
 window.nikCatalog.then(data=>{
  const list=data.design_gallery.filter(w=>categories[w.category]&&url(w.image)).sort((a,b)=>(order.indexOf(key(a))+1||99)-(order.indexOf(key(b))+1||99));
+ const positions={};
  for(const item of list){
    const id=key(item),kind=categories[item.category];
    const service=data.services.find(s=>s.category==='design'&&s.link==='#'+kind);
-   const name=names[id]||item.caption||short[item.category];
+   const category=short[item.category];
+   const name=item.caption?.trim()||category;
+   const position=positions[kind]=(positions[kind]||0)+1;
    const card=document.createElement('button');
    card.type='button';card.dataset.photo=url(item.image);card.dataset.title=name;card.dataset.kind=kind;
+   const label=name===category?category:category+' — '+name;
+   card.setAttribute('aria-label',[label+', № '+position,service?.price].filter(Boolean).join(', '));
    const tall=['work-1','work-2','work-3','card-3','card-4'].includes(id);
    const logoRatio={'logo-1':427/782,'logo-2':427/782,'logo-3':567/749,'logo-4':502/634,'logo-5':713/1099};
    const ratio=tall ? 1.32 : logoRatio[id] || (kind==='marketplaces' ? .67 : .5625);
@@ -125,7 +122,8 @@ window.nikCatalog.then(data=>{
    const corner=document.createElement('i');corner.textContent='↗';corner.setAttribute('aria-hidden','true');
    surface.append(img,corner);
    const caption=document.createElement('div');caption.className='legend';
-   for(const [tag,value] of [['b',name],['span',service?.price||''],['small',short[item.category]]]){
+   for(const [tag,value] of [['b',name],['span',service?.price],['small',name!==category&&category]]){
+     if(!value)continue;
      const t=document.createElement(tag);t.textContent=value;caption.append(t);
    }
    card.append(surface,caption);
