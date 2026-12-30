@@ -258,5 +258,13 @@ window.nikCatalog.then(({services})=>{
     }
   }
   find('#clear').onclick=()=>{selected.clear();renderBrief(catalog[0])};
-  if(catalog.length){selected.add(catalog[0]);renderBrief(catalog[0])}
-}).catch(()=>{find('#services').hidden=true});
+  if(catalog.length){
+    selected.add(catalog[0]);
+    renderBrief(catalog[0]);
+    find('#service-list').hidden=true;
+    find('#pricing').hidden=false;
+  }
+}).catch(()=>{
+  find('#service-list').hidden=false;
+  find('#pricing').hidden=true;
+});

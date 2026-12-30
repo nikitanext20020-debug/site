@@ -216,3 +216,5 @@ h1,h2,.scope strong,.sheet-title h3,.hub b{font:400 1em/1.05 Display,Onest,sans-
 @media(prefers-reduced-motion:reduce){
  .tile,.tile-face,.tile-face video,.wires path.on,#directions button,.links a,.quote-link{transition:none;animation:none}
 }
+#service-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px}
+#service-list h3{color:var(--accent);font-size:20px}

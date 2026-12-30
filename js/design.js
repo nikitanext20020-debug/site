@@ -58,6 +58,7 @@ rail.onpointerleave=()=>{if(!swiped)drag=null};
 // Use the original artwork for both the wall and the lightbox.
 const wall=document.querySelector('.wall');
 const filters=[...document.querySelectorAll('[data-filter]')];
+const originalAlt=new Map([...wall.querySelectorAll('a')].map(a=>[a.href,a.querySelector('img').alt]));
 const order=['yt-gta6','track-snow','poster-meadow','yt-wb','track-field','yt-preview-3','work-1','logo-4','yt-preview-2','yt-preview-4','social-2','card-2','banner-2','work-3','yt-preview-1','logo-2','social-1','banner-4','card-3','logo-5','card-1','banner-1','work-2','logo-1','card-4','banner-3','logo-3'];
 const categories={track:'artwork',poster:'artwork',previews:'previews',cards:'marketplaces',logos:'logos',banners:'banners'};
 const short={track:'Обложка трека',poster:'Постер',previews:'Превью YouTube',cards:'Карточка товара',logos:'Логотип',banners:'Шапка канала'};
@@ -117,7 +118,7 @@ window.nikCatalog.then(data=>{
    const imageRatio={'track-snow':0.8673986,'poster-meadow':1.7309783,'track-field':1,'logo-1':427/782,'logo-2':427/782,'logo-3':567/749,'logo-4':502/634,'logo-5':713/1099};
    const ratio=tall ? 1.32 : imageRatio[id] || (kind==='marketplaces' ? .67 : .5625);
    card.dataset.h=ratio;card.style.setProperty('--ratio',1/ratio);
-   const img=new Image();img.loading='lazy';img.src=url(item.thumb)||url(item.image);img.alt='';
+   const img=new Image();img.loading='lazy';img.src=url(item.thumb)||url(item.image);img.alt=originalAlt.get(card.dataset.photo)||label;
    const surface=document.createElement('div');surface.className='foil';
    const corner=document.createElement('i');corner.textContent='↗';corner.setAttribute('aria-hidden','true');
    surface.append(img,corner);
@@ -135,6 +136,8 @@ window.nikCatalog.then(data=>{
    };
    all.push(card);
  }
+ if(!all.length)return;
+ document.querySelector('.switches').hidden=false;
  if(categoryHash())choose(categoryHash().dataset.filter);else drawWall('all');
  if(location.hash==='#maker')document.querySelector('#maker').scrollIntoView({behavior:'instant'});
 });
