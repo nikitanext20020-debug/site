@@ -69,8 +69,8 @@
   </script>
   <link rel="stylesheet" href="css/flight.css?v=courier1">
   <script type="module" src="js/flight.js?v=courier1"></script>
-  <link rel="stylesheet" href="css/dev.css?v=deck1">
-  <script type="module" src="js/dev.js?v=deck1"></script>
+  <link rel="stylesheet" href="css/dev.css?v=circuit1">
+  <script type="module" src="js/dev.js?v=circuit1"></script>
 </head>
 <body data-page="dev">
 <div class="flight" aria-hidden="true"><i></i><i></i><i></i><span>Разработка</span></div>
@@ -78,27 +78,34 @@
 <header><div class="wrap bar"><a class="brand" href="./" aria-label="Nik — главная"><svg viewBox="0 0 82 36" width="70" height="31" aria-hidden="true"><path fill="currentColor" d="M1 32 9 4h7l12 16L33 4h8l-8 28h-7L14 16 9 32zM37 32l5.7-20h8L45 32zM49 32l8-28h8l-4.3 15L71 12h10L67 22l8 10H65l-6-7.9-2.2 7.9z"/><circle cx="49" cy="5.6" r="4.3" fill="var(--accent)"/></svg></a><div class="section-switch" role="navigation" aria-label="Соседние разделы"><a class="step-prev" href="./" aria-label="Предыдущий раздел: Главная" title="Предыдущий раздел: Главная"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><span>Главная</span></a><span aria-hidden="true"><i></i><i class="here"></i><i></i><i></i><i></i></span><a class="step-next" href="design.html" aria-label="Следующий раздел: Дизайн" title="Следующий раздел: Дизайн"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><span>Дизайн</span></a></div><nav id="nav" aria-label="Основное меню"><a href="./">Главная</a><a href="dev.html" aria-current="page">Разработка</a><a href="design.html">Дизайн</a><a href="montage.html">Монтаж</a><a href="articles.html">Статьи</a></nav><a class="contact-link" href="#contact">Обсудить проект</a><button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span><span></span></button></div></header>
 <main id="main" class="wrap">
 <section class="deck" id="ai-agent-case">
+ <h1><span class="headline">Разработка</span> <span class="subtitle">и нейросети</span></h1>
+ <div class="showcase" role="region" aria-label="Избранные проекты" aria-roledescription="Карусель">
+  <div class="fan">
+   <svg class="orbit" viewBox="0 0 1200 320" aria-hidden="true">
+    <ellipse cx="600" cy="158" rx="568" ry="134" transform="rotate(-5 600 158)"/>
+    <path d="M22 79h18m-9-9v18M1160 75h18m-9-9v18M285 277h14m-7-7v14M895 257h14m-7-7v14"/>
+    <circle cx="429" cy="301" r="3"/><circle cx="763" cy="15" r="3"/>
+   </svg>
+   <video id="reel" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture poster="videos/projects/leto-art.webp">
+      <source media="(max-width:740px), (max-height:560px) and (pointer:coarse)" src="videos/projects/channels-touch.mp4?v=5" type="video/mp4">
+      <source src="videos/projects/channels-hd.mp4?v=5" type="video/mp4">
+     </video>
+  </div>
+  <div class="transport">
+   <button id="prev" aria-label="Предыдущий проект"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+   <button id="play" aria-label="Запустить смену проектов"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg></button>
+   <button id="full"><strong>VPN-клиент на Rust</strong> ↗</button>
+   <small aria-hidden="true"></small>
+   <button id="next" aria-label="Следующий проект"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+  </div>
+ </div>
  <div class="intro-text">
-  <h1>Разработка<br><span>и нейросети</span></h1>
   <p>Делаю ботов для Telegram и MAX, сайты и приложения для Windows. Подключаю ИИ к документам компании и связываю сервисы по API.</p>
   <div class="links"><a href="#films">К проектам ↓</a><button class="bot" data-pilot data-chat><img src="images/console/face00.webp" alt="" width="430" height="470">Спросить ИИ ↗</button></div>
  </div>
- <div class="monitor" role="group" aria-label="Видеообзоры проектов">
-  <button id="watch" aria-label="Смотреть обзор TG Publisher"><video id="reel" muted loop playsinline preload="auto" disablepictureinpicture poster="videos/projects/tg-art.webp">
-      <source media="(max-width:740px), (max-height:560px) and (pointer:coarse)" src="videos/projects/channels-touch.mp4?v=5" type="video/mp4">
-      <source src="videos/projects/channels-hd.mp4?v=5" type="video/mp4">
-     </video></button>
-  <div class="meter" aria-hidden="true"></div>
-  <div class="transport">
-   <button id="full"><small>01</small> <strong>TG Publisher</strong> ↗</button>
-   <button id="prev" aria-label="Предыдущий проект">‹</button>
-   <button id="play" aria-label="Воспроизвести">▶</button>
-   <button id="next" aria-label="Следующий проект">›</button>
-  </div>
- </div>
 </section>
 <section class="block" id="films">
- <h2>Проекты</h2>
+ <div class="catalog-title"><h2>Проекты</h2><a href="#services">Собрать заявку ↓</a></div>
  <div class="keybed" role="group" aria-label="Фильтр по платформе" hidden>
   <button aria-pressed="true">Все<sup></sup></button>
   <button aria-pressed="false">Telegram<sup></sup></button>
@@ -152,31 +159,38 @@
 <section id="services" class="block quote">
  <div class="quote-title">
   <h2>Сколько стоит <span>проект?</span></h2>
-  <p>Отметьте нужные услуги. Я уточню, какие системы уже работают, и согласую с вами объём, стоимость и сроки до начала разработки.</p>
+  <p>Выберите, что нужно сделать. Я уточню детали и назову цену и сроки до начала работы.</p>
  </div>
  <div id="pricing">
   <div class="patchboard">
-   <div class="board-head"><b>Nik Studio</b><span>ВЫБОР УСЛУГ</span></div>
-   <div id="directions" role="group" aria-label="Что нужно сделать"></div>
+   <div class="circuit">
+    <svg aria-hidden="true" class="wires" viewBox="0 0 200 300" preserveAspectRatio="none"></svg>
+    <div id="directions" role="group" aria-label="Услуги для проекта"></div>
+    <div class="hub" aria-live="polite"><b>0</b><span>услуг</span></div>
+   </div>
    <div class="scope" aria-live="polite">
     <strong></strong><p></p><span></span>
    </div>
   </div>
-  <div class="printer">
-   <div class="slot"></div>
-   <div class="receipt">
-    <div class="receipt-head"><b>Заявка на оценку</b><span>№ 01</span></div>
-    <ul id="items"></ul>
-    <div class="estimate"><b>Стоимость</b><span>После обсуждения</span></div>
+  <div class="draft">
+   <div class="sheet">
+    <div class="sheet-title"><h3>Чертёж задачи</h3><span>ЛИСТ 01</span></div>
+    <label for="task">Что нужно сделать?</label>
+    <textarea id="task" rows="2" maxlength="600" placeholder="Например, бот для записи в салон с напоминанием о визите"></textarea>
+    <div class="bill"><small>Состав проекта</small><ol id="items"></ol></div>
     <p id="depends"></p>
-    <a class="quote-link" href="https://t.me/pythonvoin">Узнать цену в Telegram ↗</a>
-    <button id="clear" type="button">Сбросить выбор</button>
-    <div class="barcode" aria-hidden="true"></div>
+    <div class="estimate"><div><small>Стоимость</small><b>После обсуждения</b></div><div><small>Разработчик</small><em>Ник</em></div></div>
    </div>
+   <a class="quote-link" href="https://t.me/pythonvoin">Узнать цену в Telegram ↗</a>
+   <div class="draft-tools">
+    <button id="copy-brief">Скопировать текст</button>
+    <button id="clear" type="button">Сбросить выбор</button>
+   </div>
+   <textarea id="manual-copy" readonly aria-label="Текст для копирования" hidden></textarea>
+   <div role="status" id="copy-status"></div>
   </div>
  </div>
 </section>
-
 <section class="block" id="projects" hidden><h2>Другие проекты</h2><div id="more"></div></section>
 
 </main>
