@@ -1,4 +1,4 @@
-import {levels} from './levels.js?v=motion1';
+import {levels} from './levels.js?v=nik4';
 const get=id=>document.getElementById(id);
 const monitorVideo=get('monitor-video'),screenContainer=get('monitor-screen-container');
 const fullscreenBtn=get('expand'),muteBtn=get('mute'),play=get('main-play');

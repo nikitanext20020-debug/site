@@ -40,7 +40,7 @@ document.addEventListener('click',e=>{
   const button=e.target.closest('button');
   if(!button)return;
   const {demo,video,title,photo}=button.dataset;
-  if(['neurocore','vpn'].includes(demo)){
+  if(['bloom','neurocore','vpn'].includes(demo)){
     const frame=document.createElement('iframe');
     frame.title=button.getAttribute('aria-label');
     frame.src='labs/'+demo+'/index.html';
@@ -146,7 +146,7 @@ function render(data){
   }
   if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
-window.nikCatalog=fetch(new URL('../data/portfolio.json?v=motion1',document.currentScript.src)).then(r=>r.json());
+window.nikCatalog=fetch(new URL('../data/portfolio.json?v=nik4',document.currentScript.src)).then(r=>r.json());
 window.nikCatalog.then(render).catch(()=>{
   const alert=document.createElement('p');alert.role='alert';
   alert.textContent='Не удалось загрузить каталог. Обновите страницу или напишите в Telegram.';

@@ -427,6 +427,16 @@
   ],
   "montage_gallery": [
     {
+      "id": "nik-motion",
+      "url": "videos/motion/nik-motion.mp4",
+      "poster": "videos/motion/nik-motion.webp",
+      "duration": 36.75,
+      "name": "Nik · Монтаж и моушн",
+      "aspect": "16:9",
+      "tag": "Проморолик",
+      "description": "Мои рилсы, VFX-эдиты, музыкальные клипы и анимация. Показываю, как собираю типографику, 3D и звук в ритме трека."
+    },
+    {
       "id": "zodiak",
       "url": "videos/motion/zodiak.mp4",
       "poster": "videos/motion/zodiak.webp",
