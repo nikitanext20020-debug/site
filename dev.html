@@ -69,98 +69,85 @@
   </script>
   <link rel="stylesheet" href="css/flight.css?v=courier1">
   <script type="module" src="js/flight.js?v=courier1"></script>
-  <link rel="stylesheet" href="css/dev.css?v=bloom1">
-  <script type="module" src="js/dev.js?v=studio4"></script>
+  <link rel="stylesheet" href="css/dev.css?v=deck1">
+  <script type="module" src="js/dev.js?v=deck1"></script>
 </head>
 <body data-page="dev">
 <div class="flight" aria-hidden="true"><i></i><i></i><i></i><span>Разработка</span></div>
 <a class="skip" href="#main">К содержанию</a>
 <header><div class="wrap bar"><a class="brand" href="./" aria-label="Nik — главная"><svg viewBox="0 0 82 36" width="70" height="31" aria-hidden="true"><path fill="currentColor" d="M1 32 9 4h7l12 16L33 4h8l-8 28h-7L14 16 9 32zM37 32l5.7-20h8L45 32zM49 32l8-28h8l-4.3 15L71 12h10L67 22l8 10H65l-6-7.9-2.2 7.9z"/><circle cx="49" cy="5.6" r="4.3" fill="var(--accent)"/></svg></a><div class="section-switch" role="navigation" aria-label="Соседние разделы"><a class="step-prev" href="./" aria-label="Предыдущий раздел: Главная" title="Предыдущий раздел: Главная"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><span>Главная</span></a><span aria-hidden="true"><i></i><i class="here"></i><i></i><i></i><i></i></span><a class="step-next" href="design.html" aria-label="Следующий раздел: Дизайн" title="Следующий раздел: Дизайн"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><span>Дизайн</span></a></div><nav id="nav" aria-label="Основное меню"><a href="./">Главная</a><a href="dev.html" aria-current="page">Разработка</a><a href="design.html">Дизайн</a><a href="montage.html">Монтаж</a><a href="articles.html">Статьи</a></nav><a class="contact-link" href="#contact">Обсудить проект</a><button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span><span></span></button></div></header>
 <main id="main" class="wrap">
-<section class="broadcast" id="ai-agent-case">
- <div class="on-air">
-  <div class="intro-text">
-   <h1>Разработка<br><span>и нейросети</span></h1>
-   <p>Создаю сайты и приложения для Windows, разрабатываю ботов для Telegram и MAX. Подключаю ИИ к документам компании и связываю сервисы по API.</p>
-  </div>
-  <div class="receiver" aria-label="Телевизор с беззвучной нарезкой проектов">
-   <div class="cabinet"><div class="lens">
-    <div class="depth lid" aria-hidden="true"></div>
-    <div class="depth flank" aria-hidden="true"></div>
-    <div class="handle" aria-hidden="true"></div>
-    <div class="face">
-     <img class="panel" src="images/flight/panel.webp" width="2275" height="1776" alt="" fetchpriority="high">
-     <button id="power" class="key" aria-label="Пауза"></button>
-     <button id="back" class="key" aria-label="Предыдущий канал"></button>
-     <button id="stop" class="key" aria-label="Пауза"></button>
-     <button id="forward" class="key" aria-label="Следующий канал"></button>
-     <button id="dial" class="key" aria-label="Переключить канал"></button>
-     <img class="operator-hand" src="images/flight/hand.webp" alt="" width="1692" height="1296" draggable="false">
-    </div>
-    <div class="tube">
-     <div class="osd"><b id="channel-no">CH 01</b><span id="channel-name">TG Publisher</span><strong>● ЭФИР</strong></div>
-     <video id="reel" muted loop playsinline preload="auto" disablepictureinpicture poster="videos/projects/tg-art.webp">
+<section class="deck" id="ai-agent-case">
+ <div class="intro-text">
+  <h1>Разработка<br><span>и нейросети</span></h1>
+  <p>Делаю ботов для Telegram и MAX, сайты и приложения для Windows. Подключаю ИИ к документам компании и связываю сервисы по API.</p>
+  <div class="links"><a href="#films">К проектам ↓</a><button class="bot" data-pilot data-chat><img src="images/console/face00.webp" alt="" width="430" height="470">Спросить ИИ ↗</button></div>
+ </div>
+ <div class="monitor" role="group" aria-label="Видеообзоры проектов">
+  <button id="watch" aria-label="Смотреть обзор TG Publisher"><video id="reel" muted loop playsinline preload="auto" disablepictureinpicture poster="videos/projects/tg-art.webp">
       <source media="(max-width:740px), (max-height:560px) and (pointer:coarse)" src="videos/projects/channels-touch.mp4?v=5" type="video/mp4">
       <source src="videos/projects/channels-hd.mp4?v=5" type="video/mp4">
-     </video>
-     <div class="readout"><span id="mode">▶</span><div class="tape"><i></i></div><span id="counter">00:00</span></div>
-     <button id="watch" aria-label="Смотреть TG Publisher целиком"></button>
-    </div>
-   </div></div>
+     </video></button>
+  <div class="meter" aria-hidden="true"></div>
+  <div class="transport">
+   <button id="full"><small>01</small> <strong>TG Publisher</strong> ↗</button>
+   <button id="prev" aria-label="Предыдущий проект">‹</button>
+   <button id="play" aria-label="Воспроизвести">▶</button>
+   <button id="next" aria-label="Следующий проект">›</button>
   </div>
-  <div class="program">
-   <div class="guide"><span>В эфире</span><button id="toggle-air" aria-label="Приостановить нарезку">Ⅱ　Пауза</button></div>
-   <div class="channels" role="group" aria-label="Каналы">
-    <button aria-pressed="true"><small>01</small>TG Publisher</button>
-    <button aria-pressed="false"><small>02</small>CROSSPOST MAX</button>
-    <button aria-pressed="false"><small>03</small>VPN-клиент на Rust</button>
-    <button aria-pressed="false"><small>04</small>Кадр</button>
-    <button aria-pressed="false"><small>05</small>Гадание Таро с ИИ</button>
-   </div>
-   <div class="air-actions"><a href="#films">Все проекты ↓</a>
-    <button class="bot" data-pilot data-chat><img src="images/console/face00.webp" alt="" width="430" height="470">Спросить ИИ ↗</button>
-   </div>
-  </div>
-  <div class="remote">
-   <button id="air-prev" aria-label="Предыдущий проект">←</button>
-   <button id="air-pause" aria-label="Пауза">Ⅱ</button>
-   <button id="air-next" aria-label="Следующий проект">→</button>
-   <a href="#films">Все проекты ↓</a>
-  </div>
-  <span class="fast"><i></i>Прокрутите, чтобы сменить проект ↓</span>
  </div>
 </section>
-
-<div aria-hidden="true" class="bank"></div>
-<section class="block" id="films"><h2>Обзоры проектов</h2><p class="studio-note">В каждом ролике показан один сценарий целиком: от выбора источника до публикации поста, от снимка экрана до готового файла.</p><div class="promos">
-  <button class="promo" data-title="TG Publisher" data-video="videos/projects/tg.mp4">
-    <img width="800" height="450" src="videos/projects/tg-art.webp" alt="" loading="lazy">
-    <span><b>TG Publisher</b>Подготовка постов и публикация по расписанию</span><i aria-hidden="true">▶</i>
-  </button>
-  <button class="promo" data-title="CROSSPOST MAX" data-video="videos/projects/max.mp4">
-    <img width="800" height="450" src="videos/projects/max-art.webp" alt="" loading="lazy">
-    <span><b>CROSSPOST MAX</b>Перенос публикаций из Telegram в MAX</span><i aria-hidden="true">▶</i>
-  </button>
-  <button class="promo" data-title="VPN-клиент на Rust" data-video="videos/projects/leto.mp4">
-    <img width="800" height="450" src="videos/projects/leto-art.webp" alt="" loading="lazy">
-    <span><b>VPN-клиент на Rust</b>«Лето» для Windows</span><i aria-hidden="true">▶</i>
-  </button>
-  <button class="promo" data-title="Кадр" data-video="videos/projects/kadr.mp4">
-    <img width="800" height="450" src="videos/projects/kadr-art.webp" alt="" loading="lazy">
-    <span><b>Кадр</b>Редактор скриншотов</span><i aria-hidden="true">▶</i>
-  </button>
-  <button class="promo" id="taro" data-title="Гадание Таро с ИИ" data-video="videos/projects/taro.mp4">
-    <img width="800" height="450" src="videos/projects/taro-art.webp" alt="" loading="lazy">
-    <span><b>Гадание Таро с ИИ</b>От выбора карт до озвучки толкования</span><i aria-hidden="true">▶</i>
-  </button>
-</div></section>
-<section class="block" id="cases"><h2>Интерактивные демо</h2><div class="work-grid">
-    <article class="work" id="bloom">
-      <button data-demo="bloom" aria-label="Открыть демо: BLOOM"><img width="960" height="540" loading="lazy" src="labs/bloom-preview.webp" alt=""><span>Открыть демо ↗</span></button>
-      <h3>BLOOM</h3>
-      <p>Запись в салон красоты через MAX. Бот напоминает о визите, а мастер управляет расписанием. Возможна адаптация под Telegram.</p>
-    </article>
-    <article class="work"><button data-demo="neurocore" aria-label="Открыть демо: Нейрокомментинг"><img width="720" height="405" loading="lazy" src="labs/neurocore-preview.webp?v=2" alt=""><span>Открыть демо ↗</span></button><h3>Нейрокомментинг</h3><p>Telegram-бот для комментариев: выбор каналов, лента событий и статистика.</p></article><article class="work"><button data-demo="vpn" aria-label="Открыть демо: Облачко VPN"><img width="720" height="405" loading="lazy" src="labs/vpn-preview.webp" alt=""><span>Открыть демо ↗</span></button><h3>Облачко VPN</h3><p>Сайт сервиса с выбором тарифа, списком серверов и переходом в Telegram.</p></article></div>
+<section class="block" id="films">
+ <h2>Проекты</h2>
+ <div class="keybed" role="group" aria-label="Фильтр по платформе" hidden>
+  <button aria-pressed="true">Все<sup></sup></button>
+  <button aria-pressed="false">Telegram<sup></sup></button>
+  <button aria-pressed="false">MAX<sup></sup></button>
+  <button aria-pressed="false">Windows<sup></sup></button>
+  <button aria-pressed="false">Веб<sup></sup></button>
+ </div>
+ <div class="rack" id="cases">
+  <article class="sample" data-os="Telegram">
+   <button data-video="videos/projects/tg.mp4" data-title="TG Publisher" aria-label="▶ Обзор: TG Publisher"><img width="800" height="450" src="videos/projects/tg-art.webp" alt="" loading="lazy"></button>
+   <div><small>Telegram</small><span>▶ Обзор</span></div>
+   <h3>TG Publisher</h3><p>Подготовка постов и публикация по расписанию</p>
+  </article>
+  <article class="sample" data-os="MAX Telegram">
+   <button data-video="videos/projects/max.mp4" data-title="CROSSPOST MAX" aria-label="▶ Обзор: CROSSPOST MAX"><img width="800" height="450" src="videos/projects/max-art.webp" alt="" loading="lazy"></button>
+   <div><small>MAX · Telegram</small><span>▶ Обзор</span></div>
+   <h3>CROSSPOST MAX</h3><p>Перенос публикаций из Telegram в MAX</p>
+  </article>
+  <article class="sample" data-os="Windows">
+   <button data-video="videos/projects/leto.mp4" data-title="VPN-клиент на Rust" aria-label="▶ Обзор: VPN-клиент на Rust"><img width="800" height="450" src="videos/projects/leto-art.webp" alt="" loading="lazy"></button>
+   <div><small>Windows</small><span>▶ Обзор</span></div>
+   <h3>VPN-клиент на Rust</h3><p>«Лето» для Windows</p>
+  </article>
+  <article class="sample" data-os="Windows">
+   <button data-video="videos/projects/kadr.mp4" data-title="Кадр" aria-label="▶ Обзор: Кадр"><img width="800" height="450" src="videos/projects/kadr-art.webp" alt="" loading="lazy"></button>
+   <div><small>Windows</small><span>▶ Обзор</span></div>
+   <h3>Кадр</h3><p>Редактор скриншотов</p>
+  </article>
+  <article class="sample" id="taro" data-os="Telegram Веб">
+   <button data-video="videos/projects/taro.mp4" data-title="Гадание Таро с ИИ" aria-label="▶ Обзор: Гадание Таро с ИИ"><img width="800" height="450" src="videos/projects/taro-art.webp" alt="" loading="lazy"></button>
+   <div><small>Telegram · Веб</small><span>▶ Обзор</span></div>
+   <h3>Гадание Таро с ИИ</h3><p>От выбора карт до озвучки толкования</p>
+  </article>
+  <article class="sample" id="bloom" data-os="MAX Telegram Веб">
+   <button data-demo="bloom" data-title="BLOOM" aria-label="Открыть демо ↗: BLOOM"><img width="960" height="540" loading="lazy" src="labs/bloom-preview.webp" alt=""></button>
+   <div><small>MAX · Telegram · Веб</small><span>Открыть демо ↗</span></div>
+   <h3>BLOOM</h3><p>Запись в салон красоты через MAX. Бот напоминает о визите, а мастер управляет расписанием. Возможна адаптация под Telegram.</p>
+  </article>
+  <article class="sample" data-os="Telegram Веб">
+   <button data-demo="neurocore" data-title="Нейрокомментинг" aria-label="Открыть демо ↗: Нейрокомментинг"><img width="720" height="405" loading="lazy" src="labs/neurocore-preview.webp?v=2" alt=""></button>
+   <div><small>Telegram · Веб</small><span>Открыть демо ↗</span></div>
+   <h3>Нейрокомментинг</h3><p>Telegram-бот для комментариев: выбор каналов, лента событий и статистика.</p>
+  </article>
+  <article class="sample" data-os="Веб Telegram">
+   <button data-demo="vpn" data-title="Облачко VPN" aria-label="Открыть демо ↗: Облачко VPN"><img width="720" height="405" loading="lazy" src="labs/vpn-preview.webp" alt=""></button>
+   <div><small>Веб · Telegram</small><span>Открыть демо ↗</span></div>
+   <h3>Облачко VPN</h3><p>Сайт сервиса с выбором тарифа, списком серверов и переходом в Telegram.</p>
+  </article>
+ </div>
 </section>
 <section id="services" class="block quote">
  <div class="quote-title">
