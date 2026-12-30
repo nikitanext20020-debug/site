@@ -151,7 +151,7 @@ window.nikCatalog.then(({services})=>{
     local:'Уточню задачу, объём данных и параметры компьютера или сервера.',
     bots:'Цена зависит от сценариев бота, способов оплаты и подключённых сервисов.',
     flow:'Важны количество источников, частота обновлений и формат отчёта.',
-    web:'Уточню число страниц, роли пользователей и функции личного кабинета.'
+    web:'Стартовая цена указана за сайт. Стоимость приложения оценю отдельно.'
   };
   const brief=find('#items'),note=find('.scope'),quote=find('.quote-link');
   const selected=new Set();
@@ -160,6 +160,10 @@ window.nikCatalog.then(({services})=>{
   const hub=find('.hub'),wires=find('.wires');
   const plural=new Intl.PluralRules('ru');
   const paths=[];
+  function rate(service){
+    if(!service.price||service.price==='по задаче')return 'по задаче';
+    return service.id==='web'?'Сайт '+service.price:service.price;
+  }
   const serviceKeys=catalog.map(service=>{
     const wire=document.createElementNS('http://www.w3.org/2000/svg','path');
     wire.setAttribute('pathLength','100');
@@ -167,7 +171,8 @@ window.nikCatalog.then(({services})=>{
     wires.append(wire);
     const key=document.createElement('button');
     key.type='button';
-    key.innerHTML=icon(service.id)+'<span></span>';
+    key.innerHTML=icon(service.id)+'<span></span><small></small>';
+    key.querySelector('small').textContent=rate(service);
     key.querySelector('span').textContent=service.title;
     key.onclick=()=>{
       if(selected.has(service))selected.delete(service);
@@ -192,7 +197,7 @@ window.nikCatalog.then(({services})=>{
   function message(){
     const text=['Привет, Ник! Хочу узнать цену и сроки проекта.'];
     if(task.value.trim())text.push(task.value.trim());
-    if(selected.size)text.push('Нужны услуги:\n'+[...selected].map(s=>'• '+s.title).join('\n'));
+    if(selected.size)text.push('Нужны услуги:\n'+[...selected].map(s=>'• '+s.title+' — '+rate(s)).join('\n'));
     return text.join('\n\n');
   }
   function updateLink(){
@@ -230,6 +235,7 @@ window.nikCatalog.then(({services})=>{
     brief.replaceChildren(...lines.map((s,i)=>{
       const li=document.createElement('li');
       const text=document.createElement('span');text.textContent=s.title;
+      const hint=document.createElement('small');hint.textContent=rate(s);text.append(hint);
       const remove=document.createElement('button');
       remove.textContent='×';remove.setAttribute('aria-label','Убрать: '+s.title);
       remove.onclick=()=>{
@@ -242,8 +248,8 @@ window.nikCatalog.then(({services})=>{
       const empty=document.createElement('li');empty.textContent='Выберите услуги на схеме или опишите задачу выше.';brief.append(empty);
     }
     find('#clear').disabled=!lines.length;
-    find('#depends').textContent=lines.length>1?'Уточню, как связать выбранные задачи и какие материалы уже есть.':lines.length?costs[active.id]:'Для оценки нужны объём работ и желаемый срок.';
-    const price=active.price;
+    find('#depends').textContent=lines.length>1?'Цены указаны за отдельные услуги. Оценю весь проект с учётом общих задач.':lines.length?costs[active.id]:'Для оценки нужны объём работ и желаемый срок.';
+    const price=rate(active);
     find('.estimate b').textContent=lines.length===1&&price&&price!=='по задаче'?price:'После обсуждения';
     updateLink();
     if(!reduced.matches){
