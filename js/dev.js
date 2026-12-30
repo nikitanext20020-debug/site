@@ -7,6 +7,7 @@ const screen=find('#watch'), mode=find('#mode'), pause=find('#toggle-air');
 let current=-1, visible=false, stopped=reduced.matches, scrubbing=false, timer, tick;
 let blocked=false,starting=false;
 const segment=4.5;
+const reelLength=projects.length*segment;
 reel.muted=true;
 
 // The glass and the cabinet are projected once from their original resolution.
@@ -91,7 +92,7 @@ function pressKey(backwards){
 
 function status(){
   const time=reel.currentTime;
-  const n=Math.min(3,Math.floor(time/segment));
+  const n=Math.min(projects.length-1,Math.floor(time/segment));
   if(n!==current){
     if(current!==-1&&!reduced.matches){
       tube.classList.remove('zap');void tube.offsetWidth;tube.classList.add('zap');
@@ -106,7 +107,7 @@ function status(){
     screen.dataset.title=title;screen.dataset.video=video;
     screen.setAttribute('aria-label','Смотреть '+title+' целиком');
   }
-  tube.style.setProperty('--time',time/18);
+  tube.style.setProperty('--time',time/reelLength);
   find('#counter').textContent='00:'+String(Math.floor(time)).padStart(2,'0');
 }
 function playback(){
@@ -128,8 +129,9 @@ function playback(){
 function channel(n){
   clearTimeout(timer);scrubbing=false;
   blocked=false;
-  if((n+4)%4!==current)pressKey(n<current);
-  wanted=((n+4)%4)*segment;
+  const next=(n+projects.length)%projects.length;
+  if(next!==current)pressKey(n<current);
+  wanted=next*segment;
   seekLatest();playback();
 }
 buttons.forEach((b,i)=>b.onclick=()=>channel(i));
@@ -171,7 +173,7 @@ function update(user=true){
   if(!user||!moved||stopped||!visible||distance<0||distance>hold+32)return;
   if(!scrubbing){scrubbing=true;playback()}
   mode.textContent=reverse?'◀◀':'▶▶';
-  wanted=rate*17.90;
+  wanted=rate*(reelLength-.1);
   const slot=Math.floor(wanted/segment);
   if(slot!==lastChannel){pressKey(reverse);lastChannel=slot}
   seekLatest();clearTimeout(timer);

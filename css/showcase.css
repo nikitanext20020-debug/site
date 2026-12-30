@@ -101,6 +101,7 @@
   .works-tools {margin-top:12px}
   .works-head {gap:26px}
   #works .work-grid {margin-top:8px}
+  #works .work .tv button span {bottom:34px;left:20px;padding:5px 9px;font-size:13px}
 }
 @media (max-width:355px) {
   .keys {padding-inline:0}

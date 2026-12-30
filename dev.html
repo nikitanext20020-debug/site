@@ -69,8 +69,8 @@
   </script>
   <link rel="stylesheet" href="css/flight.css?v=courier1">
   <script type="module" src="js/flight.js?v=courier1"></script>
-  <link rel="stylesheet" href="css/dev.css?v=studio3">
-  <script type="module" src="js/dev.js?v=studio3"></script>
+  <link rel="stylesheet" href="css/dev.css?v=studio4">
+  <script type="module" src="js/dev.js?v=studio4"></script>
 </head>
 <body data-page="dev">
 <div class="flight" aria-hidden="true"><i></i><i></i><i></i><span>Разработка</span></div>
@@ -100,8 +100,8 @@
     <div class="tube">
      <div class="osd"><b id="channel-no">CH 01</b><span id="channel-name">TG Publisher</span><strong>● ЭФИР</strong></div>
      <video id="reel" muted loop playsinline preload="auto" disablepictureinpicture poster="videos/projects/tg-art.webp">
-      <source media="(max-width:740px), (max-height:560px) and (pointer:coarse)" src="videos/projects/channels-touch.mp4" type="video/mp4">
-      <source src="videos/projects/channels-hd.mp4" type="video/mp4">
+      <source media="(max-width:740px), (max-height:560px) and (pointer:coarse)" src="videos/projects/channels-touch.mp4?v=5" type="video/mp4">
+      <source src="videos/projects/channels-hd.mp4?v=5" type="video/mp4">
      </video>
      <div class="readout"><span id="mode">▶</span><div class="tape"><i></i></div><span id="counter">00:00</span></div>
      <button id="watch" aria-label="Смотреть TG Publisher целиком"></button>
@@ -115,6 +115,7 @@
     <button aria-pressed="false"><small>02</small>CROSSPOST MAX</button>
     <button aria-pressed="false"><small>03</small>VPN-клиент на Rust</button>
     <button aria-pressed="false"><small>04</small>Кадр</button>
+    <button aria-pressed="false"><small>05</small>Гадание Таро с ИИ</button>
    </div>
    <div class="air-actions"><a href="#films">Все проекты ↓</a>
     <button class="bot" data-pilot data-chat><img src="images/console/face00.webp" alt="" width="430" height="470">Спросить ИИ ↗</button>
@@ -148,6 +149,21 @@
     <img width="800" height="450" src="videos/projects/kadr-art.webp" alt="" loading="lazy">
     <span><b>Кадр</b>Редактор скриншотов</span><i aria-hidden="true">▶</i>
   </button>
+  <article class="featured-project" id="taro">
+    <button class="promo" data-title="Гадание Таро с ИИ" data-video="videos/projects/taro.mp4" aria-label="Смотреть обзор «Гадание Таро с ИИ», 27 секунд">
+      <img width="1080" height="608" src="videos/projects/taro-art.webp" alt="" loading="lazy">
+      <span>Смотреть обзор · 0:27</span><i aria-hidden="true">▶</i>
+    </button>
+    <div>
+      <h3>Гадание Таро с ИИ</h3>
+      <p>Сайт и мини-приложение в Telegram с тремя колодами и девятью раскладами. Можно задать свой вопрос или выбрать готовый из каталога. Для каждого вопроса в каталоге уже подобран расклад.</p>
+      <p>Вы останавливаете тасовку и выбираете карты. Они переворачиваются по очереди, а ИИ объясняет значение каждой позиции. Толкование можно прочитать или послушать. В Telegram доступна история раскладов.</p>
+      <div class="project-links">
+        <a href="https://taarosite.vercel.app/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+        <a href="https://github.com/nikitanext20020-debug/taarosite" target="_blank" rel="noopener">Код на GitHub ↗</a>
+      </div>
+    </div>
+  </article>
 </div></section>
 <section class="block" id="cases"><h2>Интерактивные демо</h2><div class="work-grid"><article class="work"><button data-demo="neurocore" aria-label="Открыть демо: Нейрокомментинг"><img width="720" height="405" loading="lazy" src="labs/neurocore-preview.webp?v=2" alt=""><span>Открыть демо ↗</span></button><h3>Нейрокомментинг</h3><p>Telegram-бот для комментариев: выбор каналов, лента событий и статистика.</p></article><article class="work"><button data-demo="vpn" aria-label="Открыть демо: Облачко VPN"><img width="720" height="405" loading="lazy" src="labs/vpn-preview.webp" alt=""><span>Открыть демо ↗</span></button><h3>Облачко VPN</h3><p>Сайт сервиса с выбором тарифа, списком серверов и переходом в Telegram.</p></article></div>
 </section>
