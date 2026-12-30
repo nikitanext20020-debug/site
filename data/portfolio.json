@@ -3,7 +3,7 @@
     "name": "Nik",
     "fullname": "Nik · Nikitanext",
     "tagline": "Разработка сайтов и ботов для Telegram и MAX, внедрение ИИ",
-    "bio": "Меня зовут Никита. Я 10 лет занимаюсь видеомонтажом, дизайном и разработкой. Начинал с собственного YouTube-канала: снимал и монтировал ролики, делал обложки, разбирал работы учеников. За это время у меня учились больше 500 человек.",
+    "bio": "Я Никита, автор YouTube-канала Nik. Десять лет монтирую видео, занимаюсь дизайном и пишу код. На своём канале показываю, как собрать выпуск и оформить превью. У меня учились больше 500 человек.",
     "email": "typonik@vk.com",
     "telegram": "@pythonvoin",
     "emailBriefEnabled": true,
@@ -18,23 +18,41 @@
     }
   },
   "stats": {
-    "subscribers": "272K",
-    "subscribers_full": "272 000",
+    "subscribers": "270 тыс.",
+    "subscribers_full": "270 000",
     "video_projects": 150,
     "brands": 25,
     "websites": 12,
     "years": 10,
-    "students": "500+"
+    "students": "500+",
+    "tiktok_channels": "30+",
+    "tiktok_views": "200 млн+"
   },
   "videos": [
     {
+      "id": "sH7V2AaAtFQ",
+      "title": "Как придумать себе ник",
+      "tag": "Дизайн",
+      "views": "541K",
+      "url": "https://www.youtube.com/watch?v=sH7V2AaAtFQ",
+      "thumb": "images/channel/sH7V2AaAtFQ.webp"
+    },
+    {
+      "id": "MunPGyQoszg",
+      "title": "Как оформить страницу ВКонтакте",
+      "tag": "Дизайн",
+      "views": "484K",
+      "url": "https://www.youtube.com/watch?v=MunPGyQoszg",
+      "thumb": "images/channel/MunPGyQoszg.webp"
+    },
+    {
       "id": "3rTJUjFn17I",
-      "title": "Как сделать красивое превью пак для Photoshop",
+      "title": "Как сделать превью в Photoshop",
       "tag": "Дизайн / туториал",
       "views": "169K",
       "year": 2021,
       "url": "https://www.youtube.com/watch?v=3rTJUjFn17I",
-      "thumb": "https://i.ytimg.com/vi/3rTJUjFn17I/hqdefault.jpg"
+      "thumb": "images/channel/3rTJUjFn17I.webp"
     },
     {
       "id": "hddVLV7ER88",
@@ -156,78 +174,6 @@
       "link": "#contact"
     },
     {
-      "id": "m_srv_1",
-      "category": "montage",
-      "title": "Музыкальные клипы",
-      "tag": "Резка под бит, цветокор и атмосфера",
-      "price": "от 3 000 ₽",
-      "link": "#contact",
-      "description": "Соберу клип по музыкальным фразам. Подберу крупность планов, выстрою переходы и сведу кадры к единому цвету."
-    },
-    {
-      "id": "m_srv_2",
-      "category": "montage",
-      "title": "YouTube & Reels",
-      "tag": "Vlog, Reels, Shorts, TikTok",
-      "price": "от 500 ₽",
-      "link": "#contact",
-      "description": "Из длинной записи соберу выпуск для YouTube или короткие ролики. Для вертикального кадра заново выстрою композицию и размещу субтитры."
-    },
-    {
-      "id": "m_srv_3",
-      "category": "montage",
-      "title": "ИИ-ролики и мультфильмы",
-      "tag": "Анимация и видео с нейросетями",
-      "price": "от 1 500 ₽",
-      "link": "#contact",
-      "description": "Разложу сценарий на сцены, согласую ключевые кадры и синхронизирую движение графики с дикторской дорожкой."
-    },
-    {
-      "id": "m_srv_4",
-      "category": "montage",
-      "title": "Промо & Реклама",
-      "tag": "Креативы для брендов, прероллы",
-      "price": "от 1 000 ₽",
-      "link": "#contact",
-      "description": "Покажу продукт в работе: что делает человек, какую задачу решает и что получает в итоге. Подготовлю версии под нужные площадки."
-    },
-    {
-      "id": "m_srv_5",
-      "category": "montage",
-      "title": "VFX & Сложный монтаж",
-      "tag": "Клинап, 3D-трекинг, хромакей",
-      "price": "от 2 000 ₽",
-      "link": "#contact",
-      "description": "Уберу из кадра лишние детали, заменю фон или привяжу графику к движению камеры. Сложные эффекты сначала покажу на одном фрагменте."
-    },
-    {
-      "id": "m_srv_6",
-      "category": "montage",
-      "title": "Документальные ролики",
-      "tag": "Нарративные видео, сторителлинг",
-      "price": "от 5 000 ₽",
-      "link": "#contact",
-      "description": "Выстрою историю из интервью, архивных материалов и съёмок. Сохраню контекст реплик и уберу повторы, не меняя смысл слов героя."
-    },
-    {
-      "id": "m_srv_7",
-      "category": "montage",
-      "title": "Цветокоррекция",
-      "tag": "Грейдинг в DaVinci Resolve",
-      "price": "от 1 000 ₽",
-      "link": "#contact",
-      "description": "Выровняю экспозицию, баланс белого и оттенки кожи между камерами. Подберу цветовое решение на нескольких кадрах до обработки всего ролика."
-    },
-    {
-      "id": "m_srv_8",
-      "category": "montage",
-      "title": "Свой проект / Уникальный формат",
-      "tag": "Индивидуальный сценарий и условия",
-      "price": "Договорная",
-      "link": "#contact",
-      "description": "Пришлите фрагмент исходника и пример подачи. Предложу формат, оценю объём монтажа и назову срок."
-    },
-    {
       "id": "d_srv_1",
       "category": "design",
       "title": "Превью YouTube",
@@ -262,6 +208,94 @@
       "price": "от 500 ₽",
       "link": "#banners",
       "description": "Оформлю шапку канала и шаблоны для постов. Проверю, какие части баннера остаются видны на телефоне."
+    },
+    {
+      "id": "m_srv_3",
+      "category": "montage",
+      "title": "ИИ-мультфильмы и 3D",
+      "tag": "Анимация и видео с нейросетями",
+      "price": "от 1 500 ₽",
+      "link": "#contact",
+      "description": "Придумаю сюжет или возьму ваш сценарий. Соберу сцену в Blender, настрою свет, движение камеры и анимацию героя. С Codex пишу скрипты для повторяющихся действий.",
+      "example": "zodiak",
+      "loop": "videos/motion/zodiak-loop.mp4"
+    },
+    {
+      "id": "m_srv_2",
+      "category": "montage",
+      "title": "Монтаж и моушн для Reels",
+      "tag": "Vlog, Reels, Shorts, TikTok",
+      "price": "от 500 ₽",
+      "link": "#contact",
+      "description": "Соберу вертикальный ролик для Reels, Shorts и TikTok. Подберу темп, добавлю анимированные титры и графику, которую удобно читать на телефоне.",
+      "example": "reel3",
+      "loop": "videos/motion/reel3-loop.mp4"
+    },
+    {
+      "id": "m_srv_8",
+      "category": "montage",
+      "title": "ИИ-видео по сценарию",
+      "tag": "Индивидуальный сценарий и условия",
+      "price": "Договорная",
+      "link": "#contact",
+      "description": "Покажу, как меняется город, оживлю иллюстрацию или соберу сцену, которую сложно снять вживую. Сначала согласуем стиль на одном кадре.",
+      "example": "ai",
+      "loop": "videos/loops/edit-7.mp4"
+    },
+    {
+      "id": "m_srv_6",
+      "category": "montage",
+      "title": "Выпуски для YouTube",
+      "tag": "Нарративные видео, сторителлинг",
+      "price": "от 5 000 ₽",
+      "link": "#contact",
+      "description": "Соберу выпуск из интервью, съёмок и архивных материалов. Сохраню смысл реплик, выстрою историю и подготовлю короткие версии для ленты.",
+      "example": "reel-3",
+      "loop": "videos/loops/edit-5.mp4"
+    },
+    {
+      "id": "m_srv_1",
+      "category": "montage",
+      "title": "Музыкальные клипы",
+      "tag": "Резка под бит, цветокор и атмосфера",
+      "price": "от 3 000 ₽",
+      "link": "#contact",
+      "description": "Соберу клип по музыкальным фразам. Подберу крупность планов, выстрою переходы и сведу кадры к единому цвету.",
+      "example": "reel-9",
+      "loop": "videos/loops/edit-0.mp4"
+    },
+    {
+      "id": "m_srv_4",
+      "category": "montage",
+      "title": "Промо & Реклама",
+      "tag": "Креативы для брендов, прероллы",
+      "price": "от 1 000 ₽",
+      "link": "#contact",
+      "description": "Покажу продукт в работе: что делает человек, какую задачу решает и что получает в итоге. Подготовлю версии под нужные площадки.",
+      "example": "reel-4",
+      "loop": "videos/loops/edit-3.mp4"
+    },
+    {
+      "id": "m_srv_5",
+      "category": "montage",
+      "title": "VFX & Сложный монтаж",
+      "tag": "Клинап, 3D-трекинг, хромакей",
+      "price": "от 2 000 ₽",
+      "link": "#contact",
+      "description": "Уберу из кадра лишние детали, заменю фон или привяжу графику к движению камеры. Сложные эффекты сначала покажу на одном фрагменте.",
+      "example": "reel-7",
+      "loop": "videos/loops/edit-4.mp4"
+    },
+    {
+      "id": "m_srv_7",
+      "category": "montage",
+      "title": "Цветокоррекция",
+      "tag": "Грейдинг в DaVinci Resolve",
+      "price": "от 1 000 ₽",
+      "link": "#contact",
+      "description": "Выровняю экспозицию, баланс белого и оттенки кожи между камерами. Подберу цветовое решение на нескольких кадрах до обработки всего ролика.",
+      "example": "reel-8",
+      "loop": "videos/loops/edit-6.mp4"
     }
   ],
   "design_gallery": [
@@ -393,22 +427,74 @@
   ],
   "montage_gallery": [
     {
+      "id": "zodiak",
+      "url": "videos/motion/zodiak.mp4",
+      "poster": "videos/motion/zodiak.webp",
+      "duration": 26.833,
+      "name": "Зодиак · Бункер",
+      "aspect": "9:16",
+      "tag": "ИИ-мультфильм",
+      "description": "Герой спускается в темноту. Луч фонаря находит два глаза. Анимация персонажа, свет и движение камеры в 3D-сцене."
+    },
+    {
+      "id": "reel3",
+      "url": "videos/motion/reel3.mp4",
+      "poster": "videos/motion/reel3.webp",
+      "duration": 18.133,
+      "name": "Дизайн в стиле Windows",
+      "aspect": "9:16",
+      "tag": "Reels · Моушн",
+      "description": "Окна Paint, курсор и кинетическая типографика. Текст движется в ритме речи и сам становится частью сюжета."
+    },
+    {
+      "id": "ai",
+      "url": "videos/motion/ai.mp4",
+      "poster": "videos/motion/ai.webp",
+      "duration": 30.209,
+      "name": "Оренбург · История моста",
+      "aspect": "9:16",
+      "tag": "ИИ-видео",
+      "description": "Один ракурс, разные эпохи. Нейросети помогают показать, как менялся мост, а монтаж связывает сцены с рассказом."
+    },
+    {
+      "id": "reel1",
+      "url": "videos/motion/reel1.mp4",
+      "poster": "videos/motion/reel1.webp",
+      "duration": 60.053,
+      "name": "Портфолио монтажёра",
+      "aspect": "9:16",
+      "tag": "Reels · Монтаж",
+      "description": "Вертикальный ролик с ведущим. Примеры работ, анимированные титры и смена планов подчёркивают ключевые фразы."
+    },
+    {
+      "id": "reel2",
+      "url": "videos/motion/reel2.mp4",
+      "poster": "videos/motion/reel2.webp",
+      "duration": 36.733,
+      "name": "Объяснение в кадре",
+      "aspect": "9:16",
+      "tag": "Reels · Инфографика",
+      "description": "Монтаж экспертного видео. Схемы и короткие подписи иллюстрируют слова спикера прямо в кадре."
+    },
+    {
       "id": "reel-1",
       "url": "videos/reel_01.mp4",
       "name": "Лайфстайл — динамичный Reels",
       "duration": 17,
       "color": "rec",
       "aspect": "9:16",
-      "poster": "videos/reel_01.webp"
+      "poster": "videos/reel_01.webp",
+      "description": "Динамичный вертикальный монтаж: ритм, смена планов и акценты под музыку."
     },
     {
       "id": "reel-2",
       "url": "videos/reel_02.mp4",
-      "name": "Динамичный вертикальный ролик",
+      "name": "Динамичный монтаж",
       "duration": 21,
       "color": "amber",
       "aspect": "16:9",
-      "poster": "videos/reel_02.webp"
+      "poster": "videos/reel_02.webp",
+      "description": "Короткий монтаж с графическими переходами и акцентами на движении."
     },
     {
       "id": "reel-3",
@@ -417,7 +503,8 @@
       "duration": 73,
       "color": "rec",
       "aspect": "16:9",
-      "poster": "videos/reel_03.webp"
+      "poster": "videos/reel_03.webp",
+      "description": "Работа со светом, цветом и темпом сцены."
     },
     {
       "id": "reel-4",
@@ -426,7 +513,8 @@
       "duration": 47,
       "color": "amber",
       "aspect": "16:9",
-      "poster": "videos/reel_04.webp"
+      "poster": "videos/reel_04.webp",
+      "description": "Промо: от первого кадра до финальной подачи продукта."
     },
     {
       "id": "reel-5",
@@ -435,7 +523,8 @@
       "duration": 15,
       "color": "rec",
       "aspect": "16:9",
-      "poster": "videos/AI MULT.webp"
+      "poster": "videos/AI MULT.webp",
+      "description": "Короткая анимационная история. Персонажи и окружение собраны с помощью нейросетей."
     },
     {
       "id": "reel-6",
@@ -444,7 +533,8 @@
       "duration": 4,
       "color": "amber",
       "aspect": "16:9",
-      "poster": "videos/LOGO.webp"
+      "poster": "videos/LOGO.webp",
+      "description": "Моушн-дизайн для фирменной заставки."
     },
     {
       "id": "reel-7",
@@ -453,7 +543,8 @@
       "duration": 12,
       "color": "rec",
       "aspect": "16:9",
-      "poster": "videos/VFX.webp"
+      "poster": "videos/VFX.webp",
+      "description": "Совмещение съёмки и эффектов в движущемся кадре."
     },
     {
       "id": "reel-8",
@@ -462,7 +553,8 @@
       "duration": 20,
       "color": "amber",
       "aspect": "16:9",
-      "poster": "videos/Color.webp"
+      "poster": "videos/Color.webp",
+      "description": "Сведение планов по свету, цвету и контрасту в DaVinci Resolve."
     },
     {
       "id": "reel-9",
@@ -471,16 +563,18 @@
       "duration": 12,
       "color": "rec",
       "aspect": "16:9",
-      "poster": "videos/MUSIC.webp"
+      "poster": "videos/MUSIC.webp",
+      "description": "Смена крупности и движения камеры в ритме трека."
     },
     {
       "id": "ai-video",
       "name": "ИИ-видео и креатив",
       "url": "videos/AI VIDEO.mp4",
-      "aspect": "9:16",
+      "aspect": "720:950",
       "color": "",
       "duration": 64,
-      "poster": "videos/AI VIDEO.webp"
+      "poster": "videos/AI VIDEO.webp",
+      "description": "Визуальная концепция, генерация сцен и финальный монтаж."
     }
   ],
   "dev_projects": [

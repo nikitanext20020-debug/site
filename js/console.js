@@ -13,7 +13,7 @@ const descriptions=[
   'Заявка попадает в таблицу и в Telegram',
   'Сайт ведёт от знакомства с услугой до заявки',
   'Обложка показывает идею ролика до первого клика',
-  'Из отдельных кадров собираю цельный ролик'
+  'Мультфильмы, моушн и монтаж для Reels'
 ];
 const post = el('.sent p').textContent;
 const reply = 'В пятницу, до 16:00. К макету нужно приложить две обложки.';
@@ -107,7 +107,7 @@ function drawExample(index,t){
   if(index===6){
     if(!montage.hasAttribute('src')&&inView){
       montage.muted=true;
-      montage.src=mobile.matches?'videos/loops/home-sm.mp4':montage.dataset.src;
+      montage.src=montage.dataset.src;
     }
     const time=Math.max(0,t-2.2);
     if(montage.readyState&&!montage.seeking&&Math.abs(montage.currentTime-time)>.18)montage.currentTime=time;

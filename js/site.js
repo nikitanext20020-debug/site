@@ -115,11 +115,25 @@ function render(data){
   document.querySelectorAll('[data-social]').forEach(a=>{a.href=url(site.social[a.dataset.social])||a.href});
   if(site.email){$('[data-email]').textContent=site.email;$('[data-email]').href='mailto:'+site.email}
   if (site.emailBriefEnabled === true) offerEmailBrief();
+  const creator=$('.creator');
+  if(creator){
+    if(stats.subscribers)$('#subs').textContent=stats.subscribers;
+    const featured=data.videos.filter(v=>url(v.url)&&url(v.thumb)).slice(0,3);
+    creator.querySelectorAll('.episode').forEach((a,i)=>{
+      const video=featured[i];
+      if(!video)return;
+      a.href=url(video.url);
+      a.querySelector('img').src=url(video.thumb);
+      a.querySelector('strong').textContent=video.title+' ↗';
+      a.querySelector('.audience').textContent=video.views?String(video.views).replace(/K$/i,' тыс.')+' просмотров':'';
+    });
+  }
   if(page==='index'){
     if(site.bio)$('.bio').textContent=site.bio;
     if(site.tagline && !$('#console'))$('h1').textContent=site.tagline;
-    if(stats.subscribers)$('#subs').textContent=stats.subscribers;
-    $('#channel').innerHTML=data.videos.filter(v=>url(v.url)).map(v=>'<a href="'+esc(url(v.url))+'">'+esc(v.title)+' ↗</a>').join('');
+
+    const shown=new Set(Array.from(document.querySelectorAll('.episode'),a=>a.href));
+    $('#channel').innerHTML=data.videos.filter(v=>url(v.url)&&!shown.has(url(v.url))).map(v=>'<a href="'+esc(url(v.url))+'">'+esc(v.title)+' ↗</a>').join('');
     $('.channel').hidden=!$('#channel').children.length;
   }
   if(page==='dev'){
@@ -132,7 +146,7 @@ function render(data){
   }
   if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
-window.nikCatalog=fetch(new URL('../data/portfolio.json',document.currentScript.src)).then(r=>r.json());
+window.nikCatalog=fetch(new URL('../data/portfolio.json?v=motion1',document.currentScript.src)).then(r=>r.json());
 window.nikCatalog.then(render).catch(()=>{
   const alert=document.createElement('p');alert.role='alert';
   alert.textContent='Не удалось загрузить каталог. Обновите страницу или напишите в Telegram.';

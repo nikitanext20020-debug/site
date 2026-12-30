@@ -50,9 +50,9 @@
   <link rel="preload" href="images/flight/sunset.webp" as="image">
   <link rel="stylesheet" href="css/type.css">
   <link rel="stylesheet" href="css/site.css?v=nik1">
-  <script defer src="js/site.js?v=cloud2"></script>
+  <script defer src="js/site.js?v=motion1"></script>
   <link rel="stylesheet" href="css/console.css?v=deck2">
-  <script defer type="module" src="js/console.js?v=deck2"></script>
+  <script defer type="module" src="js/console.js?v=motion1"></script>
   <link rel="preload" href="images/flight/wisp2.png" as="image">
   <link rel="preload" href="fonts/autograph.woff2" as="font" type="font/woff2" crossorigin>
   <script>
@@ -70,6 +70,7 @@
   <link rel="stylesheet" href="css/notes.css?v=ink2">
   <script type="module" src="js/journal.js?v=ink2"></script>
   <link rel="stylesheet" href="css/showcase.css?v=1">
+  <link rel="stylesheet" href="css/creator.css?v=1">
 </head>
 <body data-page="index">
 <div class="flight" aria-hidden="true"><i></i><i></i><i></i><span>Главная</span></div>
@@ -82,7 +83,7 @@
   </div>
   <div class="deck-heading">
     <h1 id="deck-title">Привет, я <span>Ник<svg viewBox="0 0 170 30" aria-hidden="true"><path d="M5 22Q64 2 163 11Q100 12 55 27"/></svg></span></h1>
-    <p>Создаю сайты, ботов и ИИ-агентов. <br>10 лет в разработке, дизайне и монтаже.</p>
+    <p>Создаю сайты, ботов и ИИ-агентов. <br><a href="#about" class="career">10 лет в деле · 270 тыс. на YouTube ↓</a></p>
   </div>
   <svg class="glyphs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
@@ -143,8 +144,8 @@
             <div><img src="images/design/thumb/yt-preview-2.webp" alt="Превью Самообман"><img src="images/design/thumb/yt-preview-2.webp" alt=""></div>
           </div>
           <div class="scene extra splice" hidden>
-            <video muted playsinline preload="auto" poster="videos/Nikita.webp" data-src="videos/Nikita.mp4"></video>
-            <div><img src="videos/Nikita.webp" alt=""><img src="videos/VFX.webp" alt=""><img src="videos/Color.webp" alt=""></div>
+            <video muted playsinline preload="auto" poster="videos/motion/desk.webp" data-src="videos/motion/desk.mp4"></video>
+            <div><img src="videos/motion/desk.webp" alt=""><img src="videos/VFX.webp" alt=""><img src="videos/Color.webp" alt=""></div>
           </div>
 
 <div class="osd"><span>Демонстрация</span><time id="monitor-timecode">00:00:00:00</time></div>
@@ -277,7 +278,7 @@
 <nav class="paths" aria-label="Услуги">
   <a href="dev.html"><b>Разработка</b><span>Сайты, боты для Telegram и MAX, внедрение нейросетей и интеграции по API.</span><i>↗</i><img loading="lazy" src="videos/projects/leto-art.webp" alt=""></a>
   <a href="design.html"><b>Дизайн</b><span>Превью, карточки товаров, логотипы и оформление каналов.</span><i>↗</i><img loading="lazy" src="images/design/thumb/yt-preview-3.webp" alt=""></a>
-  <a href="montage.html"><b>Монтаж</b><span>Монтирую интервью, рекламу и выпуски для YouTube. Готовлю короткие версии для ленты.</span><i>↗</i><img loading="lazy" src="videos/Nikita.webp" alt=""></a>
+  <a href="montage.html"><b>Монтаж</b><span>Создаю ИИ-мультфильмы, 3D-сцены и моушн-графику для вертикальных роликов.</span><i>↗</i><img loading="lazy" src="videos/motion/desk.webp" alt=""></a>
 </nav>
 
 <section id="notes" class="block">
@@ -288,7 +289,39 @@
     <p><a href="articles/ii-assistent-po-dokumentam.html">ИИ-ассистент по документам компании</a></p>
   </div>
 </section>
-<section class="block split" id="about"><h2>Обо мне</h2><div><p class="bio">Меня зовут Никита. Я 10 лет занимаюсь видеомонтажом, дизайном и разработкой. Начинал с собственного YouTube-канала: снимал и монтировал ролики, делал обложки, разбирал работы учеников. За это время у меня учились больше 500 человек.</p><p>Сегодня я разрабатываю инструменты для авторов и редакций. В TG Publisher можно подготовить посты на неделю и задать время выхода каждого. CROSSPOST MAX переносит публикации из Telegram в MAX, чтобы не приходилось дважды оформлять один и тот же материал.</p><a data-social="youtube" href="https://youtube.com/@yotubeThebadBoy">YouTube · <span id="subs">272K</span> подписчиков ↗</a><details class="channel"><summary>Видео на канале</summary><div id="channel"></div></details></div></section>
+<section class="block creator" id="about" aria-labelledby="author-name">
+  <div class="author-intro">
+    <div><span class="byline">Обо мне</span><h2 id="author-name">Никита</h2></div>
+    <div><p class="bio">Я Никита, автор YouTube-канала Nik. Десять лет монтирую видео, занимаюсь дизайном и пишу код. На своём канале показываю, как собрать выпуск и оформить превью. У меня учились больше 500 человек.</p><p>Теперь я ещё и автоматизирую работу редакций. Например, в TG Publisher можно подготовить публикации на неделю, а в CROSSPOST MAX — перенести их в MAX.</p></div>
+  </div>
+  <div class="scoreboard">
+    <div><b>200 млн+</b><span>просмотров в TikTok</span></div>
+    <div><b>30+</b><span>каналов в TikTok</span></div>
+    <div><b id="subs">270 тыс.</b><span>подписчиков на YouTube</span></div>
+    <div><b>500+</b><span>учеников</span></div>
+  </div>
+  <div class="channel-bar"><h3>Мои видео на YouTube</h3>
+    <a data-social="youtube" href="https://youtube.com/@yotubeThebadBoy" target="_blank" rel="noopener"><img src="images/channel/avatar.jpg" width="36" height="36" loading="lazy" alt="">Канал Nik ↗</a>
+  </div>
+  <div class="episodes">
+    <a class="episode" href="https://www.youtube.com/watch?v=sH7V2AaAtFQ" target="_blank" rel="noopener">
+      <span class="still"><img src="images/channel/sH7V2AaAtFQ.webp" loading="lazy" width="800" height="450" alt=""><i aria-hidden="true">▶</i></span>
+      <span class="audience">541 тыс. просмотров</span>
+      <strong>Как придумать себе ник ↗</strong>
+    </a>
+    <a class="episode" href="https://www.youtube.com/watch?v=MunPGyQoszg" target="_blank" rel="noopener">
+      <span class="still"><img src="images/channel/MunPGyQoszg.webp" loading="lazy" width="800" height="450" alt=""><i aria-hidden="true">▶</i></span>
+      <span class="audience">484 тыс. просмотров</span>
+      <strong>Как оформить страницу ВКонтакте ↗</strong>
+    </a>
+    <a class="episode" href="https://www.youtube.com/watch?v=3rTJUjFn17I" target="_blank" rel="noopener">
+      <span class="still"><img src="images/channel/3rTJUjFn17I.webp" loading="lazy" width="800" height="450" alt=""><i aria-hidden="true">▶</i></span>
+      <span class="audience">169 тыс. просмотров</span>
+      <strong>Как сделать превью в Photoshop ↗</strong>
+    </a>
+  </div>
+  <details class="channel"><summary>Ещё видео с канала</summary><div id="channel"></div></details>
+</section>
 </main>
 <footer id="contact" class="summit">
  <canvas aria-hidden="true"></canvas>

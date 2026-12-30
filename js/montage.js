@@ -1,4 +1,4 @@
-import {levels} from './levels.js';
+import {levels} from './levels.js?v=motion1';
 const get=id=>document.getElementById(id);
 const monitorVideo=get('monitor-video'),screenContainer=get('monitor-screen-container');
 const fullscreenBtn=get('expand'),muteBtn=get('mute'),play=get('main-play');
@@ -256,7 +256,22 @@ function loadClip(clip,target,autoplay){
   const [length,peaks]=levels[clip.url]||[clip.duration||0,[]];
   activeClip={...clip,duration:length};
   monitorVideo.pause();
-  monitorVideo.poster=clip.poster;
+  const portrait=clip.aspect==='9:16'||clip.aspect==='720:950';
+  const tag=clip.tag || (portrait?'Вертикальное видео':'Монтаж');
+  screenContainer.classList.toggle('portrait',portrait);
+  document.querySelector('.station').classList.toggle('vertical-clip',portrait);
+  screenContainer.style.setProperty('--art','url("'+new URL(clip.poster||'',document.baseURI).href+'")');
+  get('center-play').setAttribute('aria-label','Смотреть: '+clip.name);
+  monitorVideo.setAttribute('aria-label',clip.name);
+  const summary=document.querySelector('.screen-copy');
+  summary.querySelector('span').textContent=tag;
+  summary.querySelector('strong').textContent=clip.name;
+  summary.querySelector('p').textContent=clip.description||'';
+  const caption=document.querySelector('.clip-caption');
+  caption.querySelector('strong').textContent=tag+' / '+clip.name;
+  caption.querySelector('p').textContent=clip.description||'';
+  caption.classList.toggle('vertical-caption',portrait);
+  monitorVideo.poster=clip.poster||'';
   monitorVideo.src=clip.url;
   get('current').textContent=clip.name;
   timelineDuration.textContent=formatClock(length);
@@ -266,39 +281,76 @@ function loadClip(clip,target,autoplay){
   if(autoplay)monitorVideo.play().catch(refresh);
 }
 const catalog=await window.nikCatalog;
-const clips=[{name:'Шоурил',poster:'videos/Nikita.webp',url:'videos/Nikita.mp4'},...catalog.montage_gallery];
+const clips=catalog.montage_gallery;
 document.querySelector('.library small').textContent=clips.length;
 clips.forEach((clip,i)=>{
   const b=document.createElement('button');
-  const img=new Image();img.alt='';img.src=clip.poster||'videos/Nikita.webp';
+  const img=new Image();img.alt='';img.loading='lazy';img.src=clip.poster||'videos/motion/desk.webp';
   const label=document.createElement('span');label.textContent=clip.name;
   const meta=document.createElement('small');meta.textContent=String(i+1).padStart(2,'0')+' / '+formatClock(levels[clip.url]?.[0]||clip.duration);
   label.append(meta);b.append(img,label);
-  b.onclick=()=>loadClip(clip,b,true);
+  b.onclick=()=>selectClip(i);
   get('clips').append(b);
 });
-loadClip(clips[0],get('clips').firstChild,false);
+function selectClip(i,fromService=false){
+  const rail=get('clips');
+  const target=rail.children[i];
+  loadClip(clips[i],target,true);
+  const rect=target.getBoundingClientRect(), viewport=rail.getBoundingClientRect();
+  if(rect.left<viewport.left||rect.right>viewport.right)
+    rail.scrollLeft+=rect.left-viewport.left-10;
+  if(rect.top<viewport.top||rect.bottom>viewport.bottom)
+    rail.scrollTop+=rect.top-viewport.top-8;
+  if(fromService){
+    play.focus({preventScroll:true});
+    document.querySelector('.station').scrollIntoView({block:'center',behavior:'instant'});
+  }
+}
+function stepClip(delta){
+  const i=clips.findIndex(clip=>clip.url===activeClip.url);
+  selectClip((i+delta+clips.length)%clips.length);
+}
+get('prev-clip').onclick=()=>stepClip(-1);
+get('next-clip').onclick=()=>stepClip(1);
+get('services').addEventListener('click',event=>{
+  const button=event.target.closest('button[data-example]');
+  if(!button)return;
+  const i=clips.findIndex(c=>c.id===button.dataset.example);
+  if(i>=0)selectClip(i,true);
+});
+if(clips.length)loadClip(clips[0],get('clips').firstChild,false);
 const still=matchMedia('(max-width:740px), (prefers-reduced-motion:reduce), (pointer:coarse)');
 const visible=new IntersectionObserver(entries=>{
   for(const {target:v,isIntersecting} of entries){
     if(isIntersecting)v.parentElement.classList.add('in-frame');
-    if(isIntersecting&&!still.matches){
+    if(isIntersecting&&!still.matches&&v.dataset.src){
       if(!v.hasAttribute('src'))v.src=v.dataset.src;
       v.play().catch(()=>{});
     }else v.pause();
   }
 });
-catalog.services.filter(s=>s.category==='montage').forEach((service,i)=>{
+catalog.services.filter(s=>s.category==='montage').forEach(service=>{
   const item=document.createElement('article');item.className='edit';
-  const clip=clips[[9,1,5,4,7,3,8,10][i]]||clips[0];
+  const clip=clips.find(c=>c.id===service.example);
   const v=document.createElement('video');v.muted=true;v.playsInline=true;v.loop=true;v.preload='none';
-  v.poster=clip.poster;v.dataset.src=i<8?'videos/loops/edit-'+i+'.mp4':clip.url;v.setAttribute('aria-hidden','true');
+  if(clip)v.poster=clip.poster;v.dataset.src=service.loop||'';v.setAttribute('aria-hidden','true');
   const name=document.createElement('h3');name.textContent=service.title;
   const description=document.createElement('p');description.textContent=service.description;
   const row=document.createElement('div');row.textContent=service.price;
   const a=document.createElement('a');a.textContent='Обсудить ↗';
   a.href=document.querySelector('[data-tg]').href+'?text='+encodeURIComponent('Интересует: '+service.title);
-  row.append(a);item.append(v,name,description,row);get('editing').append(item);visible.observe(v);
+  row.append(a);
+  if(clip){
+    const sample=document.createElement('button');
+    sample.className='sample';
+    sample.dataset.example=clip.id;
+    sample.textContent='▶　Смотреть пример';
+    sample.setAttribute('aria-label','Смотреть пример: '+service.title);
+    item.append(sample);
+  }
+  item.append(v,name,description,row);
+  get('editing').append(item);
+  if(service.loop)visible.observe(v);
 });
 still.onchange=()=>document.querySelectorAll('.edit video').forEach(v=>{visible.unobserve(v);visible.observe(v)});
 const rack=document.querySelector('.rack');
