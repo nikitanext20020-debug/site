@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Маяк — бесплатный постер А3 для печати | Оттиск</title>
+  <meta name="description" content="Скачайте постер «Маяк» в формате SVG. Два цвета, лист А3 и короткая инструкция для домашней печати.">
+  <style>
+    * {box-sizing:border-box}
+    body {margin:0; color:#191d29; background:#fff9eb; font:18px/1.5 Arial,sans-serif}
+    header, footer, main {max-width:1280px; margin:auto; padding-inline:5%}
+    header, footer, .brand, .download, .label {display:flex; align-items:center}
+    header, footer {justify-content:space-between; padding-block:24px}
+    .brand {font:bold 28px/1 Arial,sans-serif; letter-spacing:-1.6px; gap:9px}
+    .mark {width:1em; height:1em; background:repeating-linear-gradient(120deg,#1937ab 0 4px,transparent 4px 6px); border-radius:50%}
+    a {color:inherit; text-underline-offset:4px}
+    a:hover {color:#1937ab}
+    a:focus-visible {outline:3px solid #c43319; outline-offset:5px}
+    header a {font-size:15px; font-weight:600}
+    .intro, #print {display:grid; grid-template-columns:1fr 1.1fr; gap:5%; align-items:center; padding:32px 0 56px; border-top:1px solid}
+    .label, footer {font:600 14px/1.4 'Courier New',monospace; text-transform:uppercase; letter-spacing:.06em}
+    .label {gap:12px}
+    .label:before {content:''; width:12px; height:12px; background:#fa4729; border-radius:50%}
+    h1 {font-size:clamp(72px,10.8vw,150px); margin:22px 0; line-height:.97; letter-spacing:-.06em}
+    p {max-width:29ch; margin:0 0 28px; font-size:clamp(18px,2.1vw,25px); line-height:1.35; letter-spacing:-.02em}
+    .download {background:#1937ab; color:white; width:fit-content; padding:17px 26px; border-radius:60px; gap:20px; font-weight:600; text-decoration:none}
+    .download:hover {color:white; background:#13236e}
+    .download svg {width:22px}
+    small {display:block; margin-top:14px; font-size:15px}
+    .art {position:relative; background:linear-gradient(120deg,#ffe087,#ffc132); aspect-ratio:1; display:grid; place-items:center; overflow:hidden}
+    .art img {display:block; width:56%; height:auto; box-shadow:1px 3px 4px #7f390146,8px 18px 24px #823f0244; transform:rotate(-8deg)}
+    .art:after {content:''; position:absolute; width:25%; height:7%; top:8%; left:31%; background:#fff4d7b8; transform:rotate(-14deg); clip-path:polygon(0 0,100% 0,99% 25%,100% 45%,99% 70%,100% 100%,0 100%,1% 70%,0 50%,1% 20%)}
+    #print {align-items:start; padding-top:44px}
+    h2 {font-size:clamp(32px,3.8vw,50px); line-height:1.1; letter-spacing:-.055em; margin:0}
+    ol {margin:0; padding-left:1.3em}
+    li+li {margin-top:12px}
+    footer {text-transform:none; font-weight:400; letter-spacing:0}
+    @media (max-width:720px) {
+      header {padding-block:18px}
+      .brand {font-size:23px}
+      header a {font-size:14px}
+      .intro, #print {grid-template-columns:1fr; gap:26px; padding:30px 0}
+      h1 {font-size:clamp(72px,21vw,104px); margin:14px 0}
+      p {margin-bottom:20px}
+      .download {justify-content:center; width:100%; padding:15px}
+      small {margin-top:10px; text-align:center}
+      footer {flex-wrap:wrap; gap:12px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="brand"><span class="mark"></span>Оттиск</span>
+    <a href="#print">Как печатать</a>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <div class="label">Серия «Берег» / 01</div>
+        <h1>Маяк</h1>
+        <p>Постер для домашней печати. Две краски, море и последние минуты заката.</p>
+        <a class="download" href="mayak.svg" download>Скачать постер
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/>
+          </svg>
+        </a>
+        <small>Бесплатно · SVG · А3 (297 × 420 мм)</small>
+      </div>
+      <div class="art"><img src="mayak.svg" alt="Полосатый маяк на скале, синие волны и красное солнце" width="594" height="840"></div>
+    </section>
+    <section id="print">
+      <h2>Как печатать</h2>
+      <ol>
+        <li>Откройте скачанный файл в браузере и выберите «Печать».</li>
+        <li>Выберите книжную ориентацию и размер бумаги А3 или А4. Отключите колонтитулы.</li>
+        <li>Подгоните изображение под область печати. Проверьте в предпросмотре, что видны все четыре края постера.</li>
+      </ol>
+    </section>
+  </main>
+  <footer>
+    <span>Учебная мастерская «Оттиск»</span>
+    <a href="#">Наверх ↑</a>
+  </footer>
+</body>
+</html>

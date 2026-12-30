@@ -1,6 +1,8 @@
 // Public reader and CMS preview share the same rendering and URL rules.
 export const topics=['Разработка','Автоматизация','Нейросети','Дизайн','Монтаж','За кадром'];
 export const covers={
+  webprint:['Сайт с ИИ','images/ai-site/cover.webp'],
+  blender:['Blender MCP','images/blender/cover.webp'],
   tg:['TG Publisher','videos/projects/tg-art.webp'],
   max:['CROSSPOST MAX','videos/projects/max-art.webp'],
   channels:['Два канала','images/console/ridge.webp'],

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="420mm" viewBox="0 0 594 840" role="img" aria-labelledby="name description">
+  <title id="name">Маяк</title>
+  <desc id="description">Полосатый маяк на скалистом берегу. Над волнами садится большое красное солнце.</desc>
+  <defs>
+    <pattern id="lines" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M1 0v6" stroke="#1937ab" stroke-width="2"/>
+    </pattern>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 0h3v3H0zm3 3h3v3H3z" fill="#fff6de" opacity=".24"/>
+    </pattern>
+    <clipPath id="frame"><path d="M34 34h526v772H34z"/></clipPath>
+    <clipPath id="tower"><path d="M364 248h56l25 234H335z"/></clipPath>
+    <path id="gull" d="M0 5Q17 -4 30 9Q41 -3 63 0Q41 5 31 16Q17 6 0 5"/>
+    <path id="wave" d="M-50 80C34 77 103 -8 200 11S344 120 469 64Q557 19 650 49"/>
+  </defs>
+  <path fill="#fff6de" d="M0 0h594v840H0z"/>
+  <g clip-path="url(#frame)" fill="#1937ab">
+    <circle cx="250" cy="292" r="217" fill="#fa4729"/>
+    <circle cx="250" cy="292" r="217" fill="url(#dots)"/>
+    <path fill="#fff6de" d="M0 339l224 4L0 348zm0 12l149 3L0 358zm0 38l313 4L0 398zm190-11 400-6v10zm64-168 159-30v49z"/>
+    <use href="#gull" transform="translate(88 172) rotate(-17) scale(1.25)"/>
+    <use href="#gull" transform="translate(188 187) rotate(8) scale(.8)"/>
+    <use href="#gull" transform="translate(223 117) rotate(-10) scale(.6)"/>
+    <use href="#gull" transform="translate(469 287) rotate(12) scale(.86)"/>
+    <path d="M0 420h600v260H0z"/>
+    <path fill="#fff6de" d="M0 429l351 4L0 436zm38 18 174-5 80 4zm52 11 288-7-55 8zM0 467l186-2L0 476z"/>
+    <!-- Lantern, gallery and tower -->
+    <path d="M387 156v-21h7v21l38 30h-81zm-30 30h70v42h-70zm-15 41h100l-17 23h-66z"/>
+    <path fill="#fff6de" d="M365 191h32v29h-32zm39 0h6v29h-6z"/>
+    <path d="M344 230v-21h96v21m-88 0v-21m79 0v-21" fill="none" stroke="#1937ab" stroke-width="3"/>
+    <g clip-path="url(#tower)">
+      <path fill="#fff6de" d="M330 248h122v240H330z"/>
+      <path fill="#fa4729" d="M328 286h126v53H328zm0 104h126v56H328z"/>
+      <path fill="url(#lines)" d="M395 248h38l22 238h-57z"/>
+      <path d="M417 248h12l22 238h-15zM362 276v-18h12v18zm19 96v-23h10v23zm-18 110v-19a10 10 0 0 1 20 0v19z"/>
+    </g>
+    <path d="M446 422h76v55h-76z" fill="#fff6de"/>
+    <path d="M434 424l16-25h53l26 25zm28 9h11v14h-11zm43 0h11v14h-11z"/>
+    <!-- Headland -->
+    <path d="M130 560l68-50 32-2 45-36 35 6 24-19 42 17 51-12 33-14 40 4 25-15 45 4 44-16v201H103z"/>
+    <path fill="#fff6de" d="M151 557l81-51 49-37 33 4-50 49 16-28zm128-24 57-63 25 6-37 17zm59-8 43-40 39-12-52 36 11-16zm78-16 46-50 29 5-23 4zm69-11 50-52 15 1z"/>
+    <!-- Surf -->
+    <g fill="none" stroke="#fff6de">
+      <path stroke-width="4" d="M-12 508q97-69 228-14m-259 38q117-74 231-42m234 32q86-46 172-26"/>
+      <use href="#wave" y="481" stroke-width="8"/>
+      <use href="#wave" y="498" stroke-width="3"/>
+      <use href="#wave" y="513" stroke-width="5"/>
+      <use href="#wave" y="539" stroke-width="18"/>
+      <use href="#wave" y="560" stroke-width="5"/>
+      <use href="#wave" y="576" stroke-width="8"/>
+      <use href="#wave" y="598" stroke-width="12"/>
+    </g>
+    <path fill="#fff6de" d="M0 680q94-87 190-70c94 17 174 103 279 51q90-45 146-24v216H0z"/>
+    <path fill="#fa4729" d="M0 705q94-87 190-70c94 17 174 103 279 51q90-45 146-24v27c-57-21-115 8-146 23-111 58-190-37-279-51Q95 644 0 735z"/>
+    <g fill="none" stroke="#1937ab">
+      <use href="#wave" y="673" stroke-width="10"/>
+      <use href="#wave" y="694" stroke-width="12"/>
+      <use href="#wave" y="717" stroke-width="15"/>
+      <use href="#wave" y="766" stroke-width="57"/>
+    </g>
+  </g>
+</svg>
