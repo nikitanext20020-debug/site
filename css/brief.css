@@ -22,3 +22,62 @@ dialog.brief {width:min(94vw,560px);max-height:91vh;max-height:91dvh;overscroll-
 @media(max-width:740px){.brief-options{width:100%}}
 @media(max-width:480px){.brief-pair{grid-template-columns:1fr}.brief-form{gap:13px;padding-top:16px}}
 .brief-include {text-align:left;color:var(--accent);line-height:1.45;font-size:14px;min-height:44px;margin:-8px 0}
+/* Permanent entry points; mailto and Telegram work even before scripts load. */
+.reach,.reach a,.contact-row,.console-reach{display:flex;align-items:center}
+.reach{margin-left:auto;gap:8px;white-space:nowrap;padding-left:12px}
+.reach a{gap:7px;min-height:44px;justify-content:center;border-radius:28px;font-size:15px;line-height:1;font-weight:600;transition:background .16s,translate .16s}
+.reach a[data-tg]{color:var(--ink);padding:0 12px}
+.reach svg{color:#5fc5ff;flex:none}
+body[data-page=design] .reach svg{color:#126291}
+.reach a[data-tg]:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.reach .request,.reach a.request:hover{background:var(--accent);color:var(--bg);padding:0 19px}
+.reach a.request:hover{translate:0 -2px}
+.brief-options [data-brief],.draft .quote-brief,.ink [data-brief]{color:var(--ink);border:1px solid var(--muted)}
+.draft .quote-brief{width:100%;margin:16px 0 0;border-radius:30px}
+.contact-row{flex-wrap:wrap;gap:6px 18px;font-size:15px}
+.contact-row a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.wall-title .contact-row a{margin:0}
+.edit>div{flex-wrap:wrap;gap:2px 14px}
+.edit .contact-row{gap:2px 14px;font-size:14px}
+.edit a.inline-brief{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.console-reach{gap:6px;font-size:.95em;white-space:nowrap;height:100%}
+.console-reach a.inline-brief{color:var(--ink)}
+@media(max-width:1190px){
+  .bar .reach{padding-left:6px;gap:4px}
+  .bar .reach a{font-size:14px}
+  .bar .reach .request{padding:0 14px}
+  .bar .reach a[data-tg]{padding:0 6px}
+}
+@media(min-width:741px) and (max-width:1070px){
+  .bar .reach a[data-tg] span{display:none}
+  .bar .reach a[data-tg]{width:44px}
+  .bar #nav{gap:1.55vw}
+  .bar #nav a{font-size:14px}
+  .bar .section-switch{margin-left:4px;padding-right:2px}
+}
+@media(min-width:741px) and (max-width:860px){
+  header .bar.wrap{width:96%}
+  .bar .reach .request{padding:0 10px;font-size:13px}
+  .bar .brand svg{width:52px}
+  .bar .section-switch a{min-width:38px}
+  .bar #nav{gap:10px}
+  .bar #nav a{font-size:13px}
+}
+@media(max-width:740px){
+  .bar .reach{margin-right:6px;gap:5px}
+  .bar .reach a{font-size:13px}
+  .bar .reach .request{padding:0 13px}
+  .bar .reach a[data-tg]{min-width:44px;gap:4px}
+  .console-reach{flex-direction:column;align-items:stretch;gap:0}
+  .benefit .console-reach a{min-height:36px;font-size:12px}
+}
+@media(max-width:408px){
+  .bar .reach a[data-tg] span{display:none}
+  .bar .reach a[data-tg]{border:1px solid color-mix(in srgb,var(--ink) 28%,transparent)}
+  .bar .brand svg{width:54px}
+}
+@media(max-width:355px){
+  .bar .reach{margin-right:1px;padding-left:0;gap:3px}
+  .bar .reach .request{padding:0 10px;font-size:12px}
+  .bar .brand svg{width:46px}
+}

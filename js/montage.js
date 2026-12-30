@@ -337,9 +337,15 @@ catalog.services.filter(s=>s.category==='montage').forEach(service=>{
   const name=document.createElement('h3');name.textContent=service.title;
   const description=document.createElement('p');description.textContent=service.description;
   const row=document.createElement('div');row.textContent=service.price;
-  const a=document.createElement('a');a.textContent='Обсудить ↗';
+  const a=document.createElement('a');a.textContent='Telegram ↗';
   a.href=document.querySelector('[data-tg]').href+'?text='+encodeURIComponent('Интересует: '+service.title);
-  row.append(a);
+  const actions=document.createElement('span');
+  actions.className='contact-row';
+  const request=document.querySelector('header [data-brief]').cloneNode(true);
+  request.className='inline-brief';
+  request.dataset.subject=service.title;
+  actions.append(a,request);
+  row.append(actions);
   if(clip){
     const sample=document.createElement('button');
     sample.className='sample';

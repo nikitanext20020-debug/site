@@ -114,7 +114,6 @@ function render(data){
   document.querySelectorAll('[data-tg]').forEach(a=>a.href=tg);
   document.querySelectorAll('[data-social]').forEach(a=>{a.href=url(site.social[a.dataset.social])||a.href});
   if(site.email){$('[data-email]').textContent=site.email;$('[data-email]').href='mailto:'+site.email}
-  if (site.emailBriefEnabled === true) offerEmailBrief();
   const creator=$('.creator');
   if(creator){
     if(stats.subscribers)$('#subs').textContent=stats.subscribers;
@@ -163,17 +162,24 @@ if(['nikitos404.ru','www.nikitos404.ru'].includes(location.hostname)){
   script.async=true;script.src='https://mc.yandex.ru/metrika/tag.js?id='+id;document.head.append(script);
 }
 
-// Keep the contact link independent of the mail deployment and its credentials.
-function offerEmailBrief() {
-  const contact = document.querySelector('#contact .section-title [data-tg]');
-  if (!contact) return;
-  const loadBrief = () => import('./brief.js?v=2').then(m=>m.setupBrief(contact, show, nikApi+'/brief')).catch(()=>{});
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries=>{
-      if (!entries.some(entry=>entry.isIntersecting)) return;
-      observer.disconnect();
-      loadBrief();
-    }, {rootMargin:'650px'});
-    observer.observe(contact);
-  } else loadBrief();
+// Keep both contact routes usable even without JavaScript or the catalog.
+const briefReady=window.nikCatalog.then(({site})=>{
+  if(!site.emailBriefEnabled)return null;
+  return import('./brief.js?v=contacts1').then(m=>m.setupBrief($('#contact [data-tg]'),show,nikApi+'/brief'));
+}).catch(()=>null);
+async function requestBrief(link){
+  const open=await briefReady;
+  if(open)open(link.dataset.subject);
+  else location.href=link.href;
 }
+document.addEventListener('click',e=>{
+  const link=e.target.closest('a[data-brief]');
+  if(!link||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+  e.preventDefault();
+  requestBrief(link);
+});
+function openRequestHash(){
+  if(location.hash==='#request'&&!modal.open)requestBrief($('header [data-brief]'));
+}
+addEventListener('hashchange',openRequestHash);
+openRequestHash();

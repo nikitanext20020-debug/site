@@ -1,39 +1,34 @@
-export async function setupBrief(telegram, show, endpoint) {
-  const status = await fetch(endpoint,{credentials:'omit',signal:AbortSignal.timeout(7000)});
-  if (!status.ok || (await status.json()).enabled !== true) return;
-  const css = document.createElement('link');
-  css.rel = 'stylesheet';
-  css.href = new URL('../css/brief.css?v=1',import.meta.url);
-  await new Promise((resolve,reject)=>{
-    css.onload=resolve;
-    css.onerror=reject;
-    document.head.append(css);
-  });
-
-  const buttons = document.createElement('div');
-  buttons.className = 'brief-options';
-  const open = document.createElement('button');
-  open.type='button';
-  open.className='btn';
-  open.setAttribute('aria-haspopup','dialog');
-  open.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>Оставить заявку';
-  telegram.before(buttons);
-  buttons.append(telegram,open);
-
-  let form;
-  open.onclick=()=>{
-    if (!form || form.dataset.sent) form=makeForm(telegram, endpoint);
-    const include=form.querySelector('.brief-include');
+export function setupBrief(telegram,show,endpoint) {
+  let form,previous='';
+  return subject=>{
+    if(!form||form.dataset.sent){
+      form=makeForm(telegram,endpoint);
+      previous='';
+    }
+    const field=form.elements.task;
     const chosen=[...document.querySelectorAll('#directions [aria-pressed=true] span')].map(s=>s.textContent).join(', ');
-    include.hidden=!chosen || form.elements.task.value.includes(chosen);
-    include.textContent='Добавить из расчёта: '+chosen;
+    const estimate=[document.querySelector('#task')?.value.trim(),chosen&&'Услуги: '+chosen+'.'].filter(Boolean).join('\n');
+    let draft='';
+    if(subject==='estimate')draft=estimate;
+    else if(subject==='cover')draft='Обложка: '+document.querySelector('#headline').value.trim();
+    else if(subject==='console')draft=new URL(document.querySelector('#discuss').href).searchParams.get('text')||'';
+    else if(subject)draft='Интересует: '+subject+'.';
+    if(!field.value||field.value===previous){
+      if(draft||(!field.value&&document.querySelector('#task')?.value.trim())){
+        previous=draft||estimate;
+        field.value=previous;
+      }
+    }
+    const include=form.querySelector('.brief-include');
+    const extra=(draft||estimate).split('\n').filter(line=>line&&!field.value.includes(line)).join('\n');
+    include.hidden=!extra;
+    include.textContent=subject&&subject!=='estimate'?'Добавить выбранную услугу':'Добавить задачи из расчёта';
     include.onclick=()=>{
-      const field=form.elements.task;
-      const next=[field.value.trim(),'Нужно: '+chosen+'.'].filter(Boolean).join('\n');
-      if(next.length<=field.maxLength) {
+      const next=[field.value.trim(),extra].filter(Boolean).join('\n');
+      if(next.length<=field.maxLength){
         field.value=next;
         include.hidden=true;
-      } else {
+      }else{
         form.querySelector('.brief-status').textContent='Для добавления услуг сократите описание задачи.';
       }
       field.focus();
