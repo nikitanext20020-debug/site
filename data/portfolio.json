@@ -300,6 +300,36 @@
   ],
   "design_gallery": [
     {
+      "category": "track",
+      "image": "images/design/webp/track-snow.webp",
+      "caption": "Обложка трека",
+      "thumb": "images/design/thumb/track-snow.webp"
+    },
+    {
+      "category": "previews",
+      "image": "images/design/webp/yt-gta6.webp",
+      "caption": "Превью YouTube",
+      "thumb": "images/design/thumb/yt-gta6.webp"
+    },
+    {
+      "category": "previews",
+      "image": "images/design/webp/yt-wb.webp",
+      "caption": "Превью YouTube",
+      "thumb": "images/design/thumb/yt-wb.webp"
+    },
+    {
+      "category": "poster",
+      "image": "images/design/webp/poster-meadow.webp",
+      "caption": "Постер",
+      "thumb": "images/design/thumb/poster-meadow.webp"
+    },
+    {
+      "category": "track",
+      "image": "images/design/webp/track-field.webp",
+      "caption": "Обложка трека",
+      "thumb": "images/design/thumb/track-field.webp"
+    },
+    {
       "category": "previews",
       "image": "images/design/webp/yt-preview-1.webp",
       "caption": "Превью YouTube",

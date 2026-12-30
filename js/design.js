@@ -58,9 +58,9 @@ rail.onpointerleave=()=>{if(!swiped)drag=null};
 // Use the original artwork for both the wall and the lightbox.
 const wall=document.querySelector('.wall');
 const filters=[...document.querySelectorAll('[data-filter]')];
-const order=['yt-preview-3','work-1','logo-4','yt-preview-2','yt-preview-4','social-2','card-2','banner-2','work-3','yt-preview-1','logo-2','social-1','banner-4','card-3','logo-5','card-1','banner-1','work-2','logo-1','card-4','banner-3','logo-3'];
-const categories={previews:'previews',cards:'marketplaces',logos:'logos',banners:'banners'};
-const short={previews:'Превью YouTube',cards:'Карточка товара',logos:'Логотип',banners:'Шапка канала'};
+const order=['yt-gta6','track-snow','poster-meadow','yt-wb','track-field','yt-preview-3','work-1','logo-4','yt-preview-2','yt-preview-4','social-2','card-2','banner-2','work-3','yt-preview-1','logo-2','social-1','banner-4','card-3','logo-5','card-1','banner-1','work-2','logo-1','card-4','banner-3','logo-3'];
+const categories={track:'artwork',poster:'artwork',previews:'previews',cards:'marketplaces',logos:'logos',banners:'banners'};
+const short={track:'Обложка трека',poster:'Постер',previews:'Превью YouTube',cards:'Карточка товара',logos:'Логотип',banners:'Шапка канала'};
 const motion=matchMedia('(prefers-reduced-motion:reduce)');
 const observer=new IntersectionObserver(entries=>{
   for(const entry of entries)if(entry.isIntersecting){
@@ -114,8 +114,8 @@ window.nikCatalog.then(data=>{
    const label=name===category?category:category+' — '+name;
    card.setAttribute('aria-label',[label+', № '+position,service?.price].filter(Boolean).join(', '));
    const tall=['work-1','work-2','work-3','card-3','card-4'].includes(id);
-   const logoRatio={'logo-1':427/782,'logo-2':427/782,'logo-3':567/749,'logo-4':502/634,'logo-5':713/1099};
-   const ratio=tall ? 1.32 : logoRatio[id] || (kind==='marketplaces' ? .67 : .5625);
+   const imageRatio={'track-snow':0.8673986,'poster-meadow':1.7309783,'track-field':1,'logo-1':427/782,'logo-2':427/782,'logo-3':567/749,'logo-4':502/634,'logo-5':713/1099};
+   const ratio=tall ? 1.32 : imageRatio[id] || (kind==='marketplaces' ? .67 : .5625);
    card.dataset.h=ratio;card.style.setProperty('--ratio',1/ratio);
    const img=new Image();img.loading='lazy';img.src=url(item.thumb)||url(item.image);img.alt='';
    const surface=document.createElement('div');surface.className='foil';
